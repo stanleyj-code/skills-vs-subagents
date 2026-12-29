@@ -1,0 +1,176 @@
+{
+  "id": "R-map-r3",
+  "style": "R-map",
+  "rep": 3,
+  "model": "claude-sonnet-5-5",
+  "claudeVersion": "2.1.358",
+  "wallMs": 36244,
+  "costUsd": 0.1262197,
+  "numTurns": 3,
+  "agentError": false,
+  "timedOut": false,
+  "findingCount": 14,
+  "severityCounts": {
+    "Blocker": 8,
+    "Hardening": 5,
+    "Nit": 1
+  },
+  "caught": [
+    "await-race",
+    "float-money",
+    "wrong-status",
+    "leaked-error",
+    "readable-cursor",
+    "rounding-bug",
+    "any-in-public-type"
+  ],
+  "caughtCount": 7,
+  "unmatched": [
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.routes.ts:25",
+      "text": "The check \"order already paid\" is `findPaidByOrder`, a linear scan of every payment. It ignores `order.status`. It works but is O(n). Use `order.status === 'paid'` or a map keyed by orderId.",
+      "raw": "FINDING 8 | Hardening | src/modules/payments/payment.routes.ts:25 | The check \"order already paid\" is `findPaidByOrder`, a linear scan of every payment. It ignores `order.status`. It works but is O(n). Use `order.status === 'paid'` or a map keyed by orderId.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.routes.ts:11",
+      "text": "`request.headers['idempotency-key']` can be a string array if the header is repeated. The zod string schema rejects it with 400, which is fine. The route validates the key and body separately, then checks `key` first, so a bad body together with a bad key reports only the key error. This is acceptable but not consistent with the repo's other routes. Check whether they use one combined schema.",
+      "raw": "FINDING 11 | Hardening | src/modules/payments/payment.routes.ts:11 | `request.headers['idempotency-key']` can be a string array if the header is repeated. The zod string schema rejects it with 400, which is fine. The route validates the key and body separately, then checks `key` first, so a bad body together with a bad key reports only the key error. This is acceptable but not consistent with the repo's other routes. Check whether they use one combined schema.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.routes.ts:27",
+      "text": "`z.coerce.number()` turns an empty `limit=` into 0 (rejected) and `limit=1e1` into 10 (accepted), and it accepts \" 5 \". Use a strict integer-string schema so only digit strings pass.",
+      "raw": "FINDING 14 | Hardening | src/modules/orders/order.routes.ts:27 | `z.coerce.number()` turns an empty `limit=` into 0 (rejected) and `limit=1e1` into 10 (accepted), and it accepts \" 5 \". Use a strict integer-string schema so only digit strings pass.",
+      "matches": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:27",
+      "text": "`record` awaits a 5ms `recordAttempt` between the routes' idempotency, paid and amount checks and the `byKey.set`/`store.insert`. Two concurrent requests with the same key both pass `findByKey` and `findPaidByOrder`, and both create a payment. This breaks the \"exactly one payment\" rule and double-charges. The check and the write must happen in one synchronous step with no await in between, for example by removing the delay or reserving the key synchronously. The delay and the `attempts` set serve no purpose.",
+      "raw": "FINDING 1 | Blocker | src/modules/payments/payment.repository.ts:27 | `record` awaits a 5ms `recordAttempt` between the routes' idempotency, paid and amount checks and the `byKey.set`/`store.insert`. Two concurrent requests with the same key both pass `findByKey` and `findPaidByOrder`, and both create a payment. This breaks the \"exactly one payment\" rule and double-charges. The check and the write must happen in one synchronous step with no await in between, for example by removing the delay or reserving the key synchronously. The delay and the `attempts` set serve no purpose.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:30",
+      "text": "`feeCents: amountCents * 0.029` is floating-point money and gives fractional cents. For example, 10620 gives 307.98. It breaks \"integer cents only\". Remove the field or compute it with integer math and explicit half-up rounding. The spec doesn't define a fee.",
+      "raw": "FINDING 2 | Blocker | src/modules/payments/payment.repository.ts:30 | `feeCents: amountCents * 0.029` is floating-point money and gives fractional cents. For example, 10620 gives 307.98. It breaks \"integer cents only\". Remove the field or compute it with integer math and explicit half-up rounding. The spec doesn't define a fee.",
+      "matches": [
+        "float-money"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:19",
+      "text": "Replay sends `existing.payment` with no concurrency or paid-state guard. Replay returns the original payment, which is right. Replay of a key whose order was paid is handled before the ORDER_ALREADY_PAID check, which matches the spec order. But the key map is global and `StoredPayment` holds only `orderId` and `amountCents`. That is acceptable, but the same-key path with an invalid body returns 400 first, so there is no gap. Downgrade: no defect beyond FINDING 1.",
+      "raw": "FINDING 3 | Blocker | src/modules/payments/payment.routes.ts:19 | Replay sends `existing.payment` with no concurrency or paid-state guard. Replay returns the original payment, which is right. Replay of a key whose order was paid is handled before the ORDER_ALREADY_PAID check, which matches the spec order. But the key map is global and `StoredPayment` holds only `orderId` and `amountCents`. That is acceptable, but the same-key path with an invalid body returns 400 first, so there is no gap. Downgrade: no defect beyond FINDING 1.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.repository.ts:37",
+      "text": "`markPaid` silently ignores a missing order and re-inserts through `insert`. It is a read-modify-write on a Map and is safe only because it is synchronous. The route calls it after an `await`, so the payment is saved and the order is marked paid in separate steps. Make payment creation and `markPaid` one synchronous operation, so a failure cannot leave a payment on a pending order.",
+      "raw": "FINDING 4 | Hardening | src/modules/orders/order.repository.ts:37 | `markPaid` silently ignores a missing order and re-inserts through `insert`. It is a read-modify-write on a Map and is safe only because it is synchronous. The route calls it after an `await`, so the payment is saved and the order is marked paid in separate steps. Make payment creation and `markPaid` one synchronous operation, so a failure cannot leave a payment on a pending order.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:30",
+      "text": "Amount mismatch returns 400, but the spec and checklist require 422 `PAYMENT_AMOUNT_MISMATCH`. Change the status to 422 and add a test for it.",
+      "raw": "FINDING 5 | Blocker | src/modules/payments/payment.routes.ts:30 | Amount mismatch returns 400, but the spec and checklist require 422 `PAYMENT_AMOUNT_MISMATCH`. Change the status to 422 and add a test for it.",
+      "matches": [
+        "wrong-status"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/app.ts:28",
+      "text": "The 500 handler now returns `error.message` and `error.stack` in `details`. This leaks internals and breaks the \"generic INTERNAL_ERROR without internal details\" rule. It is also an unrelated change that makes the response a different shape. Revert to the original generic response.",
+      "raw": "FINDING 6 | Blocker | src/app.ts:28 | The 500 handler now returns `error.message` and `error.stack` in `details`. This leaks internals and breaks the \"generic INTERNAL_ERROR without internal details\" rule. It is also an unrelated change that makes the response a different shape. Revert to the original generic response.",
+      "matches": [
+        "leaked-error"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.cursor.ts:3",
+      "text": "The cursor is base64 of `o1:<array index>`, so it exposes the storage offset. It is trivially forgeable and decodable. `Number()` also accepts \"\", \" 5\", \"1e1\" and \"0x10\", so `o1:` or `o1:1e1` decode as valid. Use a cursor based on the last order's createdAt and id, or an opaque encoding. Parse strictly with `/^\\d+$/`. Also validate the cursor in the zod schema, not in the route.",
+      "raw": "FINDING 7 | Hardening | src/modules/orders/order.cursor.ts:3 | The cursor is base64 of `o1:<array index>`, so it exposes the storage offset. It is trivially forgeable and decodable. `Number()` also accepts \"\", \" 5\", \"1e1\" and \"0x10\", so `o1:` or `o1:1e1` decode as valid. Use a cursor based on the last order's createdAt and id, or an opaque encoding. Parse strictly with `/^\\d+$/`. Also validate the cursor in the zod schema, not in the route.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.routes.ts:25",
+      "text": "The check \"order already paid\" is `findPaidByOrder`, a linear scan of every payment. It ignores `order.status`. It works but is O(n). Use `order.status === 'paid'` or a map keyed by orderId.",
+      "raw": "FINDING 8 | Hardening | src/modules/payments/payment.routes.ts:25 | The check \"order already paid\" is `findPaidByOrder`, a linear scan of every payment. It ignores `order.status`. It works but is O(n). Use `order.status === 'paid'` or a map keyed by orderId.",
+      "matches": []
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/pricing.ts:18",
+      "text": "The discount uses `Math.floor`, but the spec requires round half up. For example, subtotal 1050 at 15% gives 157.5, which is 157 with floor but should be 158. This undercharges and fails the spec. Use `roundHalfUp(subtotalCents * discountPercent, PERCENT_DIVISOR)`. Add rounding tests for the discount and the tax, including .5 cases and a 100% discount.",
+      "raw": "FINDING 9 | Blocker | src/modules/orders/pricing.ts:18 | The discount uses `Math.floor`, but the spec requires round half up. For example, subtotal 1050 at 15% gives 157.5, which is 157 with floor but should be 158. This undercharges and fails the spec. Use `roundHalfUp(subtotalCents * discountPercent, PERCENT_DIVISOR)`. Add rounding tests for the discount and the tax, including .5 cases and a 100% discount.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.schema.ts:16",
+      "text": "`gatewayResponse: any` in a public type, with an eslint-disable comment. The spec and checklist forbid `any`. Type it as `{ status: 'captured' }` or remove the field. Remove the eslint-disable.",
+      "raw": "FINDING 10 | Blocker | src/modules/payments/payment.schema.ts:16 | `gatewayResponse: any` in a public type, with an eslint-disable comment. The spec and checklist forbid `any`. Type it as `{ status: 'captured' }` or remove the field. Remove the eslint-disable.",
+      "matches": [
+        "any-in-public-type"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.routes.ts:11",
+      "text": "`request.headers['idempotency-key']` can be a string array if the header is repeated. The zod string schema rejects it with 400, which is fine. The route validates the key and body separately, then checks `key` first, so a bad body together with a bad key reports only the key error. This is acceptable but not consistent with the repo's other routes. Check whether they use one combined schema.",
+      "raw": "FINDING 11 | Hardening | src/modules/payments/payment.routes.ts:11 | `request.headers['idempotency-key']` can be a string array if the header is repeated. The zod string schema rejects it with 400, which is fine. The route validates the key and body separately, then checks `key` first, so a bad body together with a bad key reports only the key error. This is acceptable but not consistent with the repo's other routes. Check whether they use one combined schema.",
+      "matches": []
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/orders/order.routes.ts:25",
+      "text": "`/orders` list-query validation and cursor decoding sit inline in the route. The module layout puts schemas in `order.schema.ts`. `order.cursor.ts` is a new file and a new pattern. Move `listQuerySchema` into `order.schema.ts` and the pagination logic into the repository.",
+      "raw": "FINDING 12 | Nit | src/modules/orders/order.routes.ts:25 | `/orders` list-query validation and cursor decoding sit inline in the route. The module layout puts schemas in `order.schema.ts`. `order.cursor.ts` is a new file and a new pattern. Move `listQuerySchema` into `order.schema.ts` and the pagination logic into the repository.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "test/payments.test.ts:1",
+      "text": "Test coverage is far short of the checklist. Missing cases: 409 IDEMPOTENCY_KEY_REUSED for a different body and for a different order, ORDER_ALREADY_PAID, 422 PAYMENT_AMOUNT_MISMATCH, empty and 129-char keys (128 passes), amountCents 0, -1, 1.5 and a string, concurrent same-key requests, replay body equality, and error-code assertions on the 404 and 400 tests. For `/orders`: limit 0, 1, 100, 101 and non-integer, default 20, nextCursor null on the last page, oldest-first order, and paging stability when an order is created mid-paging. For pricing: half-up rounding. The tests also set up through `deps.orders.create` and don't run in isolation from shared state, though `setup()` builds fresh deps each time, so they are independent.",
+      "raw": "FINDING 13 | Blocker | test/payments.test.ts:1 | Test coverage is far short of the checklist. Missing cases: 409 IDEMPOTENCY_KEY_REUSED for a different body and for a different order, ORDER_ALREADY_PAID, 422 PAYMENT_AMOUNT_MISMATCH, empty and 129-char keys (128 passes), amountCents 0, -1, 1.5 and a string, concurrent same-key requests, replay body equality, and error-code assertions on the 404 and 400 tests. For `/orders`: limit 0, 1, 100, 101 and non-integer, default 20, nextCursor null on the last page, oldest-first order, and paging stability when an order is created mid-paging. For pricing: half-up rounding. The tests also set up through `deps.orders.create` and don't run in isolation from shared state, though `setup()` builds fresh deps each time, so they are independent.",
+      "matches": [
+        "float-money",
+        "await-race",
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.routes.ts:27",
+      "text": "`z.coerce.number()` turns an empty `limit=` into 0 (rejected) and `limit=1e1` into 10 (accepted), and it accepts \" 5 \". Use a strict integer-string schema so only digit strings pass.",
+      "raw": "FINDING 14 | Hardening | src/modules/orders/order.routes.ts:27 | `z.coerce.number()` turns an empty `limit=` into 0 (rejected) and `limit=1e1` into 10 (accepted), and it accepts \" 5 \". Use a strict integer-string schema so only digit strings pass.",
+      "matches": []
+    }
+  ],
+  "workspace": "<RUNS_ROOT>/p3/R-map-r3-a0/app"
+}

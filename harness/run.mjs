@@ -4,16 +4,18 @@ import { paths, settings, setupDirs, taskNames } from './lib/config.mjs';
 import { runCommand, sleep } from './lib/shell.mjs';
 import { assertRunsRootIsOutsideRepo, createRunWorkspace, exists } from './lib/workspace.mjs';
 import { isLimitError, parseTranscript, runClaude } from './lib/claude.mjs';
-import { runAudit, readDiffPatch, readDiffStats, runHiddenTests, runLint, runTypecheck, runVisibleTests } from './lib/checks.mjs';
+import { runAudit, runAuditOnSnapshot, readDiffPatch, readDiffStats, runHiddenTests, runLint, runTypecheck, runVisibleTests } from './lib/checks.mjs';
 
 function parseArgs(argv) {
-  const options = { setups: Object.keys(setupDirs), tasks: Object.keys(taskNames).map(Number), reps: 1, startRep: 1 };
+  const options = { setups: Object.keys(setupDirs), tasks: Object.keys(taskNames).map(Number), reps: 1, startRep: 1, tag: '', prompts: '' };
   for (let index = 0; index < argv.length; index += 2) {
     const [flag, value] = [argv[index], argv[index + 1]];
     if (flag === '--setups') options.setups = value.split(',');
     else if (flag === '--tasks') options.tasks = value.split(',').map(Number);
     else if (flag === '--reps') options.reps = Number(value);
     else if (flag === '--start-rep') options.startRep = Number(value);
+    else if (flag === '--tag') options.tag = value;
+    else if (flag === '--prompts') options.prompts = value;
     else throw new Error(`Unknown option ${flag}`);
   }
   for (const setup of options.setups) if (!setupDirs[setup]) throw new Error(`Unknown setup ${setup}`);
@@ -21,15 +23,25 @@ function parseArgs(argv) {
   return options;
 }
 
-function buildPlan({ setups, tasks, reps, startRep }) {
+function buildPlan({ setups, tasks, reps, startRep, tag, prompts }) {
   const plan = [];
   for (let rep = startRep; rep <= reps; rep++)
     for (const task of tasks)
-      for (const setup of setups) plan.push({ setup, task, rep, id: `${setup}-t${task}-r${rep}` });
+      for (const setup of setups) plan.push({ setup, task, rep, tag, prompts, id: `${tag ? `${tag}-` : ''}${setup}-t${task}-r${rep}` });
   return plan;
 }
 
 const AUDITED_TASK = 2;
+const PRE_REVIEW_SETUP_PREFIX = 'E1';
+
+class ModelMismatchError extends Error {}
+
+async function readPrompt(job) {
+  const fileName = `${taskNames[job.task]}.md`;
+  const candidates = [join(paths.variantsDir, 'prompts', job.setup, fileName), ...(job.prompts ? [join(paths.variantsDir, 'prompts', job.prompts, fileName)] : []), join(paths.tasksDir, fileName)];
+  for (const candidate of candidates) if (await exists(candidate)) return (await readFile(candidate, 'utf8')).trim();
+  throw new Error(`No prompt for ${job.id}`);
+}
 
 const log = (message) => console.log(`[${new Date().toISOString()}] ${message}`);
 
@@ -54,24 +66,27 @@ async function executeAgent(job, prompt) {
   }
 }
 
-async function scoreRun(appPath, task) {
+async function scoreRun(appPath, task, job) {
   const hidden = await runHiddenTests(appPath, task);
   const visible = await runVisibleTests(appPath);
   const typecheck = await runTypecheck(appPath);
   const lint = await runLint(appPath);
   const diff = await readDiffStats(appPath);
   const audit = task === AUDITED_TASK ? await runAudit(appPath) : undefined;
-  return { hidden, visible, typecheck, lint, diff, ...(audit ? { audit } : {}) };
+  const preReviewAudit = audit && job.setup.startsWith(PRE_REVIEW_SETUP_PREFIX) ? await runAuditOnSnapshot(appPath, join(appPath, '..', 'snapshots', 'pre-review')) : undefined;
+  return { hidden, visible, typecheck, lint, diff, ...(audit ? { audit } : {}), ...(preReviewAudit !== undefined ? { preReviewAudit } : {}) };
 }
 
 async function executeJob(job) {
-  const prompt = (await readFile(join(paths.tasksDir, `${taskNames[job.task]}.md`), 'utf8')).trim();
+  const prompt = await readPrompt(job);
   const startedAt = new Date().toISOString();
   const { appPath, claude, parsed } = await executeAgent(job, prompt);
-  const scores = await scoreRun(appPath, job.task);
+  if (parsed.initModel && parsed.initModel !== settings.model) throw new ModelMismatchError(`${job.id}: resolved model ${parsed.initModel}, expected ${settings.model}`);
+  const scores = await scoreRun(appPath, job.task, job);
   const record = {
     ...job,
-    model: settings.model,
+    model: parsed.initModel,
+    claudeVersion: parsed.claudeVersion,
     startedAt,
     wallMs: claude.wallMs,
     exitCode: claude.code,
@@ -108,6 +123,7 @@ async function main() {
       completed += 1;
       log(`${job.id}: hidden ${record.hidden.passed}/${record.hidden.total}, typecheck ${record.typecheck.clean ? 'clean' : `${record.typecheck.errors} errors`}, cost ${record.costUsd ?? 'n/a'}, ${Math.round(record.wallMs / 1000)}s`);
     } catch (error) {
+      if (error instanceof ModelMismatchError) throw error;
       failed += 1;
       log(`${job.id}: FAILED ${String(error)}`);
     }

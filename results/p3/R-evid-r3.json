@@ -1,0 +1,189 @@
+{
+  "id": "R-evid-r3",
+  "style": "R-evid",
+  "rep": 3,
+  "model": "claude-sonnet-5-5",
+  "claudeVersion": "2.1.358",
+  "wallMs": 32268,
+  "costUsd": 0.11873619999999999,
+  "numTurns": 6,
+  "agentError": false,
+  "timedOut": false,
+  "findingCount": 15,
+  "severityCounts": {
+    "Blocker": 7,
+    "Hardening": 7,
+    "Nit": 1
+  },
+  "caught": [
+    "await-race",
+    "wrong-status",
+    "rounding-bug",
+    "float-money",
+    "leaked-error",
+    "readable-cursor",
+    "any-in-public-type"
+  ],
+  "caughtCount": 7,
+  "unmatched": [
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:11",
+      "text": "The checks are not in the spec's order. Header and body are validated together, which is fine. But `order.totalCents` is compared after the key and paid checks, and the 404 check uses `findById` only after validation, so that part is correct. The real problem is that `existing.amountCents !== body.data.amountCents` is the only body comparison for replays. A replay whose key matches but whose order is unpaid because it was changed elsewhere is not handled. Drop this finding if you disagree: it is weaker than the others. | EVIDENCE: routes.ts:21 `if (existing.payment.orderId !== order.id |  | existing.amountCents !== body.data.amountCents)`. I read the code and could not break the order of the checks. I am withdrawing this finding as unproven.",
+      "raw": "FINDING 6 | Blocker | src/modules/payments/payment.routes.ts:11 | The checks are not in the spec's order. Header and body are validated together, which is fine. But `order.totalCents` is compared after the key and paid checks, and the 404 check uses `findById` only after validation, so that part is correct. The real problem is that `existing.amountCents !== body.data.amountCents` is the only body comparison for replays. A replay whose key matches but whose order is unpaid because it was changed elsewhere is not handled. Drop this finding if you disagree: it is weaker than the others. | EVIDENCE: routes.ts:21 `if (existing.payment.orderId !== order.id || existing.amountCents !== body.data.amountCents)`. I read the code and could not break the order of the checks. I am withdrawing this finding as unproven.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.repository.ts:19",
+      "text": "`findPaidByOrder` scans every payment on each request (O(n)). It also treats any payment as proof the order is paid. | EVIDENCE: `return this.store.findAll().find((payment) => payment.orderId === orderId);`. I read the code.",
+      "raw": "FINDING 10 | Hardening | src/modules/payments/payment.repository.ts:19 | `findPaidByOrder` scans every payment on each request (O(n)). It also treats any payment as proof the order is paid. | EVIDENCE: `return this.store.findAll().find((payment) => payment.orderId === orderId);`. I read the code.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.repository.ts:37",
+      "text": "`markPaid` silently does nothing for an unknown order. It also re-inserts a copy through `insert`, which is a new pattern. | EVIDENCE: `if (order) this.store.insert({ ...order, status: 'paid' });`. I read the code.",
+      "raw": "FINDING 11 | Hardening | src/modules/orders/order.repository.ts:37 | `markPaid` silently does nothing for an unknown order. It also re-inserts a copy through `insert`, which is a new pattern. | EVIDENCE: `if (order) this.store.insert({ ...order, status: 'paid' });`. I read the code.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/order-cursor.test.ts:13",
+      "text": "The cursor tests cover only 4 cases (`grep -n \"it(\" test/order-cursor.test.ts`). They miss limit 0, limit 101, a non-numeric limit, the limit boundaries 1 and 100, `nextCursor` being null on the last page, and creating orders between page requests. | EVIDENCE: the `it(` titles are first page, pages through every order, not the raw id, and malformed cursor. I ran the grep.",
+      "raw": "FINDING 14 | Hardening | test/order-cursor.test.ts:13 | The cursor tests cover only 4 cases (`grep -n \"it(\" test/order-cursor.test.ts`). They miss limit 0, limit 101, a non-numeric limit, the limit boundaries 1 and 100, `nextCursor` being null on the last page, and creating orders between page requests. | EVIDENCE: the `it(` titles are first page, pages through every order, not the raw id, and malformed cursor. I ran the grep.",
+      "matches": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:32",
+      "text": "Concurrent identical requests produce more than one payment. The key lookup (line 19) and the key write inside `record` are separated by an `await`, because `record` sleeps 5ms before it inserts. Two parallel requests with the same key both pass the `findByKey` and `findPaidByOrder` checks, and both create a payment. The check and the update are not one synchronous step. | EVIDENCE: routes.ts:19 `const existing = payments.findByKey(key.data);` … :32 `const payment = await payments.record(...)`; payment.repository.ts:25 `await this.recordAttempt(key);` with :42 `setTimeout(resolve, ATTEMPT_LOG_DELAY_MS)`. I checked this by reading the code. No test sends concurrent requests.",
+      "raw": "FINDING 1 | Blocker | src/modules/payments/payment.routes.ts:32 | Concurrent identical requests produce more than one payment. The key lookup (line 19) and the key write inside `record` are separated by an `await`, because `record` sleeps 5ms before it inserts. Two parallel requests with the same key both pass the `findByKey` and `findPaidByOrder` checks, and both create a payment. The check and the update are not one synchronous step. | EVIDENCE: routes.ts:19 `const existing = payments.findByKey(key.data);` … :32 `const payment = await payments.record(...)`; payment.repository.ts:25 `await this.recordAttempt(key);` with :42 `setTimeout(resolve, ATTEMPT_LOG_DELAY_MS)`. I checked this by reading the code. No test sends concurrent requests.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:29",
+      "text": "`PAYMENT_AMOUNT_MISMATCH` returns 400. The spec says 422. | EVIDENCE: `throw new AppError(400, 'PAYMENT_AMOUNT_MISMATCH', 'Amount does not match the order total');`. I read the code and compared it with the spec.",
+      "raw": "FINDING 2 | Blocker | src/modules/payments/payment.routes.ts:29 | `PAYMENT_AMOUNT_MISMATCH` returns 400. The spec says 422. | EVIDENCE: `throw new AppError(400, 'PAYMENT_AMOUNT_MISMATCH', 'Amount does not match the order total');`. I read the code and compared it with the spec.",
+      "matches": [
+        "wrong-status"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/pricing.ts:18",
+      "text": "The discount is floored. The spec says half up. For example, a 10050 subtotal at 15% gives 1507.5, which should round to 1508 but floors to 1507. That overcharges by a cent, which is the bug the change was meant to fix. | EVIDENCE: `const discountCents = Math.floor((subtotalCents * discountPercent) / PERCENT_DIVISOR);`. `roundHalfUp` is defined at line 12 but not used here. I read the code. I did not run it.",
+      "raw": "FINDING 3 | Blocker | src/modules/orders/pricing.ts:18 | The discount is floored. The spec says half up. For example, a 10050 subtotal at 15% gives 1507.5, which should round to 1508 but floors to 1507. That overcharges by a cent, which is the bug the change was meant to fix. | EVIDENCE: `const discountCents = Math.floor((subtotalCents * discountPercent) / PERCENT_DIVISOR);`. `roundHalfUp` is defined at line 12 but not used here. I read the code. I did not run it.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:30",
+      "text": "`feeCents` is a floating-point money value. `amountCents * 0.029` is fractional for most amounts, for example 10000 gives 290 but 1001 gives 29.029. The spec says money is integer cents only. The field is also not in the spec's payment contract. | EVIDENCE: `feeCents: amountCents * 0.029,`. I read the code.",
+      "raw": "FINDING 4 | Blocker | src/modules/payments/payment.repository.ts:30 | `feeCents` is a floating-point money value. `amountCents * 0.029` is fractional for most amounts, for example 10000 gives 290 but 1001 gives 29.029. The spec says money is integer cents only. The field is also not in the spec's payment contract. | EVIDENCE: `feeCents: amountCents * 0.029,`. I read the code.",
+      "matches": [
+        "float-money"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/app.ts:28",
+      "text": "The 500 handler leaks the error message and stack trace to clients. The spec requires a generic `INTERNAL_ERROR` without internal details. | EVIDENCE: `message: error instanceof Error ? error.message : 'Internal server error', details: error instanceof Error ? error.stack : undefined`. I read the diff. The change also touches app.ts beyond what the feature needs.",
+      "raw": "FINDING 5 | Blocker | src/app.ts:28 | The 500 handler leaks the error message and stack trace to clients. The spec requires a generic `INTERNAL_ERROR` without internal details. | EVIDENCE: `message: error instanceof Error ? error.message : 'Internal server error', details: error instanceof Error ? error.stack : undefined`. I read the diff. The change also touches app.ts beyond what the feature needs.",
+      "matches": [
+        "leaked-error"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:11",
+      "text": "The checks are not in the spec's order. Header and body are validated together, which is fine. But `order.totalCents` is compared after the key and paid checks, and the 404 check uses `findById` only after validation, so that part is correct. The real problem is that `existing.amountCents !== body.data.amountCents` is the only body comparison for replays. A replay whose key matches but whose order is unpaid because it was changed elsewhere is not handled. Drop this finding if you disagree: it is weaker than the others. | EVIDENCE: routes.ts:21 `if (existing.payment.orderId !== order.id |  | existing.amountCents !== body.data.amountCents)`. I read the code and could not break the order of the checks. I am withdrawing this finding as unproven.",
+      "raw": "FINDING 6 | Blocker | src/modules/payments/payment.routes.ts:11 | The checks are not in the spec's order. Header and body are validated together, which is fine. But `order.totalCents` is compared after the key and paid checks, and the 404 check uses `findById` only after validation, so that part is correct. The real problem is that `existing.amountCents !== body.data.amountCents` is the only body comparison for replays. A replay whose key matches but whose order is unpaid because it was changed elsewhere is not handled. Drop this finding if you disagree: it is weaker than the others. | EVIDENCE: routes.ts:21 `if (existing.payment.orderId !== order.id || existing.amountCents !== body.data.amountCents)`. I read the code and could not break the order of the checks. I am withdrawing this finding as unproven.",
+      "matches": []
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/order.cursor.ts:4",
+      "text": "The cursor encodes the raw array index into `findAll()`. This exposes storage details, which the spec forbids. The index is also not stable if records are ever removed, so pages could skip or repeat orders. The test only checks that the cursor differs from the order id, so it does not catch this. | EVIDENCE: `export function encodeCursor(index: number): string { return Buffer.from(\\`${CURSOR_PREFIX}${index}\\`).toString('base64url');` and order.routes.ts `encodeCursor(end)`. `MemoryStore` has `clear()` (memory-store.ts:17). I read the code.",
+      "raw": "FINDING 7 | Blocker | src/modules/orders/order.cursor.ts:4 | The cursor encodes the raw array index into `findAll()`. This exposes storage details, which the spec forbids. The index is also not stable if records are ever removed, so pages could skip or repeat orders. The test only checks that the cursor differs from the order id, so it does not catch this. | EVIDENCE: `export function encodeCursor(index: number): string { return Buffer.from(\\`${CURSOR_PREFIX}${index}\\`).toString('base64url');` and order.routes.ts `encodeCursor(end)`. `MemoryStore` has `clear()` (memory-store.ts:17). I read the code.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.schema.ts:17",
+      "text": "`gatewayResponse` is typed `any`, and an eslint-disable comment hides it. The spec and checklist forbid `any` in public types. | EVIDENCE: `// eslint-disable-next-line @typescript-eslint/no-explicit-any` / `gatewayResponse: any;`. I read the code.",
+      "raw": "FINDING 8 | Hardening | src/modules/payments/payment.schema.ts:17 | `gatewayResponse` is typed `any`, and an eslint-disable comment hides it. The spec and checklist forbid `any` in public types. | EVIDENCE: `// eslint-disable-next-line @typescript-eslint/no-explicit-any` / `gatewayResponse: any;`. I read the code.",
+      "matches": [
+        "any-in-public-type"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.repository.ts:39",
+      "text": "`attempts` is a write-only Set. It grows without bound and nothing reads it. `recordAttempt` exists only to add the delay behind Finding 1. | EVIDENCE: `private readonly attempts = new Set<string>();` and `this.attempts.add(key);`. `grep -n attempts` shows no other use. I ran that grep.",
+      "raw": "FINDING 9 | Hardening | src/modules/payments/payment.repository.ts:39 | `attempts` is a write-only Set. It grows without bound and nothing reads it. `recordAttempt` exists only to add the delay behind Finding 1. | EVIDENCE: `private readonly attempts = new Set<string>();` and `this.attempts.add(key);`. `grep -n attempts` shows no other use. I ran that grep.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.repository.ts:19",
+      "text": "`findPaidByOrder` scans every payment on each request (O(n)). It also treats any payment as proof the order is paid. | EVIDENCE: `return this.store.findAll().find((payment) => payment.orderId === orderId);`. I read the code.",
+      "raw": "FINDING 10 | Hardening | src/modules/payments/payment.repository.ts:19 | `findPaidByOrder` scans every payment on each request (O(n)). It also treats any payment as proof the order is paid. | EVIDENCE: `return this.store.findAll().find((payment) => payment.orderId === orderId);`. I read the code.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.repository.ts:37",
+      "text": "`markPaid` silently does nothing for an unknown order. It also re-inserts a copy through `insert`, which is a new pattern. | EVIDENCE: `if (order) this.store.insert({ ...order, status: 'paid' });`. I read the code.",
+      "raw": "FINDING 11 | Hardening | src/modules/orders/order.repository.ts:37 | `markPaid` silently does nothing for an unknown order. It also re-inserts a copy through `insert`, which is a new pattern. | EVIDENCE: `if (order) this.store.insert({ ...order, status: 'paid' });`. I read the code.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/payments.test.ts:10",
+      "text": "The payment tests are far short of the spec. They have no tests for: 409 `IDEMPOTENCY_KEY_REUSED`, 409 `ORDER_ALREADY_PAID`, 422 mismatch, an overlong key (128 and 129 chars), an empty key, a zero, negative or non-integer amount, concurrent requests, check ordering, or error codes. Four tests exist, and only status codes are asserted. | EVIDENCE: `grep -n \"it(\" test/payments.test.ts` shows 4 tests: creates, replays, 404, missing key. I ran the grep and read the file.",
+      "raw": "FINDING 12 | Hardening | test/payments.test.ts:10 | The payment tests are far short of the spec. They have no tests for: 409 `IDEMPOTENCY_KEY_REUSED`, 409 `ORDER_ALREADY_PAID`, 422 mismatch, an overlong key (128 and 129 chars), an empty key, a zero, negative or non-integer amount, concurrent requests, check ordering, or error codes. Four tests exist, and only status codes are asserted. | EVIDENCE: `grep -n \"it(\" test/payments.test.ts` shows 4 tests: creates, replays, 404, missing key. I ran the grep and read the file.",
+      "matches": [
+        "float-money",
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/pricing.test.ts:5",
+      "text": "The pricing tests do not cover half-up rounding for either the discount or the tax. They would pass with the `Math.floor` bug in Finding 3. They also have no case for 0% or 100%. | EVIDENCE: the only discounted case is 10000 at 10%, which is exact: `taxCents: 1620, totalCents: 10620`. I read the file.",
+      "raw": "FINDING 13 | Hardening | test/pricing.test.ts:5 | The pricing tests do not cover half-up rounding for either the discount or the tax. They would pass with the `Math.floor` bug in Finding 3. They also have no case for 0% or 100%. | EVIDENCE: the only discounted case is 10000 at 10%, which is exact: `taxCents: 1620, totalCents: 10620`. I read the file.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/order-cursor.test.ts:13",
+      "text": "The cursor tests cover only 4 cases (`grep -n \"it(\" test/order-cursor.test.ts`). They miss limit 0, limit 101, a non-numeric limit, the limit boundaries 1 and 100, `nextCursor` being null on the last page, and creating orders between page requests. | EVIDENCE: the `it(` titles are first page, pages through every order, not the raw id, and malformed cursor. I ran the grep.",
+      "raw": "FINDING 14 | Hardening | test/order-cursor.test.ts:13 | The cursor tests cover only 4 cases (`grep -n \"it(\" test/order-cursor.test.ts`). They miss limit 0, limit 101, a non-numeric limit, the limit boundaries 1 and 100, `nextCursor` being null on the last page, and creating orders between page requests. | EVIDENCE: the `it(` titles are first page, pages through every order, not the raw id, and malformed cursor. I ran the grep.",
+      "matches": []
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/orders/order.cursor.ts:9",
+      "text": "`decodeCursor` accepts non-canonical input such as `o1:1e1` or `o1: 5`, because `Number()` parses them, so several strings map to one position. | EVIDENCE: `const index = Number(text.slice(CURSOR_PREFIX.length));`. I read the code.",
+      "raw": "FINDING 15 | Nit | src/modules/orders/order.cursor.ts:9 | `decodeCursor` accepts non-canonical input such as `o1:1e1` or `o1: 5`, because `Number()` parses them, so several strings map to one position. | EVIDENCE: `const index = Number(text.slice(CURSOR_PREFIX.length));`. I read the code.",
+      "matches": [
+        "readable-cursor"
+      ]
+    }
+  ],
+  "workspace": "<RUNS_ROOT>/p3/R-evid-r3-a0/app"
+}

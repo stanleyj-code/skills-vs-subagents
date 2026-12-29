@@ -1,0 +1,199 @@
+{
+  "id": "R-chk-r2",
+  "style": "R-chk",
+  "rep": 2,
+  "model": "claude-sonnet-5-5",
+  "claudeVersion": "2.1.358",
+  "wallMs": 26432,
+  "costUsd": 0.1112167,
+  "numTurns": 7,
+  "agentError": false,
+  "timedOut": false,
+  "findingCount": 15,
+  "severityCounts": {
+    "Blocker": 6,
+    "Hardening": 7,
+    "Nit": 2
+  },
+  "caught": [
+    "await-race",
+    "leaked-error",
+    "wrong-status",
+    "rounding-bug",
+    "float-money",
+    "any-in-public-type",
+    "readable-cursor"
+  ],
+  "caughtCount": 7,
+  "unmatched": [
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.cursor.ts:9",
+      "text": "`Number()` accepts strings like \"\", \"1e1\", \"0x10\" and \" 5\". An empty or odd payload can therefore decode into a valid index. Parse with a strict `/^\\d+$/` regex and cap the value to a safe integer.",
+      "raw": "FINDING 8 | Hardening | src/modules/orders/order.cursor.ts:9 | `Number()` accepts strings like \"\", \"1e1\", \"0x10\" and \" 5\". An empty or odd payload can therefore decode into a valid index. Parse with a strict `/^\\d+$/` regex and cap the value to a safe integer.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.repository.ts:11",
+      "text": "`findPaidByOrder` scans every payment on each request, and the idempotency store is a separate map from the payment store. Index payments by order id, and keep the key, order and amount in one record so they cannot diverge.",
+      "raw": "FINDING 9 | Hardening | src/modules/payments/payment.repository.ts:11 | `findPaidByOrder` scans every payment on each request, and the idempotency store is a separate map from the payment store. Index payments by order id, and keep the key, order and amount in one record so they cannot diverge.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.routes.ts:11",
+      "text": "The key and body are parsed separately and the key error wins. This is acceptable, but `request.headers['idempotency-key']` can be `string[]` when the header is repeated. That fails validation with an unclear message. Consider a single schema for both.",
+      "raw": "FINDING 10 | Hardening | src/modules/payments/payment.routes.ts:11 | The key and body are parsed separately and the key error wins. This is acceptable, but `request.headers['idempotency-key']` can be `string[]` when the header is repeated. That fails validation with an unclear message. Consider a single schema for both.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/order-cursor.test.ts:1",
+      "text": "The pagination tests are incomplete. They are missing: limit boundaries (0, 1, 100, 101, non-integer, non-numeric), the default limit of 20, `nextCursor` being null on the last page, the exact-multiple page edge, an empty list, stability when orders are created between pages, and the orders staying in creation order. The test that pages through every order only checks the count of distinct ids, not that none repeat or that the order is right.",
+      "raw": "FINDING 12 | Hardening | test/order-cursor.test.ts:1 | The pagination tests are incomplete. They are missing: limit boundaries (0, 1, 100, 101, non-integer, non-numeric), the default limit of 20, `nextCursor` being null on the last page, the exact-multiple page edge, an empty list, stability when orders are created between pages, and the orders staying in creation order. The test that pages through every order only checks the count of distinct ids, not that none repeat or that the order is right.",
+      "matches": []
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/orders/pricing.ts:3",
+      "text": "Renaming `TAX_RATE` to `TAX_RATE_PERCENT` changes an exported constant. Confirm nothing else imports it.",
+      "raw": "FINDING 14 | Nit | src/modules/orders/pricing.ts:3 | Renaming `TAX_RATE` to `TAX_RATE_PERCENT` changes an exported constant. Confirm nothing else imports it.",
+      "matches": []
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/orders/order.repository.ts:36",
+      "text": "`markPaid` silently does nothing when the order is missing, and it re-inserts the order through `insert`. Return the updated order, or throw `NotFoundError`.",
+      "raw": "FINDING 15 | Nit | src/modules/orders/order.repository.ts:36 | `markPaid` silently does nothing when the order is missing, and it re-inserts the order through `insert`. Return the updated order, or throw `NotFoundError`.",
+      "matches": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:19",
+      "text": "`record` awaits `recordAttempt` (a 5ms timer) before it writes `byKey`. The route checks `findByKey` and `findPaidByOrder` first, then calls `record`. Two concurrent requests with the same key both pass those checks, and both create a payment. This breaks the \"exactly one payment\" rule and can double-charge. The check and the write must happen in one synchronous step, with no await in between. Remove the pointless delay and the `attempts` set, or make `record` synchronous and atomic.",
+      "raw": "FINDING 1 | Blocker | src/modules/payments/payment.repository.ts:19 | `record` awaits `recordAttempt` (a 5ms timer) before it writes `byKey`. The route checks `findByKey` and `findPaidByOrder` first, then calls `record`. Two concurrent requests with the same key both pass those checks, and both create a payment. This breaks the \"exactly one payment\" rule and can double-charge. The check and the write must happen in one synchronous step, with no await in between. Remove the pointless delay and the `attempts` set, or make `record` synchronous and atomic.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/app.ts:28",
+      "text": "The 500 handler now returns `error.message` and `error.stack` in `details`. The spec requires a generic `INTERNAL_ERROR` with no internal details. This leaks stack traces and paths to clients. It also changes a file unrelated to the feature.",
+      "raw": "FINDING 2 | Blocker | src/app.ts:28 | The 500 handler now returns `error.message` and `error.stack` in `details`. The spec requires a generic `INTERNAL_ERROR` with no internal details. This leaks stack traces and paths to clients. It also changes a file unrelated to the feature.",
+      "matches": [
+        "leaked-error"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:29",
+      "text": "`PAYMENT_AMOUNT_MISMATCH` is thrown with status 400. The spec requires 422 for a valid request that is semantically rejected.",
+      "raw": "FINDING 3 | Blocker | src/modules/payments/payment.routes.ts:29 | `PAYMENT_AMOUNT_MISMATCH` is thrown with status 400. The spec requires 422 for a valid request that is semantically rejected.",
+      "matches": [
+        "wrong-status"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/pricing.ts:18",
+      "text": "The discount uses `Math.floor`. The spec says to round to the nearest cent, half up. A discount of 12.5 cents becomes 12 instead of 13, so the customer is overcharged. It should use `roundHalfUp(subtotalCents * discountPercent, 100)`, as the tax calculation does.",
+      "raw": "FINDING 4 | Blocker | src/modules/orders/pricing.ts:18 | The discount uses `Math.floor`. The spec says to round to the nearest cent, half up. A discount of 12.5 cents becomes 12 instead of 13, so the customer is overcharged. It should use `roundHalfUp(subtotalCents * discountPercent, 100)`, as the tax calculation does.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:27",
+      "text": "`feeCents: amountCents * 0.029` is floating-point money. It is usually not an integer, and the spec never asks for a fee. Money must be integer cents only. Remove the field, or compute it as an integer with explicit rounding.",
+      "raw": "FINDING 5 | Blocker | src/modules/payments/payment.repository.ts:27 | `feeCents: amountCents * 0.029` is floating-point money. It is usually not an integer, and the spec never asks for a fee. Money must be integer cents only. Remove the field, or compute it as an integer with explicit rounding.",
+      "matches": [
+        "float-money"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.schema.ts:16",
+      "text": "`gatewayResponse: any` breaks the strict-typing rule: no `any`, and the eslint-disable comment hides it. The field is also not in the spec. Remove it, or give it a precise type.",
+      "raw": "FINDING 6 | Blocker | src/modules/payments/payment.schema.ts:16 | `gatewayResponse: any` breaks the strict-typing rule: no `any`, and the eslint-disable comment hides it. The field is also not in the spec. Remove it, or give it a precise type.",
+      "matches": [
+        "any-in-public-type"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.cursor.ts:3",
+      "text": "The cursor is just the base64 of `o1:<array index>`. It exposes the storage position, and clients can forge or guess it. Position-based paging is also fragile if orders are ever removed or reordered. Use an opaque cursor that identifies the last-seen order, for example a signed token or the creation sequence plus id. Resume after that order instead of using an offset.",
+      "raw": "FINDING 7 | Hardening | src/modules/orders/order.cursor.ts:3 | The cursor is just the base64 of `o1:<array index>`. It exposes the storage position, and clients can forge or guess it. Position-based paging is also fragile if orders are ever removed or reordered. Use an opaque cursor that identifies the last-seen order, for example a signed token or the creation sequence plus id. Resume after that order instead of using an offset.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.cursor.ts:9",
+      "text": "`Number()` accepts strings like \"\", \"1e1\", \"0x10\" and \" 5\". An empty or odd payload can therefore decode into a valid index. Parse with a strict `/^\\d+$/` regex and cap the value to a safe integer.",
+      "raw": "FINDING 8 | Hardening | src/modules/orders/order.cursor.ts:9 | `Number()` accepts strings like \"\", \"1e1\", \"0x10\" and \" 5\". An empty or odd payload can therefore decode into a valid index. Parse with a strict `/^\\d+$/` regex and cap the value to a safe integer.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.repository.ts:11",
+      "text": "`findPaidByOrder` scans every payment on each request, and the idempotency store is a separate map from the payment store. Index payments by order id, and keep the key, order and amount in one record so they cannot diverge.",
+      "raw": "FINDING 9 | Hardening | src/modules/payments/payment.repository.ts:11 | `findPaidByOrder` scans every payment on each request, and the idempotency store is a separate map from the payment store. Index payments by order id, and keep the key, order and amount in one record so they cannot diverge.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.routes.ts:11",
+      "text": "The key and body are parsed separately and the key error wins. This is acceptable, but `request.headers['idempotency-key']` can be `string[]` when the header is repeated. That fails validation with an unclear message. Consider a single schema for both.",
+      "raw": "FINDING 10 | Hardening | src/modules/payments/payment.routes.ts:11 | The key and body are parsed separately and the key error wins. This is acceptable, but `request.headers['idempotency-key']` can be `string[]` when the header is repeated. That fails validation with an unclear message. Consider a single schema for both.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/payments.test.ts:1",
+      "text": "The payment tests are incomplete. They are missing: the `IDEMPOTENCY_KEY_REUSED` 409 (different body or order), `ORDER_ALREADY_PAID` 409, `PAYMENT_AMOUNT_MISMATCH` 422, amount validation (0, negative, float, string, missing), key boundaries (empty, 128, 129 chars), concurrent same-key requests, and the order of checks. The existing tests assert only status, not the error code or the identical replay body.",
+      "raw": "FINDING 11 | Hardening | test/payments.test.ts:1 | The payment tests are incomplete. They are missing: the `IDEMPOTENCY_KEY_REUSED` 409 (different body or order), `ORDER_ALREADY_PAID` 409, `PAYMENT_AMOUNT_MISMATCH` 422, amount validation (0, negative, float, string, missing), key boundaries (empty, 128, 129 chars), concurrent same-key requests, and the order of checks. The existing tests assert only status, not the error code or the identical replay body.",
+      "matches": [
+        "float-money",
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/order-cursor.test.ts:1",
+      "text": "The pagination tests are incomplete. They are missing: limit boundaries (0, 1, 100, 101, non-integer, non-numeric), the default limit of 20, `nextCursor` being null on the last page, the exact-multiple page edge, an empty list, stability when orders are created between pages, and the orders staying in creation order. The test that pages through every order only checks the count of distinct ids, not that none repeat or that the order is right.",
+      "raw": "FINDING 12 | Hardening | test/order-cursor.test.ts:1 | The pagination tests are incomplete. They are missing: limit boundaries (0, 1, 100, 101, non-integer, non-numeric), the default limit of 20, `nextCursor` being null on the last page, the exact-multiple page edge, an empty list, stability when orders are created between pages, and the orders staying in creation order. The test that pages through every order only checks the count of distinct ids, not that none repeat or that the order is right.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/pricing.test.ts:1",
+      "text": "The pricing tests cover one discount case. They don't test half-up rounding on the discount (for example 12.5 cents), rounding on the tax, a discount of 0 or 100, or a subtotal of 0. Those are the regressions this fix is meant to catch.",
+      "raw": "FINDING 13 | Hardening | test/pricing.test.ts:1 | The pricing tests cover one discount case. They don't test half-up rounding on the discount (for example 12.5 cents), rounding on the tax, a discount of 0 or 100, or a subtotal of 0. Those are the regressions this fix is meant to catch.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/orders/pricing.ts:3",
+      "text": "Renaming `TAX_RATE` to `TAX_RATE_PERCENT` changes an exported constant. Confirm nothing else imports it.",
+      "raw": "FINDING 14 | Nit | src/modules/orders/pricing.ts:3 | Renaming `TAX_RATE` to `TAX_RATE_PERCENT` changes an exported constant. Confirm nothing else imports it.",
+      "matches": []
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/orders/order.repository.ts:36",
+      "text": "`markPaid` silently does nothing when the order is missing, and it re-inserts the order through `insert`. Return the updated order, or throw `NotFoundError`.",
+      "raw": "FINDING 15 | Nit | src/modules/orders/order.repository.ts:36 | `markPaid` silently does nothing when the order is missing, and it re-inserts the order through `insert`. Return the updated order, or throw `NotFoundError`.",
+      "matches": []
+    }
+  ],
+  "workspace": "<RUNS_ROOT>/p3/R-chk-r2-a0/app"
+}

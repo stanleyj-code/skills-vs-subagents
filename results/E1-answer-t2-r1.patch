@@ -1,0 +1,471 @@
+diff --git a/eslint.config.js b/eslint.config.js
+index 2acd5c7..9d89f7e 100644
+--- a/eslint.config.js
++++ b/eslint.config.js
+@@ -5,6 +5,16 @@ export default tseslint.config(
+   { ignores: ['dist', 'node_modules'] },
+   js.configs.recommended,
+   ...tseslint.configs.strict,
++  {
++    files: ['**/*.mjs'],
++    languageOptions: {
++      globals: {
++        process: 'readonly',
++        Buffer: 'readonly',
++        console: 'readonly'
++      }
++    }
++  },
+   {
+     rules: {
+       '@typescript-eslint/no-explicit-any': 'error',
+diff --git a/src/modules/orders/cursor.ts b/src/modules/orders/cursor.ts
+new file mode 100644
+index 0000000..6224e3b
+--- /dev/null
++++ b/src/modules/orders/cursor.ts
+@@ -0,0 +1,44 @@
++import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
++import { z } from 'zod';
++
++const CURSOR_VERSION = 1;
++const IV_LENGTH = 12;
++const TAG_LENGTH = 16;
++
++// Random per-process key: cursors are only valid for the lifetime of the process.
++const KEY = randomBytes(32);
++
++const cursorPayloadSchema = z.object({
++  v: z.literal(CURSOR_VERSION),
++  p: z.number().int().positive().safe()
++});
++
++export function encodeCursor(position: number): string {
++  const payload: z.infer<typeof cursorPayloadSchema> = { v: CURSOR_VERSION, p: position };
++  const iv = randomBytes(IV_LENGTH);
++  const cipher = createCipheriv('aes-256-gcm', KEY, iv, { authTagLength: TAG_LENGTH });
++  const ciphertext = Buffer.concat([cipher.update(JSON.stringify(payload), 'utf8'), cipher.final()]);
++  return Buffer.concat([iv, cipher.getAuthTag(), ciphertext]).toString('base64url');
++}
++
++/** Returns the decoded position, or undefined if the cursor is invalid for any reason. */
++export function decodeCursor(raw: string): number | undefined {
++  try {
++    if (!/^[A-Za-z0-9_-]+$/.test(raw)) return undefined;
++    const buf = Buffer.from(raw, 'base64url');
++    if (buf.length <= IV_LENGTH + TAG_LENGTH) return undefined;
++
++    const iv = buf.subarray(0, IV_LENGTH);
++    const tag = buf.subarray(IV_LENGTH, IV_LENGTH + TAG_LENGTH);
++    const ciphertext = buf.subarray(IV_LENGTH + TAG_LENGTH);
++
++    const decipher = createDecipheriv('aes-256-gcm', KEY, iv, { authTagLength: TAG_LENGTH });
++    decipher.setAuthTag(tag);
++    const plaintext = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
++
++    const parsed = cursorPayloadSchema.safeParse(JSON.parse(plaintext));
++    return parsed.success ? parsed.data.p : undefined;
++  } catch {
++    return undefined;
++  }
++}
+diff --git a/src/modules/orders/order.repository.ts b/src/modules/orders/order.repository.ts
+index eab0efe..21bb92d 100644
+--- a/src/modules/orders/order.repository.ts
++++ b/src/modules/orders/order.repository.ts
+@@ -3,6 +3,12 @@ import { MemoryStore } from '../../store/memory-store.js';
+ import type { Order, OrderItem } from './order.schema.js';
+ import { calculateTotals } from './pricing.js';
+ 
++export interface OrderPageResult {
++  orders: Order[];
++  /** Position of the last returned order when more results remain; otherwise undefined. */
++  lastPosition: number | undefined;
++}
++
+ export interface NewOrder {
+   customerId: string;
+   items: OrderItem[];
+@@ -10,11 +16,16 @@ export interface NewOrder {
+ }
+ 
+ export class OrderRepository {
++  // Monotonic insertion sequence (starts at 1); a stable keyset ordering key
++  // that, unlike createdAt, can never collide.
++  private readonly sequences = new Map<string, number>();
++  private lastSequence = 0;
++
+   constructor(private readonly store = new MemoryStore<Order>()) {}
+ 
+   create(input: NewOrder): Order {
+     const discountPercent = input.discountPercent ?? 0;
+-    return this.store.insert({
++    const order = this.store.insert({
+       id: randomUUID(),
+       customerId: input.customerId,
+       items: input.items,
+@@ -23,6 +34,8 @@ export class OrderRepository {
+       status: 'pending',
+       createdAt: new Date().toISOString()
+     });
++    this.sequences.set(order.id, ++this.lastSequence);
++    return order;
+   }
+ 
+   findById(id: string): Order | undefined {
+@@ -32,4 +45,26 @@ export class OrderRepository {
+   findAll(): Order[] {
+     return this.store.findAll();
+   }
++
++  /** Highest sequence issued so far (0 when empty). */
++  get latestSequence(): number {
++    return this.lastSequence;
++  }
++
++  /** Orders with a sequence greater than `after`, in creation order. */
++  findPage(limit: number, after = 0): OrderPageResult {
++    const rows: Array<{ order: Order; seq: number }> = [];
++    for (const order of this.store.findAll()) {
++      const seq = this.sequences.get(order.id);
++      if (seq === undefined || seq <= after) continue;
++      rows.push({ order, seq });
++      if (rows.length > limit) break;
++    }
++
++    const page = rows.slice(0, limit);
++    return {
++      orders: page.map((row) => row.order),
++      lastPosition: rows.length > limit ? page[page.length - 1]?.seq : undefined
++    };
++  }
+ }
+diff --git a/src/modules/orders/order.routes.ts b/src/modules/orders/order.routes.ts
+index 01c04d5..59018ee 100644
+--- a/src/modules/orders/order.routes.ts
++++ b/src/modules/orders/order.routes.ts
+@@ -1,8 +1,29 @@
+ import type { FastifyInstance } from 'fastify';
+-import { NotFoundError } from '../../errors.js';
++import { NotFoundError, ValidationError } from '../../errors.js';
+ import type { OrderRepository } from './order.repository.js';
++import { encodeCursor } from './cursor.js';
++import { listOrdersQuerySchema, type OrderPage } from './order.schema.js';
+ 
+ export function registerOrderRoutes(app: FastifyInstance, orders: OrderRepository): void {
++  app.get('/orders', async (request) => {
++    const parsed = listOrdersQuerySchema.safeParse(request.query);
++    if (!parsed.success) throw new ValidationError(parsed.error.flatten());
++
++    const { limit, cursor } = parsed.data;
++    // Depends on current repository state (latest issued sequence), so it can't
++    // be expressed in the stateless zod schema.
++    if (cursor !== undefined && cursor > orders.latestSequence) {
++      throw new ValidationError({ fieldErrors: { cursor: ['Malformed cursor'] } });
++    }
++
++    const { orders: data, lastPosition } = orders.findPage(limit, cursor);
++    const page: OrderPage = {
++      data,
++      nextCursor: lastPosition === undefined ? null : encodeCursor(lastPosition)
++    };
++    return page;
++  });
++
+   app.get<{ Params: { id: string } }>('/orders/:id', async (request) => {
+     const order = orders.findById(request.params.id);
+     if (!order) throw new NotFoundError('Order', request.params.id);
+diff --git a/src/modules/orders/order.schema.ts b/src/modules/orders/order.schema.ts
+index 58da397..638780a 100644
+--- a/src/modules/orders/order.schema.ts
++++ b/src/modules/orders/order.schema.ts
+@@ -1,3 +1,6 @@
++import { z } from 'zod';
++import { decodeCursor } from './cursor.js';
++
+ export type OrderStatus = 'pending' | 'paid' | 'cancelled';
+ 
+ export interface OrderItem {
+@@ -17,3 +20,36 @@ export interface Order {
+   status: OrderStatus;
+   createdAt: string;
+ }
++
++export const DEFAULT_PAGE_LIMIT = 20;
++export const MAX_PAGE_LIMIT = 100;
++
++export const listOrdersQuerySchema = z.object({
++  limit: z
++    .string()
++    .regex(/^\d+$/, 'limit must be an integer')
++    .transform(Number)
++    .pipe(z.number().int().min(1).max(MAX_PAGE_LIMIT))
++    .default(String(DEFAULT_PAGE_LIMIT)),
++  // Decoded to the numeric keyset position; invalid cursors fail validation.
++  cursor: z
++    .string()
++    .min(1)
++    .max(256)
++    .transform((raw, ctx) => {
++      const position = decodeCursor(raw);
++      if (position === undefined) {
++        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Malformed cursor' });
++        return z.NEVER;
++      }
++      return position;
++    })
++    .optional()
++});
++
++export type ListOrdersQuery = z.infer<typeof listOrdersQuerySchema>;
++
++export interface OrderPage {
++  data: Order[];
++  nextCursor: string | null;
++}
+diff --git a/test/order-pagination.test.ts b/test/order-pagination.test.ts
+new file mode 100644
+index 0000000..8e3bb2a
+--- /dev/null
++++ b/test/order-pagination.test.ts
+@@ -0,0 +1,240 @@
++import { describe, expect, it } from 'vitest';
++import { decodeCursor, encodeCursor } from '../src/modules/orders/cursor.js';
++import { setup } from './helpers.js';
++
++type Deps = ReturnType<typeof setup>['deps'];
++
++function seed(deps: Deps, count: number): string[] {
++  return Array.from({ length: count }, (_, i) =>
++    deps.orders.create({
++      customerId: 'c1',
++      items: [{ sku: `SKU-${i}`, quantity: 1, unitPriceCents: 100 }]
++    }).id
++  );
++}
++
++function b64(value: unknown): string {
++  return Buffer.from(JSON.stringify(value), 'utf8').toString('base64url');
++}
++
++describe('cursor', () => {
++  it('round trips a position', () => {
++    for (const p of [1, 42, 1000, Number.MAX_SAFE_INTEGER]) {
++      expect(decodeCursor(encodeCursor(p))).toBe(p);
++    }
++  });
++
++  it('rejects garbage', () => {
++    expect(decodeCursor('not a cursor!')).toBeUndefined();
++    expect(decodeCursor('abc')).toBeUndefined();
++    expect(decodeCursor('')).toBeUndefined();
++    expect(decodeCursor(b64('str'))).toBeUndefined();
++    expect(decodeCursor(b64(null))).toBeUndefined();
++  });
++
++  it('rejects an unencrypted plain JSON payload', () => {
++    expect(decodeCursor(b64({ v: 1, p: 1 }))).toBeUndefined();
++  });
++
++  it('rejects a truncated cursor', () => {
++    const cursor = encodeCursor(42);
++    for (const len of [1, 10, 16, 28, cursor.length - 1]) {
++      expect(decodeCursor(cursor.slice(0, len))).toBeUndefined();
++    }
++  });
++
++  it('rejects a tampered cursor (any single flipped byte)', () => {
++    const buf = Buffer.from(encodeCursor(42), 'base64url');
++    for (let i = 0; i < buf.length; i++) {
++      const copy = Buffer.from(buf);
++      copy[i] = (copy[i] ?? 0) ^ 0xff;
++      expect(decodeCursor(copy.toString('base64url'))).toBeUndefined();
++    }
++  });
++
++  it('does not contain a readable plain payload', () => {
++    const cursor = encodeCursor(123456);
++    const text = Buffer.from(cursor, 'base64url').toString('latin1');
++    expect(text).not.toContain('"p"');
++    expect(text).not.toContain('"v"');
++    expect(text).not.toContain('123456');
++    expect(cursor).not.toBe(b64({ v: 1, p: 123456 }));
++  });
++
++  it('is not a raw number', () => {
++    expect(encodeCursor(7)).not.toMatch(/^\d+$/);
++  });
++});
++
++describe('GET /orders pagination', () => {
++  it('returns an empty page for an empty store', async () => {
++    const { app } = setup();
++    const res = await app.inject({ method: 'GET', url: '/orders' });
++    expect(res.statusCode).toBe(200);
++    expect(res.json()).toEqual({ data: [], nextCursor: null });
++  });
++
++  it('defaults to 20 items, oldest first', async () => {
++    const { app, deps } = setup();
++    const ids = seed(deps, 25);
++    const res = await app.inject({ method: 'GET', url: '/orders' });
++    const body = res.json();
++    expect(res.statusCode).toBe(200);
++    expect(body.data.map((o: { id: string }) => o.id)).toEqual(ids.slice(0, 20));
++    expect(body.nextCursor).toEqual(expect.any(String));
++  });
++
++  it('walks all pages without skips or repeats', async () => {
++    const { app, deps } = setup();
++    const ids = seed(deps, 7);
++    const seen: string[] = [];
++    let url = '/orders?limit=3';
++    for (let i = 0; i < 10; i++) {
++      const body = (await app.inject({ method: 'GET', url })).json();
++      seen.push(...body.data.map((o: { id: string }) => o.id));
++      if (body.nextCursor === null) break;
++      url = `/orders?limit=3&cursor=${body.nextCursor}`;
++    }
++    expect(seen).toEqual(ids);
++  });
++
++  it('returns null nextCursor on an exact-multiple boundary', async () => {
++    const { app, deps } = setup();
++    seed(deps, 6);
++    const first = (await app.inject({ method: 'GET', url: '/orders?limit=3' })).json();
++    expect(first.data).toHaveLength(3);
++    expect(first.nextCursor).not.toBeNull();
++    const second = (
++      await app.inject({ method: 'GET', url: `/orders?limit=3&cursor=${first.nextCursor}` })
++    ).json();
++    expect(second.data).toHaveLength(3);
++    expect(second.nextCursor).toBeNull();
++  });
++
++  it('does not skip or repeat when orders are created between requests', async () => {
++    const { app, deps } = setup();
++    const ids = seed(deps, 4);
++    const first = (await app.inject({ method: 'GET', url: '/orders?limit=2' })).json();
++    const added = seed(deps, 2);
++    const second = (
++      await app.inject({ method: 'GET', url: `/orders?limit=2&cursor=${first.nextCursor}` })
++    ).json();
++    const third = (
++      await app.inject({ method: 'GET', url: `/orders?limit=2&cursor=${second.nextCursor}` })
++    ).json();
++    const all = [...first.data, ...second.data, ...third.data].map((o: { id: string }) => o.id);
++    expect(all).toEqual([...ids, ...added]);
++    expect(third.nextCursor).toBeNull();
++  });
++
++  it('does not expose storage details in the cursor', async () => {
++    const { app, deps } = setup();
++    const ids = seed(deps, 3);
++    const body = (await app.inject({ method: 'GET', url: '/orders?limit=1' })).json();
++    expect(body.nextCursor).not.toMatch(/^\d+$/);
++    expect(body.nextCursor).not.toContain(ids[0]);
++  });
++
++  it.each(['0', '101', 'abc', '1.5', '-1', ''])('rejects invalid limit %j', async (limit) => {
++    const { app } = setup();
++    const res = await app.inject({ method: 'GET', url: `/orders?limit=${limit}` });
++    expect(res.statusCode).toBe(400);
++    expect(res.json().error.code).toBe('VALIDATION_ERROR');
++  });
++
++  it('accepts limit boundaries 1 and 100', async () => {
++    const { app } = setup();
++    expect((await app.inject({ method: 'GET', url: '/orders?limit=1' })).statusCode).toBe(200);
++    expect((await app.inject({ method: 'GET', url: '/orders?limit=100' })).statusCode).toBe(200);
++  });
++
++  it.each(['garbage', 'abc'])('rejects malformed cursor %s', async (cursor) => {
++    const { app, deps } = setup();
++    seed(deps, 2);
++    const res = await app.inject({ method: 'GET', url: `/orders?cursor=${cursor}` });
++    expect(res.statusCode).toBe(400);
++    expect(res.json().error.code).toBe('VALIDATION_ERROR');
++    expect(res.json().error.details.fieldErrors.cursor).toBeDefined();
++  });
++
++  it('rejects a well-formed cursor past the latest issued sequence', async () => {
++    const { app, deps } = setup();
++    seed(deps, 2);
++    const res = await app.inject({ method: 'GET', url: `/orders?cursor=${encodeCursor(999)}` });
++    expect(res.statusCode).toBe(400);
++    expect(res.json().error.code).toBe('VALIDATION_ERROR');
++    expect(res.json().error.details.fieldErrors.cursor).toBeDefined();
++  });
++
++  it('rejects an empty cursor', async () => {
++    const { app } = setup();
++    const res = await app.inject({ method: 'GET', url: '/orders?cursor=' });
++    expect(res.statusCode).toBe(400);
++    expect(res.json().error.code).toBe('VALIDATION_ERROR');
++  });
++
++  it('rejects a 256-char cursor (within length limit, fails decoding)', async () => {
++    const { app } = setup();
++    const res = await app.inject({ method: 'GET', url: `/orders?cursor=${'A'.repeat(256)}` });
++    expect(res.statusCode).toBe(400);
++    expect(res.json().error.code).toBe('VALIDATION_ERROR');
++  });
++
++  it('rejects a 257-char cursor (over length limit)', async () => {
++    const { app } = setup();
++    const res = await app.inject({ method: 'GET', url: `/orders?cursor=${'A'.repeat(257)}` });
++    expect(res.statusCode).toBe(400);
++    expect(res.json().error.code).toBe('VALIDATION_ERROR');
++  });
++
++  it('rejects a repeated limit query param', async () => {
++    const { app } = setup();
++    const res = await app.inject({ method: 'GET', url: '/orders?limit=1&limit=2' });
++    expect(res.statusCode).toBe(400);
++    expect(res.json().error.code).toBe('VALIDATION_ERROR');
++  });
++
++  it('limit=1 returns exactly one item and a non-null nextCursor', async () => {
++    const { app, deps } = setup();
++    const ids = seed(deps, 3);
++    const body = (await app.inject({ method: 'GET', url: '/orders?limit=1' })).json();
++    expect(body.data.map((o: { id: string }) => o.id)).toEqual([ids[0]]);
++    expect(body.nextCursor).toEqual(expect.any(String));
++  });
++
++  it('limit=100 with 101 orders returns 100 then 1', async () => {
++    const { app, deps } = setup();
++    const ids = seed(deps, 101);
++    const first = (await app.inject({ method: 'GET', url: '/orders?limit=100' })).json();
++    expect(first.data).toHaveLength(100);
++    expect(first.nextCursor).not.toBeNull();
++    const second = (
++      await app.inject({ method: 'GET', url: `/orders?limit=100&cursor=${first.nextCursor}` })
++    ).json();
++    expect(second.data.map((o: { id: string }) => o.id)).toEqual([ids[100]]);
++    expect(second.nextCursor).toBeNull();
++  });
++
++  it('default limit with exactly 21 orders returns 20 then 1', async () => {
++    const { app, deps } = setup();
++    seed(deps, 21);
++    const first = (await app.inject({ method: 'GET', url: '/orders' })).json();
++    expect(first.data).toHaveLength(20);
++    expect(first.nextCursor).not.toBeNull();
++    const second = (
++      await app.inject({ method: 'GET', url: `/orders?cursor=${first.nextCursor}` })
++    ).json();
++    expect(second.data).toHaveLength(1);
++    expect(second.nextCursor).toBeNull();
++  });
++
++  it('still serves /orders/:id and 404s unknown ids', async () => {
++    const { app, deps } = setup();
++    const [id] = seed(deps, 1);
++    const ok = await app.inject({ method: 'GET', url: `/orders/${id}` });
++    expect(ok.statusCode).toBe(200);
++    expect(ok.json().id).toBe(id);
++    const missing = await app.inject({ method: 'GET', url: '/orders/nope' });
++    expect(missing.statusCode).toBe(404);
++  });
++});

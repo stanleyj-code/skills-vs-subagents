@@ -1,10 +1,11 @@
-import { settings } from './config.mjs';
+import { paths, settings } from './config.mjs';
 import { runCommand } from './shell.mjs';
 
 const allowedTools = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Skill', 'Task', 'Agent', 'Bash(npm:*)', 'Bash(npx:*)', 'Bash(node:*)', 'Bash(git:*)', 'Bash(ls:*)', 'Bash(cat:*)'];
 
-export function buildClaudeArgs(prompt) {
+export function buildClaudeArgs(prompt, tools = allowedTools, extraArgs = []) {
   return [
+    ...extraArgs,
     '-p',
     prompt,
     '--output-format',
@@ -17,7 +18,7 @@ export function buildClaudeArgs(prompt) {
     '--permission-mode',
     'acceptEdits',
     '--allowedTools',
-    allowedTools.join(','),
+    tools.join(','),
     '--setting-sources',
     'project',
     '--strict-mcp-config',
@@ -26,9 +27,9 @@ export function buildClaudeArgs(prompt) {
   ];
 }
 
-export async function runClaude(appPath, prompt, timeoutMs = settings.runTimeoutMs) {
+export async function runClaude(appPath, prompt, timeoutMs = settings.runTimeoutMs, tools = allowedTools, extraArgs = []) {
   const startedAt = Date.now();
-  const result = await runCommand(settings.claudeBin, buildClaudeArgs(prompt), { cwd: appPath, timeoutMs });
+  const result = await runCommand(settings.claudeBin, buildClaudeArgs(prompt, tools, extraArgs), { cwd: appPath, timeoutMs, env: { CLAUDE_CONFIG_DIR: paths.cleanConfigDir } });
   return { ...result, wallMs: Date.now() - startedAt };
 }
 
@@ -58,6 +59,7 @@ function collectToolUses(events) {
 
 export function parseTranscript(transcript) {
   const events = parseEvents(transcript);
+  const init = events.find((event) => event.type === 'system' && event.subtype === 'init');
   const final = [...events].reverse().find((event) => event.type === 'result');
   const toolUses = collectToolUses(events);
   const skillCalls = toolUses.filter((use) => use.name === 'Skill').map((use) => use.input.skill ?? use.input.command ?? 'unknown');
@@ -65,6 +67,10 @@ export function parseTranscript(transcript) {
     .filter((use) => use.name === 'Task' || use.name === 'Agent')
     .map((use) => use.input.subagent_type ?? 'unknown');
   return {
+    initModel: init?.model ?? null,
+    claudeVersion: init?.claude_code_version ?? null,
+    initSkills: init?.skills ?? [],
+    initAgents: init?.agents ?? [],
     hasResult: Boolean(final),
     isError: final?.is_error ?? true,
     resultText: typeof final?.result === 'string' ? final.result : '',

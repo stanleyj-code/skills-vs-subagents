@@ -1,0 +1,31 @@
+diff --git a/src/modules/orders/pricing.ts b/src/modules/orders/pricing.ts
+index f35f25c..5322dcd 100644
+--- a/src/modules/orders/pricing.ts
++++ b/src/modules/orders/pricing.ts
+@@ -10,8 +10,8 @@ export interface OrderTotals {
+ 
+ export function calculateTotals(items: OrderItem[], discountPercent = 0): OrderTotals {
+   const subtotalCents = items.reduce((sum, item) => sum + item.quantity * item.unitPriceCents, 0);
+-  const taxCents = Math.round(subtotalCents * TAX_RATE);
+   const discountCents = Math.round(subtotalCents * (discountPercent / 100));
++  const taxCents = Math.round((subtotalCents - discountCents) * TAX_RATE);
+   const totalCents = subtotalCents - discountCents + taxCents;
+   return { subtotalCents, taxCents, totalCents };
+ }
+diff --git a/test/orders.test.ts b/test/orders.test.ts
+index f99c974..19be59f 100644
+--- a/test/orders.test.ts
++++ b/test/orders.test.ts
+@@ -21,4 +21,12 @@ describe('orders', () => {
+       totalCents: 11800
+     });
+   });
++
++  it('applies tax after the discount', () => {
++    expect(calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 10000 }], 10)).toEqual({
++      subtotalCents: 10000,
++      taxCents: 1620,
++      totalCents: 10620
++    });
++  });
+ });

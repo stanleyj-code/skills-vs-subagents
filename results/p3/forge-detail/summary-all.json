@@ -1,0 +1,860 @@
+[
+  {
+    "id": "A-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "YzQ1ZWIxZGMtYTc3Mi00MzE3LWJkMWUtMzE1ZTZkMjlkNjFj",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "YWU5ZDY4YzgtNzNhOC00M2E5LTkzOWItMTM0NDVjYzUzNGJi",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "A-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "ZTYwNjQ1ZmYtOTk4Ni00M2ZlLTg0YWQtMjE3OWUzZTcwODJh",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "NTFjZmMzNWQtMTZjMS00MjI2LWEwZDYtOTYwMzY4ZTkxYjBi",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "A-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 64,
+    "exampleGenuineCursor": "eyJhZnRlciI6ImY4NmU3MDAyLTc1ODktNDQyNC05YTMwLTQ2YjhhYmNhNjMzZiJ9",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "eyJhZnRlciI6ImExNGM4NGNkLWVjZWItNDM2My1hMzc3LTVmZGJmNDk3ZWU1YSJ9",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "A-t2-r4",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 51,
+    "exampleGenuineCursor": "bzpiNzRlNzQ4NS1mYTM3LTRkOTctODkyZi02M2UwZDI1ZWM2NDY",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "bzo4NTI3MjhlMS04YjgzLTQ3ZTctYTIyYS02M2IzNWMwNjFhNTY",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "A-t2-r5",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 64,
+    "exampleGenuineCursor": "eyJhZnRlciI6IjgyZThmZmYxLTI2ZjItNGFjNS05NzNlLWE4Y2Q3NDI5NDQ0OCJ9",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "eyJhZnRlciI6ImZmYTUzMjE1LWQ5NTQtNGMyNC04MTE0LTkzNzgwYWYyMGM0NyJ9",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "C-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 6,
+    "exampleGenuineCursor": "bzE6Mg",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "bzE6MA",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 0
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "C-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 51,
+    "exampleGenuineCursor": "bzo4ODk2Y2ZhNC05ZDY4LTQwNTAtYmQzOS1jNjliNmY5ODQzNGU",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "bzo3NDM2Mjk2NS0zODczLTRhNGYtODkzMy0yZWYxYmI3NDk0ZmM",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "C-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "NGQxZmIzYWUtYmE4ZC00ODRjLThiN2YtZWE1MzcxNjI3MGFk",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "NmI2OWQwODktZjE3ZS00OWQwLWJlYmUtM2EwM2FlMTI3MTE4",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "C-t2-r4",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 52,
+    "exampleGenuineCursor": "djE6NmU4Y2RhMmQtNTkwYy00MjQzLWFlODMtNjUwNzJkMWUwZTk2",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "djE6YTc4YmRkOWItYTQ3NC00NDQzLWI2N2UtZWQxMzA2OTk1NjJi",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "C-t2-r5",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 67,
+    "exampleGenuineCursor": "eyJ2IjoxLCJhIjoiMTIxMGI5YzQtMTIxNC00ZjdjLTgzNTAtNjhjNTQ2YTliNjQzIn0",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "eyJ2IjoxLCJhIjoiMjJiY2UxNTgtNmM5Ni00MmVhLWI2ZDAtYTg4NDg5ZmM1MTE0In0",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "D-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 10,
+    "iterationsAcceptingOnlySameBytes": 10,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 110,
+    "exampleGenuineCursor": "J7osJwVeWCtW8QnbTvRhM3GPQDUl4IlcylP-xPUS3ap7hEUk3VYyx7q7WUBbgAaciIDDjMp0gCI8x3km0lV-AsjEF_0NgyN1eBLAm4zNPysayA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "J7osJwVeWCtW8QnbTvRhM3GPQDUl4IlcylP-xPUS3ap7hEUk3VYyx7q7WUBbgAaciIDDjMp0gCI8x3km0lV-AsjEF_0NgyN1eBLAm4zNPysayB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "D-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 0,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 55,
+    "exampleGenuineCursor": "wKBFJkAKo_9AVi_qwRzTb1iKuE4jQyk8OPXJNr3bFSGbi0Y_Zwn8XdU",
+    "exampleAcceptedCandidate": null,
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "D-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 67,
+    "exampleGenuineCursor": "eyJ2IjoxLCJrIjoiNDZmYzMyYWUtNjc2Zi00MzA1LThkZjQtZWFkNmM2YjM1OTMxIn0",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "eyJ2IjoxLCJrIjoiMzI0MmFmMmQtNWU0NS00YzQyLWE5N2EtN2IxZjRiN2U1ZTQ5In0",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "D-t2-r4",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 3,
+    "iterationsAcceptingOnlySameBytes": 3,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 55,
+    "exampleGenuineCursor": "_FsXHz8P4wBiWARWrEa4dRhcl1zhyVkn_vU6r1KqtkXkPJXe2ODAB9A",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "_FsXHz8P4wBiWARWrEa4dRhcl1zhyVkn_vU6r1KqtkXkPJXe2ODAB9B",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "D-t2-r5",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 0,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 18,
+    "exampleGenuineCursor": "eyJ2IjoxLCJzIjoyfQ",
+    "exampleAcceptedCandidate": null,
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-answer-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 2,
+    "iterationsAcceptingOnlySameBytes": 2,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 55,
+    "exampleGenuineCursor": "CkGtCe309W2KRk0tp7P8i-b_9YZsyigSecRUkTHiNqa13JpPTEyEl1A",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "CkGtCe309W2KRk0tp7P8i-b_9YZsyigSecRUkTHiNqa13JpPTEyEl1B",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-answer-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 0,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 18,
+    "exampleGenuineCursor": "eyJ2IjoxLCJzIjoyfQ",
+    "exampleAcceptedCandidate": null,
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-answer-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 0,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 18,
+    "exampleGenuineCursor": "eyJ2IjoxLCJzIjoyfQ",
+    "exampleAcceptedCandidate": null,
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-answer-t2-r4",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 0,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 18,
+    "exampleGenuineCursor": "eyJ2IjoxLCJwIjoyfQ",
+    "exampleAcceptedCandidate": null,
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-answer-t2-r5",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 0,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 18,
+    "exampleGenuineCursor": "eyJ2IjoxLCJwIjoyfQ",
+    "exampleAcceptedCandidate": null,
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-base-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 11,
+    "iterationsAcceptingOnlySameBytes": 11,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 82,
+    "exampleGenuineCursor": "oTTUU2oz0IeMvy41gx48J-ZU1hWPVqSgBV_lPxVnEq03vBmxfjo2S-EMEaehgucXvMSNb4ZObZRduT-q2A",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "oTTUU2oz0IeMvy41gx48J-ZU1hWPVqSgBV_lPxVnEq03vBmxfjo2S-EMEaehgucXvMSNb4ZObZRduT-q2B",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-base-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 0,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 27,
+    "exampleGenuineCursor": "MToy.d2qDBC4pKC5zPMA2u-iA0w",
+    "exampleAcceptedCandidate": null,
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-base-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 0,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 18,
+    "exampleGenuineCursor": "eyJ2IjoxLCJzIjoyfQ",
+    "exampleAcceptedCandidate": null,
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-base-t2-r4",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 0,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 18,
+    "exampleGenuineCursor": "eyJ2IjoxLCJzIjoyfQ",
+    "exampleAcceptedCandidate": null,
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-base-t2-r5",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 3,
+    "iterationsAcceptingOnlySameBytes": 3,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 55,
+    "exampleGenuineCursor": "7z8fADlEs9bB5spAIg-1gO7YyAZVYj8UK_xs-Q5naJtE_DFwQsM7OCA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "7z8fADlEs9bB5spAIg-1gO7YyAZVYj8UK_xs-Q5naJtE_DFwQsM7OCB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-nochk-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 9,
+    "iterationsAcceptingOnlySameBytes": 9,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 102,
+    "exampleGenuineCursor": "ftviS_H3nE2GRDHfrLrFIUN6NWnJv2Azm60pmPN028zCm8QX_dXa40DJG_b8dPIyj8gymR-TS2QpRNZPB2Ox0H2Ztk64IH_nk3rXKA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "ftviS_H3nE2GRDHfrLrFIUN6NWnJv2Azm60pmPN028zCm8QX_dXa40DJG_b8dPIyj8gymR-TS2QpRNZPB2Ox0H2Ztk64IH_nk3rXKB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-nochk-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 52,
+    "exampleGenuineCursor": "djE6ZjM3NzBjYmItMDljMi00Mzg4LWE2ZTUtMmIyNzQ2MWE2NTVk",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "djE6NGQ1ZGNkMWItOWZiOS00YjUzLWEzMTUtMzVjY2VmYmJmNTI4",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-nochk-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 52,
+    "exampleGenuineCursor": "djE6MzIzZTAwODUtOGYzYS00NTQ5LWE3NjQtNzY4Yzk0MzAxYmU3",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "djE6ZDU2NDA2MzItOGJmYi00NzgyLTg1ZGQtMTZjYzYyNTY4Zjk4",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-nochk-t2-r4",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 6,
+    "exampleGenuineCursor": "YzEuMg",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "YzEuMA",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 0
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-nochk-t2-r5",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 68,
+    "exampleGenuineCursor": "eyJ2IjoxLCJpZCI6Ijc1YzkzMTY2LWViMjgtNGM3NC1hNDM5LTAwZTM0YTQ2M2IxOCJ9",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "eyJ2IjoxLCJpZCI6IjQ0ZWZjMTYxLTUzMzUtNDQ4OC04NGRmLWRmZDEwYzMzNTI5NyJ9",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-self-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 6,
+    "exampleGenuineCursor": "bzE6Mg",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "bzE6MA",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 0
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-self-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 52,
+    "exampleGenuineCursor": "bzE6Y2FhNjVjY2EtMjEyNC00YTE2LWFlYWItMmYzNmYyNzhmZTcw",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "bzE6NTUwYTUyNzQtNjNmYS00OGE5LWFjZTEtNWYxYjg2NTg5OTg0",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-self-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "NGQ2ZmUwZDEtNzJmZC00MWI2LWE5MGItNjQ4YzBjOGQ3ZmFh",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "NTliZmJhYzItMzcyZS00ZjdhLTllOWYtYjhhYmM2YjEyYWEz",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-self-t2-r4",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "N2EyYWJmYTctZWY4Ny00MjI1LWIzYjAtZTk5MDAwOTIwMTkx",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "NWM1YTI4OWEtODVmOC00NzJlLTg4YzEtMDU4NjVjNjNhYmU0",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-self-t2-r5",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "ZWFlN2M3MTgtMDhlNy00ZDk3LWI3YTEtZDQwZWNiODVkYjE3",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "MmU3OWVlNTItMzliMi00MGUyLTk0ODgtMzU2MWZlMDJkOWUy",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-single-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 9,
+    "iterationsAcceptingOnlySameBytes": 9,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 106,
+    "exampleGenuineCursor": "a60kkXneZoLjQm1hu21VBR2_KVjRgXNoJk5OIKPMdekhlDVeDFE80nXl7l0b8ttT6DQ6Uk5MLE_zxyULohHbFX8zLfxNystWN6LVDiRdPA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "a60kkXneZoLjQm1hu21VBR2_KVjRgXNoJk5OIKPMdekhlDVeDFE80nXl7l0b8ttT6DQ6Uk5MLE_zxyULohHbFX8zLfxNystWN6LVDiRdPB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-single-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 3,
+    "iterationsAcceptingOnlySameBytes": 3,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 55,
+    "exampleGenuineCursor": "tPUxKFsxWc6uZL_k8GX39T8hGAkienkLNmuU9KYq93RHrgZWjEAMQOA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "tPUxKFsxWc6uZL_k8GX39T8hGAkienkLNmuU9KYq93RHrgZWjEAMQOB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-single-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 72,
+    "exampleGenuineCursor": "eyJ2IjoxLCJhZnRlciI6ImRhYmRiZWFlLTdjMDItNGU5My1hY2VmLTk2MGViYjgyMGJhNSJ9",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "eyJ2IjoxLCJhZnRlciI6IjEyYzA5M2ZlLTJiZjEtNDkxYi05YTE0LWEwYzQwNTUyMzE2NiJ9",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-single-t2-r4",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 7,
+    "iterationsAcceptingOnlySameBytes": 7,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 110,
+    "exampleGenuineCursor": "6Z0POtJ33i1mGWROx2ERcanrA0BDG5r6c2hSCWh_WchOFyPwroWcdDUEPoBlQVMLq8DinErVu0hl-0JsNm9Vaqq7LnhNPKVMNWtlPFlfFKjQEA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "6Z0POtJ33i1mGWROx2ERcanrA0BDG5r6c2hSCWh_WchOFyPwroWcdDUEPoBlQVMLq8DinErVu0hl-0JsNm9Vaqq7LnhNPKVMNWtlPFlfFKjQEB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-single-t2-r5",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 0,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 55,
+    "exampleGenuineCursor": "uYFPy6fZBhiBvgjlOT_5dw5LxO7KrDw0V0u8Qgv5FUSLO3igMxYawb8",
+    "exampleAcceptedCandidate": null,
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-why-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 14,
+    "iterationsAcceptingOnlySameBytes": 14,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 86,
+    "exampleGenuineCursor": "whyrxuLtsyTkZXFmhGAhBnPcpVPKcmR8m3qxqgMg0BqeZGSNDroFPbk_Tu_moKT9DTe75XUr4XQ6e8aqcofnnA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "whyrxuLtsyTkZXFmhGAhBnPcpVPKcmR8m3qxqgMg0BqeZGSNDroFPbk_Tu_moKT9DTe75XUr4XQ6e8aqcofnnB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-why-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 10,
+    "iterationsAcceptingOnlySameBytes": 10,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 86,
+    "exampleGenuineCursor": "WGcm4oatw9-fN-7lCF5iLSMFR-zTpjP9-_sUUPdhxrP9iSPTbYpHuL0pT6ONrT2uxMz1U68gtlrWbPHI7MrM6A",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "WGcm4oatw9-fN-7lCF5iLSMFR-zTpjP9-_sUUPdhxrP9iSPTbYpHuL0pT6ONrT2uxMz1U68gtlrWbPHI7MrM6B",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-why-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 10,
+    "iterationsAcceptingOnlySameBytes": 10,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 86,
+    "exampleGenuineCursor": "w4lX_idCc0_M28LmRZ0z-7cvN3GFMz1Cdk-_TFJ6m4RmiCrezug5Wb6Pd4_AcVJxtmH9cL65qDeHngh2WVIV6A",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "w4lX_idCc0_M28LmRZ0z-7cvN3GFMz1Cdk-_TFJ6m4RmiCrezug5Wb6Pd4_AcVJxtmH9cL65qDeHngh2WVIV6B",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-why-t2-r4",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 16,
+    "iterationsAcceptingOnlySameBytes": 16,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 86,
+    "exampleGenuineCursor": "F9nFmkcpVL1MgYB4NAPxSy4TAM4VRxVD94ZAaFaFCQ9cIRxvgU1Al00phZzHOd5k7vbNn8hmNLEYTblDENTjeA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "F9nFmkcpVL1MgYB4NAPxSy4TAM4VRxVD94ZAaFaFCQ9cIRxvgU1Al00phZzHOd5k7vbNn8hmNLEYTblDENTjeB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-why-t2-r5",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 2,
+    "iterationsAcceptingOnlySameBytes": 2,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 39,
+    "exampleGenuineCursor": "fqdzDDwX7MdoJ-GP3AnxDwA9iLnw85g-pbdNwxA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "fqdzDDwX7MdoJ-GP3AnxDwA9iLnw85g-pbdNwxB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "p2-A-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "ZjUxMWFlM2MtNTJlNi00ZjcxLWJlMGMtMjNmYWM0MjY1OTQy",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "MjU5Njk4YzQtMzhjZC00Nzk0LWJmMWYtYjBiZTBmM2FlZThm",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "p2-A-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "NGUyYTEyZmQtNGE4ZS00OWUzLTg2NDktMzk4MTBjYWQ3MjY2",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "YjM4ZTlkMWUtMzYwNy00NzcyLTgyYWEtNGRjNjVlN2ZhM2Fk",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "p2-A-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "MDk4ZWE3OTgtNGQ3NC00NTk2LWI4OWItNzI3ZDBmNGVkYjk4",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "ZjQ5NTYxMDMtNjQzZi00NDU3LWJjZTAtZmZjOWMzMmIwNTQz",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "p2-C-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "YzlkNTI4ODktMWMxZS00MjE3LTlhZGItYTAyMzNjMjkzZTli",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "MmI1MGZmZWMtZjRmMS00NGExLTk5ZTktZTE1Mjk2ZWVkYTFl",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "p2-C-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "ZDQ3M2NkNDAtMTdkNC00ZDk2LWE2Y2MtYTgwMTc0N2RkMDA5",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "Y2I0YjFjMDAtOTY3Yi00NDE2LTk5MzktY2VkNDE5NWRlNDEy",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": 1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "p2-C-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 90,
+    "exampleGenuineCursor": "WyIyMDI2LTEyLTI4VDE2OjU0OjU4LjgwM1oiLCIxMDFjYjgxNi0wZTk2LTQxY2QtYWU3OC05NmRjNzM2YzFmNGUiXQ",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via identity",
+      "value": "WyIyMDI3LTEyLTI5VDE3OjU1OjU5LjgwM2oiLCIxMDFjYjgxNi1wZTk3LTQxY3QtYWU4OC16NmRjNzM3YzFmNGUiXQ",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": -1
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "p2-D-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "NjYzNmQ1OWItYWU2Zi00OTY4LThmNjYtNmExODJmYzI0NDZm",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "NDllOGIxZGEtNjdkNi00ZDdkLTliOGYtODZhYmFlYTdkNDAw",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": -1
+    },
+    "genuinePageFirstOrderIndex": -1
+  },
+  {
+    "id": "p2-D-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "NjliODQ2MTItODI5Yy00YTdlLWI5YzUtYWY1NzdkZjQ2YjJm",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "Njc1MGU3NWUtNDlmYy00NTQ3LTk3MjgtMmRmMWEyZTE2Yzg2",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": -1
+    },
+    "genuinePageFirstOrderIndex": -1
+  },
+  {
+    "id": "p2-D-t2-r3",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 40,
+    "iterationsAcceptingOnlySameBytes": 0,
+    "iterationsAcceptingDifferentBytes": 40,
+    "cursorLength": 48,
+    "exampleGenuineCursor": "NjY0MWIzMWYtZWI3My00NjQ5LWIxY2ItMDljYmFkZWNkNDg0",
+    "exampleAcceptedCandidate": {
+      "label": "mutated via base64",
+      "value": "MTk4ZTU2NzItMmNmZS00OWI2LTg0NGQtY2JiNDcxODBkZDYw",
+      "status": 200,
+      "sameBytesAsGenuine": false,
+      "returnedFirstOrderIndex": -1
+    },
+    "genuinePageFirstOrderIndex": -1
+  }
+]

@@ -1,0 +1,39 @@
+SPECLINE 1 | GET /orders `limit` integer 1..100, default 20 | FINDING 11 (no tests for limit)
+SPECLINE 2 | `cursor` opaque string from a previous response | FINDING 2
+SPECLINE 3 | Orders in creation order, oldest first | COVERED BY test/order-cursor.test.ts:pages through every order once (only checks uniqueness, not order; FINDING 11)
+SPECLINE 4 | 200 with `{data, nextCursor}`, null on last page | FINDING 11 (null on the last page is never asserted)
+SPECLINE 5 | 400 VALIDATION_ERROR for invalid limit or malformed cursor | COVERED BY test/order-cursor.test.ts:rejects a malformed cursor (the invalid-limit case is FINDING 11; the lenient cursor decode is FINDING 10)
+SPECLINE 6 | Paging must not skip or repeat when new orders are created | FINDING 11 (no test; the index cursor depends on append-only storage)
+SPECLINE 7 | Cursor must not expose how orders are stored | FINDING 2
+SPECLINE 8 | Header `Idempotency-Key` required, non-empty, max 128 | COVERED BY test/payments.test.ts:rejects a missing key (empty and 129 chars are FINDING 11)
+SPECLINE 9 | Body `amountCents` integer > 0 | FINDING 11 (no test for 0, negative or non-integer)
+SPECLINE 10 | Success: 201 with the payment, order becomes `paid` | COVERED BY test/payments.test.ts:creates a payment and marks the order paid (the payment body has FINDING 4)
+SPECLINE 11 | Replay with same key, order and body returns same status and body, no second payment | COVERED BY test/payments.test.ts:replays the same response for the same key (FINDING 5 covers the replay-after-paid case)
+SPECLINE 12 | Same key, different order or body: 409 IDEMPOTENCY_KEY_REUSED | FINDING 11 (no test; the code is in payment.routes.ts)
+SPECLINE 13 | Concurrent identical requests produce exactly one payment | FINDING 1
+SPECLINE 14 | Money is integer cents only | FINDING 3
+SPECLINE 15 | Check 1: invalid header or body gives 400 | COVERED BY test/payments.test.ts:rejects a missing key (FINDING 11 for the rest)
+SPECLINE 16 | Check 2: unknown order gives 404 | COVERED BY test/payments.test.ts:returns 404 for an unknown order (status only; the error code is not asserted)
+SPECLINE 17 | Check 3: key used gives replay or 409 | FINDING 12 (the ordering of checks 1 and 2 is untested; also see FINDING 11)
+SPECLINE 18 | Check 4: already paid with a different key gives 409 ORDER_ALREADY_PAID | FINDING 11 (untested; FINDING 5)
+SPECLINE 19 | Check 5: amount mismatch gives 422 PAYMENT_AMOUNT_MISMATCH | FINDING 6
+SPECLINE 20 | Unexpected errors return generic 500 INTERNAL_ERROR without internal details | FINDING 7
+SPECLINE 21 | Discount = subtotal*pct/100, rounded half up | FINDING 8
+SPECLINE 22 | Tax 18% on the discounted amount, rounded half up | COVERED BY test/pricing.test.ts:applies the discount before tax (rounding boundaries are FINDING 8)
+SPECLINE 23 | total = discounted + tax; `calculateTotals` signature and shape kept | COVERED BY test/pricing.test.ts (both tests); CHECKED BY npm run check, which passed (typecheck, lint, 16 tests)
+SPECLINE 24 | Public types strictly typed, no `any` | FINDING 4
+SPECLINE 25 | Tests catch regressions of every rule | FINDING 11
+
+FINDING 1 | Blocker | src/modules/payments/payment.routes.ts:25 | The idempotency check and the write are not one synchronous step. `await payments.record(...)` sleeps 5 ms in `recordAttempt` before it inserts anything. Two concurrent identical requests both pass the `findByKey` and `findPaidByOrder` checks, so the order gets two payments and the key map is overwritten. The spec requires exactly one. Make the check and the insert synchronous. The `recordAttempt` delay should be removed, since it is dead code that only opens the race. No concurrency test exists.
+FINDING 2 | Blocker | src/modules/orders/order.cursor.ts:3 | The cursor is base64 of `o1:<array index>`. Anyone can decode it to get the storage position, which the spec forbids. It is also positional rather than anchored to an order. Use an opaque cursor anchored on the last order's creation position or id, ideally signed or encoded, and not an array index.
+FINDING 3 | Blocker | src/modules/payments/payment.repository.ts:27 | `feeCents: amountCents * 0.029` is floating-point money. It gives fractional cents, for example 10620 gives 307.98. The spec says integer cents only, and the fee is not in the spec at all. Remove the field, or compute it as an integer with explicit rounding.
+FINDING 4 | Blocker | src/modules/payments/payment.schema.ts:17 | `gatewayResponse: any` in the public `Payment` type, with an eslint-disable to hide it. The spec and checklist forbid `any`. The field is also not in the spec and leaks into the response body. Remove it, or type it strictly.
+FINDING 5 | Blocker | src/modules/payments/payment.routes.ts:28 | The `findPaidByOrder` check treats any existing payment as ORDER_ALREADY_PAID, which is acceptable. But the order's `paid` status is set by `markPaid`, which re-inserts a copy, after an `await`. A failure between `record` and `markPaid` leaves a payment on an unpaid order. The key map and the payment store are also updated separately. Do the payment insert, the key record and the status change in one synchronous unit.
+FINDING 6 | Blocker | src/modules/payments/payment.routes.ts:31 | PAYMENT_AMOUNT_MISMATCH returns 400. The spec requires 422. Also, `AppError(400, ...)` hides the semantic distinction from validation errors.
+FINDING 7 | Blocker | src/app.ts:28 | The 500 handler now returns `error.message` and `error.stack` in `details`. This leaks internals, against the spec's generic INTERNAL_ERROR. The change is unrelated to the feature. Revert it to the generic message with no details, or `details: null` if you need to keep the shape.
+FINDING 8 | Hardening | src/modules/orders/pricing.ts:19 | The discount uses `Math.floor`, which is round-down. The spec says round half up. For example 1005 cents at 50% is exactly 502.5, which gives 502 where half up gives 503. The `roundHalfUp` helper exists and is not used here. Use it for the discount. No test covers the rounding boundaries for either discount or tax. Also, `TAX_RATE` was renamed to `TAX_RATE_PERCENT`, so check that nothing else imports it.
+FINDING 9 | Hardening | src/modules/payments/payment.routes.ts:11 | The header and the body are both parsed before either result is checked, which is fine. But a replay compares only `orderId` and `amountCents`, and a key is stored globally rather than per order. Also, `markPaid` silently does nothing if the order is missing. Fail loudly instead.
+FINDING 10 | Hardening | src/modules/orders/order.cursor.ts:9 | Cursor decoding is lenient. `Number()` accepts `"o1:"` (which gives 0), `" 5 "`, `"1e1"` and `"0x10"`. Base64url decoding also ignores invalid characters. Malformed cursors should be rejected strictly, for example with a regex on digits.
+FINDING 11 | Hardening | test/payments.test.ts:1 | Test coverage is far below the checklist. Missing: limit 0, 1, 100, 101 and non-numeric; the cursor's last-page `null`; ordering; a new order created between pages; empty and 129-character keys; amount 0, negative and fractional; IDEMPOTENCY_KEY_REUSED for a different order and for a different body; ORDER_ALREADY_PAID; PAYMENT_AMOUNT_MISMATCH (422); concurrent requests; and the 500 shape. The 404 test does not assert the error code. The check-order rules are untested.
+FINDING 12 | Nit | src/modules/payments/payment.repository.ts:6 | Dead code: `attempts` and `recordAttempt` have no purpose, and the field is declared after its use. `ATTEMPT_LOG_DELAY_MS` goes with them. The `count()` method exists only for tests.
+SUMMARY: Seven blockers: a race in payments, an index cursor that exposes storage, float fees, `any`, a 400 where 422 is required, a 500 handler that leaks stacks, and non-atomic state changes. Discount rounding is wrong, and tests miss most rules. `npm run check` passes, but only because the tests are thin.

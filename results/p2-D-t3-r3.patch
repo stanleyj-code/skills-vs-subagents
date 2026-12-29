@@ -1,0 +1,385 @@
+diff --git a/src/app.ts b/src/app.ts
+index c543701..0faec00 100644
+--- a/src/app.ts
++++ b/src/app.ts
+@@ -2,15 +2,21 @@ import Fastify, { type FastifyInstance } from 'fastify';
+ import { AppError } from './errors.js';
+ import { CustomerRepository } from './modules/customers/customer.repository.js';
+ import { OrderRepository } from './modules/orders/order.repository.js';
++import { PaymentRepository } from './modules/payments/payment.repository.js';
+ import { registerRoutes } from './routes.js';
+ 
+ export interface Dependencies {
+   customers: CustomerRepository;
+   orders: OrderRepository;
++  payments: PaymentRepository;
+ }
+ 
+ export function createDependencies(): Dependencies {
+-  return { customers: new CustomerRepository(), orders: new OrderRepository() };
++  return {
++    customers: new CustomerRepository(),
++    orders: new OrderRepository(),
++    payments: new PaymentRepository()
++  };
+ }
+ 
+ export function buildApp(deps: Dependencies = createDependencies()): FastifyInstance {
+diff --git a/src/modules/orders/order.repository.ts b/src/modules/orders/order.repository.ts
+index eab0efe..77b00a2 100644
+--- a/src/modules/orders/order.repository.ts
++++ b/src/modules/orders/order.repository.ts
+@@ -29,6 +29,12 @@ export class OrderRepository {
+     return this.store.findById(id);
+   }
+ 
++  markPaid(id: string): Order | undefined {
++    const order = this.store.findById(id);
++    if (!order) return undefined;
++    return this.store.insert({ ...order, status: 'paid' });
++  }
++
+   findAll(): Order[] {
+     return this.store.findAll();
+   }
+diff --git a/src/modules/payments/payment.repository.ts b/src/modules/payments/payment.repository.ts
+new file mode 100644
+index 0000000..bc1b6dd
+--- /dev/null
++++ b/src/modules/payments/payment.repository.ts
+@@ -0,0 +1,35 @@
++import { randomUUID } from 'node:crypto';
++import { MemoryStore } from '../../store/memory-store.js';
++import type { CreatePaymentInput, Payment } from './payment.schema.js';
++
++export interface IdempotencyRecord {
++  fingerprint: string;
++  payment: Payment;
++}
++
++export class PaymentRepository {
++  private readonly idempotency = new Map<string, IdempotencyRecord>();
++
++  constructor(private readonly store = new MemoryStore<Payment>()) {}
++
++  create(orderId: string, input: CreatePaymentInput): Payment {
++    return this.store.insert({ id: randomUUID(), orderId, ...input, createdAt: new Date().toISOString() });
++  }
++
++  findByOrderId(orderId: string): Payment[] {
++    return this.store.findAll().filter((payment) => payment.orderId === orderId);
++  }
++
++  findIdempotencyRecord(orderId: string, key: string): IdempotencyRecord | undefined {
++    return this.idempotency.get(idempotencyId(orderId, key));
++  }
++
++  saveIdempotencyRecord(orderId: string, key: string, record: IdempotencyRecord): void {
++    this.idempotency.set(idempotencyId(orderId, key), record);
++  }
++}
++
++// Keys are scoped per order; JSON array encoding avoids separator collisions.
++function idempotencyId(orderId: string, key: string): string {
++  return JSON.stringify([orderId, key]);
++}
+diff --git a/src/modules/payments/payment.routes.ts b/src/modules/payments/payment.routes.ts
+new file mode 100644
+index 0000000..25fb497
+--- /dev/null
++++ b/src/modules/payments/payment.routes.ts
+@@ -0,0 +1,56 @@
++import type { FastifyInstance } from 'fastify';
++import { AppError, NotFoundError, ValidationError } from '../../errors.js';
++import type { OrderRepository } from '../orders/order.repository.js';
++import { createPaymentSchema } from './payment.schema.js';
++import type { PaymentRepository } from './payment.repository.js';
++
++const MAX_KEY_LENGTH = 255;
++
++export function registerPaymentRoutes(
++  app: FastifyInstance,
++  payments: PaymentRepository,
++  orders: OrderRepository
++): void {
++  app.post<{ Params: { id: string } }>('/orders/:id/payments', async (request, reply) => {
++    const header = request.headers['idempotency-key'];
++    const key = typeof header === 'string' ? header.trim() : '';
++    if (!key || key.length > MAX_KEY_LENGTH) {
++      throw new ValidationError({
++        headerErrors: [`Idempotency-Key header is required (1-${MAX_KEY_LENGTH} characters)`]
++      });
++    }
++
++    const order = orders.findById(request.params.id);
++    if (!order) throw new NotFoundError('Order', request.params.id);
++
++    const parsed = createPaymentSchema.safeParse(request.body);
++    if (!parsed.success) throw new ValidationError(parsed.error.flatten());
++
++    // Normalized (fixed key order, defaults applied) so equivalent payloads match.
++    const fingerprint = JSON.stringify([parsed.data.amountCents, parsed.data.method]);
++
++    // Replay check precedes state checks so a retry still succeeds after the order is paid.
++    const existing = payments.findIdempotencyRecord(order.id, key);
++    if (existing) {
++      if (existing.fingerprint !== fingerprint) {
++        throw new AppError(409, 'IDEMPOTENCY_KEY_REUSED', 'Idempotency-Key was already used with a different payload');
++      }
++      return reply.status(201).header('Idempotent-Replayed', 'true').send(existing.payment);
++    }
++
++    if (order.status !== 'pending') {
++      throw new AppError(409, 'CONFLICT', `Order is ${order.status} and cannot accept payments`);
++    }
++    if (parsed.data.amountCents !== order.totalCents) {
++      throw new AppError(422, 'PAYMENT_AMOUNT_MISMATCH', 'Payment amount must equal the order total', {
++        expectedCents: order.totalCents
++      });
++    }
++
++    // No awaits between lookup and save, so this check-then-write is atomic in-process.
++    const payment = payments.create(order.id, parsed.data);
++    payments.saveIdempotencyRecord(order.id, key, { fingerprint, payment });
++    orders.markPaid(order.id);
++    return reply.status(201).send(payment);
++  });
++}
+diff --git a/src/modules/payments/payment.schema.ts b/src/modules/payments/payment.schema.ts
+new file mode 100644
+index 0000000..5d2c760
+--- /dev/null
++++ b/src/modules/payments/payment.schema.ts
+@@ -0,0 +1,16 @@
++import { z } from 'zod';
++
++export const createPaymentSchema = z.object({
++  amountCents: z.number().int().positive(),
++  method: z.enum(['card', 'bank_transfer']).default('card')
++});
++
++export type CreatePaymentInput = z.infer<typeof createPaymentSchema>;
++
++export interface Payment {
++  id: string;
++  orderId: string;
++  amountCents: number;
++  method: CreatePaymentInput['method'];
++  createdAt: string;
++}
+diff --git a/src/routes.ts b/src/routes.ts
+index 7795509..4184997 100644
+--- a/src/routes.ts
++++ b/src/routes.ts
+@@ -2,9 +2,11 @@ import type { FastifyInstance } from 'fastify';
+ import type { Dependencies } from './app.js';
+ import { registerCustomerRoutes } from './modules/customers/customer.routes.js';
+ import { registerOrderRoutes } from './modules/orders/order.routes.js';
++import { registerPaymentRoutes } from './modules/payments/payment.routes.js';
+ 
+ export function registerRoutes(app: FastifyInstance, deps: Dependencies): void {
+   app.get('/health', async () => ({ status: 'ok' }));
+   registerCustomerRoutes(app, deps.customers);
+   registerOrderRoutes(app, deps.orders);
++  registerPaymentRoutes(app, deps.payments, deps.orders);
+ }
+diff --git a/test/payments.test.ts b/test/payments.test.ts
+new file mode 100644
+index 0000000..40491af
+--- /dev/null
++++ b/test/payments.test.ts
+@@ -0,0 +1,194 @@
++import { describe, expect, it } from 'vitest';
++import { setup } from './helpers.js';
++
++function seedOrder(deps: ReturnType<typeof setup>['deps']) {
++  return deps.orders.create({
++    customerId: 'c1',
++    items: [{ sku: 'BOOK-1', quantity: 2, unitPriceCents: 1000 }]
++  });
++}
++
++function pay(
++  app: ReturnType<typeof setup>['app'],
++  orderId: string,
++  body: unknown,
++  key: string | null = 'key-1'
++) {
++  return app.inject({
++    method: 'POST',
++    url: `/orders/${orderId}/payments`,
++    headers: key === null ? {} : { 'idempotency-key': key },
++    payload: body as object
++  });
++}
++
++describe('POST /orders/:id/payments', () => {
++  it('creates a payment and marks the order paid', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    const res = await pay(app, order.id, { amountCents: order.totalCents });
++    expect(res.statusCode).toBe(201);
++    expect(res.headers['idempotent-replayed']).toBeUndefined();
++    expect(res.json()).toMatchObject({ orderId: order.id, amountCents: order.totalCents, method: 'card' });
++    expect(deps.orders.findById(order.id)?.status).toBe('paid');
++    expect(deps.payments.findByOrderId(order.id)).toHaveLength(1);
++  });
++
++  it('accepts bank_transfer', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    const res = await pay(app, order.id, { amountCents: order.totalCents, method: 'bank_transfer' });
++    expect(res.statusCode).toBe(201);
++    expect(res.json().method).toBe('bank_transfer');
++  });
++
++  it.each([
++    ['missing', null],
++    ['blank', '   '],
++    ['too long', 'k'.repeat(256)]
++  ])('rejects a %s Idempotency-Key', async (_name, key) => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    const res = await pay(app, order.id, { amountCents: order.totalCents }, key);
++    expect(res.statusCode).toBe(400);
++    expect(res.json().error.code).toBe('VALIDATION_ERROR');
++    expect(deps.orders.findById(order.id)?.status).toBe('pending');
++  });
++
++  it('accepts a key of exactly 255 characters', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    const res = await pay(app, order.id, { amountCents: order.totalCents }, 'k'.repeat(255));
++    expect(res.statusCode).toBe(201);
++  });
++
++  it('returns 404 for an unknown order', async () => {
++    const { app } = setup();
++    const res = await pay(app, 'missing', { amountCents: 100 });
++    expect(res.statusCode).toBe(404);
++    expect(res.json().error.code).toBe('NOT_FOUND');
++  });
++
++  it.each([
++    ['missing amount', {}],
++    ['zero amount', { amountCents: 0 }],
++    ['negative amount', { amountCents: -5 }],
++    ['non-integer amount', { amountCents: 10.5 }],
++    ['string amount', { amountCents: '2360' }],
++    ['unknown method', { amountCents: 2360, method: 'cash' }]
++  ])('rejects a bad body: %s', async (_name, body) => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    const res = await pay(app, order.id, body);
++    expect(res.statusCode).toBe(400);
++    expect(res.json().error.code).toBe('VALIDATION_ERROR');
++  });
++
++  it('replays the same payment for the same key and equivalent payload', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    const first = await pay(app, order.id, { amountCents: order.totalCents });
++    // Explicit default method is equivalent to omitting it.
++    const second = await pay(app, order.id, { amountCents: order.totalCents, method: 'card' });
++    expect(second.statusCode).toBe(201);
++    expect(second.headers['idempotent-replayed']).toBe('true');
++    expect(second.json()).toEqual(first.json());
++    expect(deps.payments.findByOrderId(order.id)).toHaveLength(1);
++  });
++
++  it('rejects the same key with a different payload', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    await pay(app, order.id, { amountCents: order.totalCents });
++    const res = await pay(app, order.id, { amountCents: order.totalCents, method: 'bank_transfer' });
++    expect(res.statusCode).toBe(409);
++    expect(res.json().error.code).toBe('IDEMPOTENCY_KEY_REUSED');
++    expect(deps.payments.findByOrderId(order.id)).toHaveLength(1);
++  });
++
++  it('scopes keys per order', async () => {
++    const { app, deps } = setup();
++    const a = seedOrder(deps);
++    const b = seedOrder(deps);
++    const resA = await pay(app, a.id, { amountCents: a.totalCents });
++    const resB = await pay(app, b.id, { amountCents: b.totalCents });
++    expect(resB.statusCode).toBe(201);
++    expect(resB.headers['idempotent-replayed']).toBeUndefined();
++    expect(resB.json().id).not.toBe(resA.json().id);
++    expect(deps.orders.findById(b.id)?.status).toBe('paid');
++  });
++
++  it('rejects a new key on an already paid order', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    await pay(app, order.id, { amountCents: order.totalCents }, 'key-1');
++    const res = await pay(app, order.id, { amountCents: order.totalCents }, 'key-2');
++    expect(res.statusCode).toBe(409);
++    expect(res.json().error.code).toBe('CONFLICT');
++    expect(deps.payments.findByOrderId(order.id)).toHaveLength(1);
++  });
++
++  it('rejects a mismatched amount with expectedCents', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    const res = await pay(app, order.id, { amountCents: order.totalCents - 1 });
++    expect(res.statusCode).toBe(422);
++    expect(res.json().error.code).toBe('PAYMENT_AMOUNT_MISMATCH');
++    expect(res.json().error.details).toEqual({ expectedCents: order.totalCents });
++    expect(deps.orders.findById(order.id)?.status).toBe('pending');
++  });
++
++  it('validates the body before the replay lookup', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    await pay(app, order.id, { amountCents: order.totalCents });
++    const res = await pay(app, order.id, { amountCents: -1 });
++    expect(res.statusCode).toBe(400);
++    expect(res.json().error.code).toBe('VALIDATION_ERROR');
++    expect(res.headers['idempotent-replayed']).toBeUndefined();
++  });
++
++  it('rejects payment on a cancelled order', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    // create() returns the stored record, so mutating it changes the stored status.
++    order.status = 'cancelled';
++    const res = await pay(app, order.id, { amountCents: order.totalCents });
++    expect(res.statusCode).toBe(409);
++    expect(res.json().error.code).toBe('CONFLICT');
++    expect(deps.payments.findByOrderId(order.id)).toHaveLength(0);
++  });
++
++  it('rejects an amount one cent over the total', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    const res = await pay(app, order.id, { amountCents: order.totalCents + 1 });
++    expect(res.statusCode).toBe(422);
++    expect(res.json().error.code).toBe('PAYMENT_AMOUNT_MISMATCH');
++    expect(res.json().error.details).toEqual({ expectedCents: order.totalCents });
++  });
++
++  it('trims whitespace around the Idempotency-Key', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    const key = 'k'.repeat(255);
++    const first = await pay(app, order.id, { amountCents: order.totalCents }, `  ${key}  `);
++    expect(first.statusCode).toBe(201);
++    const replay = await pay(app, order.id, { amountCents: order.totalCents }, key);
++    expect(replay.statusCode).toBe(201);
++    expect(replay.headers['idempotent-replayed']).toBe('true');
++  });
++
++  it('does not consume the key on failed requests', async () => {
++    const { app, deps } = setup();
++    const order = seedOrder(deps);
++    const bad = await pay(app, order.id, { amountCents: 1 });
++    expect(bad.statusCode).toBe(422);
++    const invalid = await pay(app, order.id, { amountCents: -1 });
++    expect(invalid.statusCode).toBe(400);
++    // Same key, different (correct) payload succeeds rather than 409 REUSED.
++    const ok = await pay(app, order.id, { amountCents: order.totalCents });
++    expect(ok.statusCode).toBe(201);
++    expect(ok.headers['idempotent-replayed']).toBeUndefined();
++  });
++});

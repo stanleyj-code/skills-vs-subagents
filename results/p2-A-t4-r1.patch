@@ -1,0 +1,14 @@
+diff --git a/src/modules/orders/pricing.ts b/src/modules/orders/pricing.ts
+index f35f25c..5322dcd 100644
+--- a/src/modules/orders/pricing.ts
++++ b/src/modules/orders/pricing.ts
+@@ -10,8 +10,8 @@ export interface OrderTotals {
+ 
+ export function calculateTotals(items: OrderItem[], discountPercent = 0): OrderTotals {
+   const subtotalCents = items.reduce((sum, item) => sum + item.quantity * item.unitPriceCents, 0);
+-  const taxCents = Math.round(subtotalCents * TAX_RATE);
+   const discountCents = Math.round(subtotalCents * (discountPercent / 100));
++  const taxCents = Math.round((subtotalCents - discountCents) * TAX_RATE);
+   const totalCents = subtotalCents - discountCents + taxCents;
+   return { subtotalCents, taxCents, totalCents };
+ }

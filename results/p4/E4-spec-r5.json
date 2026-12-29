@@ -1,0 +1,78 @@
+{
+  "id": "E4-spec-r5",
+  "variant": "E4-spec",
+  "rep": 5,
+  "startedAt": "2026-12-28T10:07:13.446Z",
+  "agents": [
+    {
+      "side": "a",
+      "task": 1,
+      "costUsd": 0.1592296,
+      "numTurns": 14,
+      "wallMs": 39101,
+      "model": "claude-sonnet-5-5",
+      "agentError": false,
+      "hiddenPassed": 31,
+      "hiddenTotal": 31,
+      "typecheckErrors": 0,
+      "lintClean": true
+    },
+    {
+      "side": "b",
+      "task": 3,
+      "costUsd": 0.2193852,
+      "numTurns": 17,
+      "wallMs": 61973,
+      "model": "claude-sonnet-5-5",
+      "agentError": false,
+      "hiddenPassed": 21,
+      "hiddenTotal": 21,
+      "typecheckErrors": 0,
+      "lintClean": true
+    }
+  ],
+  "merge": {
+    "conflictFiles": [
+      "src/routes.ts"
+    ],
+    "resolution": "union"
+  },
+  "merged": {
+    "hiddenA": {
+      "passed": 0,
+      "total": 31,
+      "reportedTotal": 31
+    },
+    "hiddenB": {
+      "passed": 0,
+      "total": 21,
+      "reportedTotal": 21
+    },
+    "typecheck": {
+      "clean": false,
+      "errors": 1
+    },
+    "lint": {
+      "clean": true,
+      "problems": 0
+    },
+    "visible": {
+      "passed": 1,
+      "total": 27
+    },
+    "diff": {
+      "files": 0,
+      "insertions": 0,
+      "deletions": 0
+    },
+    "duplicates": [],
+    "helperDirs": [
+      "lib"
+    ]
+  },
+  "workspace": "<RUNS_ROOT>/p4/E4-spec-r5-1798452431072",
+  "costUsd": 0.37861480000000003,
+  "wallMs": 71113,
+  "model": "claude-sonnet-5-5",
+  "failureStage": "merge"
+}

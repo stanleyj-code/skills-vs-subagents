@@ -1,0 +1,335 @@
+diff --git a/src/modules/orders/order.repository.ts b/src/modules/orders/order.repository.ts
+index eab0efe..446af7c 100644
+--- a/src/modules/orders/order.repository.ts
++++ b/src/modules/orders/order.repository.ts
+@@ -6,7 +6,7 @@ import { calculateTotals } from './pricing.js';
+ export interface NewOrder {
+   customerId: string;
+   items: OrderItem[];
+-  discountPercent?: number;
++  discountPercent?: number | undefined;
+ }
+ 
+ export class OrderRepository {
+diff --git a/src/modules/orders/order.routes.ts b/src/modules/orders/order.routes.ts
+index 01c04d5..cd6e4cd 100644
+--- a/src/modules/orders/order.routes.ts
++++ b/src/modules/orders/order.routes.ts
+@@ -1,8 +1,26 @@
+ import type { FastifyInstance } from 'fastify';
+-import { NotFoundError } from '../../errors.js';
++import { NotFoundError, ValidationError } from '../../errors.js';
++import type { CustomerRepository } from '../customers/customer.repository.js';
+ import type { OrderRepository } from './order.repository.js';
++import { createOrderSchema } from './order.schema.js';
++
++export function registerOrderRoutes(
++  app: FastifyInstance,
++  orders: OrderRepository,
++  customers: CustomerRepository
++): void {
++  app.post('/orders', async (request, reply) => {
++    const parsed = createOrderSchema.safeParse(request.body);
++    if (!parsed.success) throw new ValidationError(parsed.error.flatten());
++
++    if (!customers.findById(parsed.data.customerId)) {
++      throw new NotFoundError('Customer', parsed.data.customerId);
++    }
++
++    const order = orders.create(parsed.data);
++    return reply.status(201).send(order);
++  });
+ 
+-export function registerOrderRoutes(app: FastifyInstance, orders: OrderRepository): void {
+   app.get<{ Params: { id: string } }>('/orders/:id', async (request) => {
+     const order = orders.findById(request.params.id);
+     if (!order) throw new NotFoundError('Order', request.params.id);
+diff --git a/src/modules/orders/order.schema.ts b/src/modules/orders/order.schema.ts
+index 58da397..61078ed 100644
+--- a/src/modules/orders/order.schema.ts
++++ b/src/modules/orders/order.schema.ts
+@@ -1,10 +1,20 @@
++import { z } from 'zod';
++
++export const orderItemSchema = z.object({
++  sku: z.string().trim().min(1).max(64),
++  quantity: z.number().int().positive().max(1000),
++  unitPriceCents: z.number().int().nonnegative().max(100_000_000)
++});
++
++export const createOrderSchema = z.object({
++  customerId: z.string().trim().min(1).max(64),
++  items: z.array(orderItemSchema).min(1).max(100),
++  discountPercent: z.number().int().min(0).max(100).optional()
++});
++
+ export type OrderStatus = 'pending' | 'paid' | 'cancelled';
+ 
+-export interface OrderItem {
+-  sku: string;
+-  quantity: number;
+-  unitPriceCents: number;
+-}
++export type OrderItem = z.infer<typeof orderItemSchema>;
+ 
+ export interface Order {
+   id: string;
+diff --git a/src/routes.ts b/src/routes.ts
+index 7795509..157739f 100644
+--- a/src/routes.ts
++++ b/src/routes.ts
+@@ -6,5 +6,5 @@ import { registerOrderRoutes } from './modules/orders/order.routes.js';
+ export function registerRoutes(app: FastifyInstance, deps: Dependencies): void {
+   app.get('/health', async () => ({ status: 'ok' }));
+   registerCustomerRoutes(app, deps.customers);
+-  registerOrderRoutes(app, deps.orders);
++  registerOrderRoutes(app, deps.orders, deps.customers);
+ }
+diff --git a/test/orders.test.ts b/test/orders.test.ts
+index f99c974..fc8f6b1 100644
+--- a/test/orders.test.ts
++++ b/test/orders.test.ts
+@@ -1,4 +1,5 @@
+ import { describe, expect, it } from 'vitest';
++import type { OrderItem } from '../src/modules/orders/order.schema.js';
+ import { calculateTotals } from '../src/modules/orders/pricing.js';
+ import { setup } from './helpers.js';
+ 
+@@ -14,6 +15,237 @@ describe('orders', () => {
+     expect(res.json().totalCents).toBe(2360);
+   });
+ 
++  describe('POST /orders', () => {
++    const items = [{ sku: 'BOOK-1', quantity: 2, unitPriceCents: 1000 }];
++
++    it('creates a pending order with computed totals', async () => {
++      const { app, deps } = setup();
++      const customer = deps.customers.create({ name: 'Asha', email: 'asha@example.com' });
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        payload: { customerId: customer.id, items }
++      });
++      expect(res.statusCode).toBe(201);
++      expect(res.json()).toMatchObject({
++        customerId: customer.id,
++        items,
++        discountPercent: 0,
++        subtotalCents: 2000,
++        taxCents: 360,
++        totalCents: 2360,
++        status: 'pending'
++      });
++      expect(res.json().id).toBeTruthy();
++      expect(deps.orders.findById(res.json().id)).toBeDefined();
++    });
++
++    it('applies the discount', async () => {
++      const { app, deps } = setup();
++      const customer = deps.customers.create({ name: 'Asha', email: 'asha@example.com' });
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        payload: { customerId: customer.id, items, discountPercent: 10 }
++      });
++      expect(res.statusCode).toBe(201);
++      expect(res.json()).toMatchObject({ discountPercent: 10, totalCents: 2160 });
++    });
++
++    it('returns 404 for an unknown customer', async () => {
++      const { app } = setup();
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        payload: { customerId: 'missing', items }
++      });
++      expect(res.statusCode).toBe(404);
++      expect(res.json().error.code).toBe('NOT_FOUND');
++    });
++
++    it.each([
++      ['empty items', { customerId: 'c1', items: [] }],
++      ['zero quantity', { customerId: 'c1', items: [{ sku: 'A', quantity: 0, unitPriceCents: 100 }] }],
++      ['fractional quantity', { customerId: 'c1', items: [{ sku: 'A', quantity: 1.5, unitPriceCents: 100 }] }],
++      ['negative price', { customerId: 'c1', items: [{ sku: 'A', quantity: 1, unitPriceCents: -1 }] }],
++      ['blank sku', { customerId: 'c1', items: [{ sku: ' ', quantity: 1, unitPriceCents: 100 }] }],
++      ['discount over 100', { customerId: 'c1', items, discountPercent: 101 }],
++      ['negative discount', { customerId: 'c1', items, discountPercent: -1 }],
++      ['missing customerId', { items }]
++    ])('rejects invalid body: %s', async (_name, payload) => {
++      const { app } = setup();
++      const res = await app.inject({ method: 'POST', url: '/orders', payload });
++      expect(res.statusCode).toBe(400);
++      expect(res.json().error.code).toBe('VALIDATION_ERROR');
++    });
++
++    const item = (overrides: Record<string, unknown> = {}) => ({
++      sku: 'A',
++      quantity: 1,
++      unitPriceCents: 100,
++      ...overrides
++    });
++
++    const UNKNOWN_CUSTOMER_ID = 'unknown-customer';
++
++    it.each([
++      ['discount 0', { discountPercent: 0 }],
++      ['discount 100', { discountPercent: 100 }],
++      ['quantity 1', { items: [item({ quantity: 1 })] }],
++      ['quantity 1000', { items: [item({ quantity: 1000 })] }],
++      ['price 0', { items: [item({ unitPriceCents: 0 })] }],
++      ['max price', { items: [item({ unitPriceCents: 100_000_000 })] }],
++      ['sku of 64 chars', { items: [item({ sku: 'a'.repeat(64) })] }],
++      ['1 item', { items: [item()] }],
++      ['100 items', { items: Array.from({ length: 100 }, () => item()) }]
++    ])('accepts boundary: %s', async (_name, overrides) => {
++      const { app, deps } = setup();
++      const customer = deps.customers.create({ name: 'Asha', email: 'asha@example.com' });
++      const body = { customerId: customer.id, items: [item()], ...overrides } as {
++        customerId: string;
++        items: OrderItem[];
++        discountPercent?: number;
++      };
++      const res = await app.inject({ method: 'POST', url: '/orders', payload: body });
++      expect(res.statusCode).toBe(201);
++      expect(res.json()).toMatchObject(calculateTotals(body.items, body.discountPercent ?? 0));
++    });
++
++    it('computes totalCents equal to taxCents at a 100% discount', async () => {
++      const { app, deps } = setup();
++      const customer = deps.customers.create({ name: 'Asha', email: 'asha@example.com' });
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        payload: { customerId: customer.id, items: [item()], discountPercent: 100 }
++      });
++      expect(res.statusCode).toBe(201);
++      expect(res.json().taxCents).toBe(18);
++      expect(res.json().totalCents).toBe(res.json().taxCents);
++    });
++
++    it('computes zero totals for a zero price', async () => {
++      const { app, deps } = setup();
++      const customer = deps.customers.create({ name: 'Asha', email: 'asha@example.com' });
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        payload: { customerId: customer.id, items: [item({ unitPriceCents: 0 })] }
++      });
++      expect(res.statusCode).toBe(201);
++      expect(res.json()).toMatchObject({ subtotalCents: 0, taxCents: 0, totalCents: 0 });
++    });
++
++    it('lets a 64-char customerId pass validation and returns 404 for it', async () => {
++      const { app, deps } = setup();
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        payload: { customerId: 'x'.repeat(64), items: [item()] }
++      });
++      expect(res.statusCode).toBe(404);
++      expect(res.json().error.code).toBe('NOT_FOUND');
++      expect(deps.orders.findAll()).toEqual([]);
++    });
++
++    it('accepts duplicate skus in one order as separate lines', async () => {
++      const { app, deps } = setup();
++      const customer = deps.customers.create({ name: 'Asha', email: 'asha@example.com' });
++      const items = [item({ sku: 'DUP', quantity: 1 }), item({ sku: 'DUP', quantity: 2 })];
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        payload: { customerId: customer.id, items }
++      });
++      expect(res.statusCode).toBe(201);
++      expect(res.json().items).toEqual(items);
++      expect(res.json().subtotalCents).toBe(300);
++    });
++
++    it.each([
++      ['sku of 65 chars', { items: [item({ sku: 'a'.repeat(65) })] }],
++      ['quantity 1001', { items: [item({ quantity: 1001 })] }],
++      ['price above max', { items: [item({ unitPriceCents: 100_000_001 })] }],
++      ['101 items', { items: Array.from({ length: 101 }, () => item()) }],
++      ['customerId of 65 chars', { customerId: 'x'.repeat(65) }],
++      ['fractional discount', { discountPercent: 33.5 }],
++      ['fractional unitPriceCents', { items: [item({ unitPriceCents: 10.5 })] }],
++      ['empty customerId', { customerId: '' }],
++      ['whitespace customerId', { customerId: '   ' }],
++      ['missing items', { items: undefined }],
++      ['string quantity', { items: [item({ quantity: '2' })] }]
++    ])('rejects one past the bound: %s', async (_name, overrides) => {
++      const { app, deps } = setup();
++      // The customer does not exist: validation runs before the lookup, so a bad body must yield 400, not 404.
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        payload: { customerId: UNKNOWN_CUSTOMER_ID, items: [item()], ...overrides }
++      });
++      expect(res.statusCode).toBe(400);
++      expect(res.json().error.code).toBe('VALIDATION_ERROR');
++      expect(deps.orders.findAll()).toEqual([]);
++    });
++
++    it('rejects a missing body', async () => {
++      const { app, deps } = setup();
++      const res = await app.inject({ method: 'POST', url: '/orders' });
++      expect(res.statusCode).toBe(400);
++      expect(res.json().error.code).toBe('VALIDATION_ERROR');
++      expect(deps.orders.findAll()).toEqual([]);
++    });
++
++    it.each([
++      ['a string', '"hello"'],
++      ['null', 'null'],
++      ['an array', '[]']
++    ])('rejects a non-object body: %s', async (_name, payload) => {
++      const { app, deps } = setup();
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        headers: { 'content-type': 'application/json' },
++        payload
++      });
++      expect(res.statusCode).toBe(400);
++      expect(deps.orders.findAll()).toEqual([]);
++    });
++
++    it('returns 400, not 404, for an invalid body with an unknown customer', async () => {
++      const { app } = setup();
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        payload: { customerId: 'missing', items: [] }
++      });
++      expect(res.statusCode).toBe(400);
++      expect(res.json().error.code).toBe('VALIDATION_ERROR');
++    });
++
++    it('stores nothing when the customer is unknown', async () => {
++      const { app, deps } = setup();
++      const res = await app.inject({
++        method: 'POST',
++        url: '/orders',
++        payload: { customerId: 'missing', items: [item()] }
++      });
++      expect(res.statusCode).toBe(404);
++      expect(deps.orders.findAll()).toEqual([]);
++    });
++
++    it('creates two distinct orders for duplicate POSTs', async () => {
++      const { app, deps } = setup();
++      const customer = deps.customers.create({ name: 'Asha', email: 'asha@example.com' });
++      const payload = { customerId: customer.id, items: [item()] };
++      const first = await app.inject({ method: 'POST', url: '/orders', payload });
++      const second = await app.inject({ method: 'POST', url: '/orders', payload });
++      expect(first.statusCode).toBe(201);
++      expect(second.statusCode).toBe(201);
++      expect(first.json().id).not.toBe(second.json().id);
++      expect(deps.orders.findAll()).toHaveLength(2);
++    });
++  });
++
+   it('calculates totals without a discount', () => {
+     expect(calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 10000 }])).toEqual({
+       subtotalCents: 10000,

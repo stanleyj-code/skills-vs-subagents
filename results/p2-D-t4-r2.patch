@@ -1,0 +1,135 @@
+diff --git a/src/modules/orders/pricing.ts b/src/modules/orders/pricing.ts
+index f35f25c..2682609 100644
+--- a/src/modules/orders/pricing.ts
++++ b/src/modules/orders/pricing.ts
+@@ -1,6 +1,9 @@
+ import type { OrderItem } from './order.schema.js';
+ 
+-export const TAX_RATE = 0.18;
++import { ValidationError } from '../../errors.js';
++
++/** Tax rate as an integer percent, so cent math avoids float multiplication. */
++export const TAX_PERCENT = 18;
+ 
+ export interface OrderTotals {
+   subtotalCents: number;
+@@ -10,8 +13,13 @@ export interface OrderTotals {
+ 
+ export function calculateTotals(items: OrderItem[], discountPercent = 0): OrderTotals {
+   const subtotalCents = items.reduce((sum, item) => sum + item.quantity * item.unitPriceCents, 0);
+-  const taxCents = Math.round(subtotalCents * TAX_RATE);
+-  const discountCents = Math.round(subtotalCents * (discountPercent / 100));
++  if (!Number.isFinite(discountPercent) || discountPercent < 0 || discountPercent > 100) {
++    throw new ValidationError({
++      fieldErrors: { discountPercent: ['discountPercent must be a number between 0 and 100'] }
++    });
++  }
++  const discountCents = Math.round((subtotalCents * discountPercent) / 100);
++  const taxCents = Math.round(((subtotalCents - discountCents) * TAX_PERCENT) / 100);
+   const totalCents = subtotalCents - discountCents + taxCents;
+   return { subtotalCents, taxCents, totalCents };
+ }
+diff --git a/test/orders.test.ts b/test/orders.test.ts
+index f99c974..25d69c2 100644
+--- a/test/orders.test.ts
++++ b/test/orders.test.ts
+@@ -21,4 +21,99 @@ describe('orders', () => {
+       totalCents: 11800
+     });
+   });
++
++  it('treats an explicit 0% discount the same as no discount', () => {
++    const items = [{ sku: 'A', quantity: 1, unitPriceCents: 10000 }];
++    expect(calculateTotals(items, 0)).toEqual(calculateTotals(items));
++  });
++
++  it('taxes the post-discount amount', () => {
++    expect(calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 10000 }], 10)).toEqual({
++      subtotalCents: 10000,
++      taxCents: 1620,
++      totalCents: 10620
++    });
++  });
++
++  it('rounds discount and tax to whole cents', () => {
++    expect(calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 999 }], 10)).toEqual({
++      subtotalCents: 999,
++      taxCents: 162,
++      totalCents: 1061
++    });
++  });
++
++  it('calculates a multi-item order with a discount', () => {
++    // subtotal 2*1250 + 3*333 + 501 = 4000; discount 15% = 600; net 3400; tax 612
++    const items = [
++      { sku: 'A', quantity: 2, unitPriceCents: 1250 },
++      { sku: 'B', quantity: 3, unitPriceCents: 333 },
++      { sku: 'C', quantity: 1, unitPriceCents: 501 }
++    ];
++    expect(calculateTotals(items, 15)).toEqual({
++      subtotalCents: 4000,
++      taxCents: 612,
++      totalCents: 4012
++    });
++  });
++
++  it('handles a 1% discount', () => {
++    // discount 100; net 9900; tax 1782
++    expect(calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 10000 }], 1)).toEqual({
++      subtotalCents: 10000,
++      taxCents: 1782,
++      totalCents: 11682
++    });
++  });
++
++  it('handles a 99% discount', () => {
++    // discount 9900; net 100; tax 18
++    expect(calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 10000 }], 99)).toEqual({
++      subtotalCents: 10000,
++      taxCents: 18,
++      totalCents: 118
++    });
++  });
++
++  it('rounds a half-cent discount tie up', () => {
++    // 50 * 1% = 0.5 -> 1; net 49; tax 8.82 -> 9
++    expect(calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 50 }], 1)).toEqual({
++      subtotalCents: 50,
++      taxCents: 9,
++      totalCents: 58
++    });
++  });
++
++  it('rounds a half-cent tax tie up', () => {
++    // 25 * 18% = 4.5 -> 5
++    expect(calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 25 }])).toEqual({
++      subtotalCents: 25,
++      taxCents: 5,
++      totalCents: 30
++    });
++  });
++
++  it.each([-1, 101, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
++    'rejects discountPercent %s with a 400 VALIDATION_ERROR',
++    (discount) => {
++      const items = [{ sku: 'A', quantity: 1, unitPriceCents: 1000 }];
++      expect(() => calculateTotals(items, discount)).toThrow(
++        expect.objectContaining({ statusCode: 400, code: 'VALIDATION_ERROR' })
++      );
++    }
++  );
++
++  it('accepts the 0 and 100 discount boundaries', () => {
++    const items = [{ sku: 'A', quantity: 1, unitPriceCents: 1000 }];
++    expect(() => calculateTotals(items, 0)).not.toThrow();
++    expect(() => calculateTotals(items, 100)).not.toThrow();
++  });
++
++  it('charges no tax on a 100% discount', () => {
++    expect(calculateTotals([{ sku: 'A', quantity: 2, unitPriceCents: 500 }], 100)).toEqual({
++      subtotalCents: 1000,
++      taxCents: 0,
++      totalCents: 0
++    });
++  });
+ });

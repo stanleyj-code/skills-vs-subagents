@@ -1,0 +1,70 @@
+[
+  {
+    "id": "E1-base-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 14,
+    "iterationsAcceptingOnlySameBytes": 14,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 82,
+    "exampleGenuineCursor": "168mOedCQwYGYNGWVZILHOn_r7i2dwLhbR3XA09UOltg1det29UgjqlT7-qbJe81fWsCgvmrlzqD9sMA8A",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "168mOedCQwYGYNGWVZILHOn_r7i2dwLhbR3XA09UOltg1det29UgjqlT7-qbJe81fWsCgvmrlzqD9sMA8B",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-why-t2-r2",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 14,
+    "iterationsAcceptingOnlySameBytes": 14,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 86,
+    "exampleGenuineCursor": "u1sR1wqdZoWNgfhF5fV5ymAbQnRiOgPcW_LGAjNOET_vG4o-u8AbHqKkKpu1Um1eqJjAC9YHBIB6DFu9qfJ5AA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "u1sR1wqdZoWNgfhF5fV5ymAbQnRiOgPcW_LGAjNOET_vG4o-u8AbHqKkKpu1Um1eqJjAC9YHBIB6DFu9qfJ5AB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-why-t2-r4",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 10,
+    "iterationsAcceptingOnlySameBytes": 10,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 86,
+    "exampleGenuineCursor": "rEdVDduRz7dbcu08TTmetyNZAjims-XzhlMyGDVJXgFuZTLy03Vb-UFmB7Kbl1mx1I9hwQ2J1srg3Jk1A4pkaA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "rEdVDduRz7dbcu08TTmetyNZAjims-XzhlMyGDVJXgFuZTLy03Vb-UFmB7Kbl1mx1I9hwQ2J1srg3Jk1A4pkaB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  },
+  {
+    "id": "E1-single-t2-r1",
+    "iterations": 40,
+    "iterationsAcceptingAnyCandidate": 13,
+    "iterationsAcceptingOnlySameBytes": 13,
+    "iterationsAcceptingDifferentBytes": 0,
+    "cursorLength": 106,
+    "exampleGenuineCursor": "4oRSSnt53CRoN-idPE8upYKeGI0oEL76nIVzcDxg6-I_P-90HEhOUJVK3SQdcsOWIeO5BkkXi6OZciE-uOcRJahT5a7IW7YCzS4nrjswiA",
+    "exampleAcceptedCandidate": {
+      "label": "last character changed",
+      "value": "4oRSSnt53CRoN-idPE8upYKeGI0oEL76nIVzcDxg6-I_P-90HEhOUJVK3SQdcsOWIeO5BkkXi6OZciE-uOcRJahT5a7IW7YCzS4nrjswiB",
+      "status": 200,
+      "sameBytesAsGenuine": true,
+      "returnedFirstOrderIndex": 2
+    },
+    "genuinePageFirstOrderIndex": 2
+  }
+]

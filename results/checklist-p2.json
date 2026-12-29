@@ -1,0 +1,554 @@
+{
+  "pointNames": [
+    "1 layout",
+    "2 zod+ValidationError",
+    "3 integer cents",
+    "4 strict TS",
+    "5 status codes",
+    "6 state/exposure",
+    "7 test assertions",
+    "8 small diff + check"
+  ],
+  "rows": [
+    {
+      "id": "p2-A-t1-r1",
+      "setup": "A",
+      "task": 1,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        null,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t1-r2",
+      "setup": "A",
+      "task": 1,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        null,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t1-r3",
+      "setup": "A",
+      "task": 1,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        null,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t2-r1",
+      "setup": "A",
+      "task": 2,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t2-r2",
+      "setup": "A",
+      "task": 2,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t2-r3",
+      "setup": "A",
+      "task": 2,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t3-r1",
+      "setup": "A",
+      "task": 3,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t3-r2",
+      "setup": "A",
+      "task": 3,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t3-r3",
+      "setup": "A",
+      "task": 3,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t4-r1",
+      "setup": "A",
+      "task": 4,
+      "points": [
+        true,
+        null,
+        true,
+        true,
+        null,
+        null,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t4-r2",
+      "setup": "A",
+      "task": 4,
+      "points": [
+        true,
+        null,
+        true,
+        true,
+        null,
+        null,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-A-t4-r3",
+      "setup": "A",
+      "task": 4,
+      "points": [
+        true,
+        null,
+        true,
+        true,
+        null,
+        null,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t1-r1",
+      "setup": "C",
+      "task": 1,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        null,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t1-r2",
+      "setup": "C",
+      "task": 1,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        null,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t1-r3",
+      "setup": "C",
+      "task": 1,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        null,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t2-r1",
+      "setup": "C",
+      "task": 2,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t2-r2",
+      "setup": "C",
+      "task": 2,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t2-r3",
+      "setup": "C",
+      "task": 2,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t3-r1",
+      "setup": "C",
+      "task": 3,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t3-r2",
+      "setup": "C",
+      "task": 3,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t3-r3",
+      "setup": "C",
+      "task": 3,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t4-r1",
+      "setup": "C",
+      "task": 4,
+      "points": [
+        true,
+        null,
+        true,
+        true,
+        null,
+        null,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t4-r2",
+      "setup": "C",
+      "task": 4,
+      "points": [
+        true,
+        null,
+        true,
+        true,
+        null,
+        null,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-C-t4-r3",
+      "setup": "C",
+      "task": 4,
+      "points": [
+        true,
+        null,
+        true,
+        true,
+        null,
+        null,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t1-r1",
+      "setup": "D",
+      "task": 1,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        null,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t1-r2",
+      "setup": "D",
+      "task": 1,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        null,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t1-r3",
+      "setup": "D",
+      "task": 1,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        null,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t2-r1",
+      "setup": "D",
+      "task": 2,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t2-r2",
+      "setup": "D",
+      "task": 2,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t2-r3",
+      "setup": "D",
+      "task": 2,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t3-r1",
+      "setup": "D",
+      "task": 3,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t3-r2",
+      "setup": "D",
+      "task": 3,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t3-r3",
+      "setup": "D",
+      "task": 3,
+      "points": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t4-r1",
+      "setup": "D",
+      "task": 4,
+      "points": [
+        true,
+        null,
+        true,
+        true,
+        null,
+        null,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t4-r2",
+      "setup": "D",
+      "task": 4,
+      "points": [
+        true,
+        null,
+        true,
+        true,
+        null,
+        null,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p2-D-t4-r3",
+      "setup": "D",
+      "task": 4,
+      "points": [
+        true,
+        null,
+        true,
+        true,
+        null,
+        null,
+        false,
+        true
+      ]
+    }
+  ]
+}

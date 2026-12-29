@@ -1,0 +1,677 @@
+[
+  {
+    "runId": "A-t1-r1",
+    "setup": "A",
+    "task": 1,
+    "outcomes": [
+      {
+        "mutation": "status-201-to-200",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 22
+      },
+      {
+        "mutation": "items-max-50-to-51",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      },
+      {
+        "mutation": "quantity-max-1000-to-1001",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      },
+      {
+        "mutation": "discount-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      },
+      {
+        "mutation": "sku-max-64-to-65",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      }
+    ]
+  },
+  {
+    "runId": "A-t2-r1",
+    "setup": "A",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": false
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "A-t2-r2",
+    "setup": "A",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "A-t2-r3",
+    "setup": "A",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "A-t2-r4",
+    "setup": "A",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "A-t2-r5",
+    "setup": "A",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": false
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "A-t3-r1",
+    "setup": "A",
+    "task": 3,
+    "outcomes": [
+      {
+        "mutation": "status-201-to-200",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "key-max-128-to-129",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 20
+      },
+      {
+        "mutation": "conflict-409-to-400",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 16
+      },
+      {
+        "mutation": "mismatch-422-to-400",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 19
+      }
+    ]
+  },
+  {
+    "runId": "A-t4-r1",
+    "setup": "A",
+    "task": 4,
+    "outcomes": [
+      {
+        "mutation": "round-to-floor",
+        "applied": false
+      },
+      {
+        "mutation": "round-to-ceil",
+        "applied": false
+      },
+      {
+        "mutation": "tax-18-to-19",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 4
+      }
+    ]
+  },
+  {
+    "runId": "C-t1-r1",
+    "setup": "C",
+    "task": 1,
+    "outcomes": [
+      {
+        "mutation": "status-201-to-200",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 22
+      },
+      {
+        "mutation": "items-max-50-to-51",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      },
+      {
+        "mutation": "quantity-max-1000-to-1001",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      },
+      {
+        "mutation": "discount-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      },
+      {
+        "mutation": "sku-max-64-to-65",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      }
+    ]
+  },
+  {
+    "runId": "C-t2-r1",
+    "setup": "C",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": false
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "C-t2-r2",
+    "setup": "C",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "C-t2-r3",
+    "setup": "C",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": false
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "C-t2-r4",
+    "setup": "C",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "C-t2-r5",
+    "setup": "C",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "C-t3-r1",
+    "setup": "C",
+    "task": 3,
+    "outcomes": [
+      {
+        "mutation": "status-201-to-200",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "key-max-128-to-129",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 20
+      },
+      {
+        "mutation": "conflict-409-to-400",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 16
+      },
+      {
+        "mutation": "mismatch-422-to-400",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 19
+      }
+    ]
+  },
+  {
+    "runId": "C-t4-r1",
+    "setup": "C",
+    "task": 4,
+    "outcomes": [
+      {
+        "mutation": "round-to-floor",
+        "applied": false
+      },
+      {
+        "mutation": "round-to-ceil",
+        "applied": false
+      },
+      {
+        "mutation": "tax-18-to-19",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 4
+      }
+    ]
+  },
+  {
+    "runId": "D-t1-r1",
+    "setup": "D",
+    "task": 1,
+    "outcomes": [
+      {
+        "mutation": "status-201-to-200",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 22
+      },
+      {
+        "mutation": "items-max-50-to-51",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      },
+      {
+        "mutation": "quantity-max-1000-to-1001",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      },
+      {
+        "mutation": "discount-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      },
+      {
+        "mutation": "sku-max-64-to-65",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 30
+      }
+    ]
+  },
+  {
+    "runId": "D-t2-r1",
+    "setup": "D",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "D-t2-r2",
+    "setup": "D",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "D-t2-r3",
+    "setup": "D",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "D-t2-r4",
+    "setup": "D",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "D-t2-r5",
+    "setup": "D",
+    "task": 2,
+    "outcomes": [
+      {
+        "mutation": "limit-max-100-to-101",
+        "applied": false
+      },
+      {
+        "mutation": "limit-default-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "default-limit-const-20-to-21",
+        "applied": false
+      },
+      {
+        "mutation": "max-limit-const-100-to-101",
+        "applied": false
+      }
+    ]
+  },
+  {
+    "runId": "D-t3-r1",
+    "setup": "D",
+    "task": 3,
+    "outcomes": [
+      {
+        "mutation": "status-201-to-200",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 15
+      },
+      {
+        "mutation": "key-max-128-to-129",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 20
+      },
+      {
+        "mutation": "conflict-409-to-400",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 16
+      },
+      {
+        "mutation": "mismatch-422-to-400",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 19
+      }
+    ]
+  },
+  {
+    "runId": "D-t4-r1",
+    "setup": "D",
+    "task": 4,
+    "outcomes": [
+      {
+        "mutation": "round-to-floor",
+        "applied": false
+      },
+      {
+        "mutation": "round-to-ceil",
+        "applied": false
+      },
+      {
+        "mutation": "tax-18-to-19",
+        "applied": true,
+        "validMutant": true,
+        "killedByOwnTests": true,
+        "hiddenPassed": 4
+      }
+    ]
+  }
+]

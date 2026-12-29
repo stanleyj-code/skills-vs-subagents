@@ -1,0 +1,121 @@
+diff --git a/src/modules/orders/order.repository.ts b/src/modules/orders/order.repository.ts
+index eab0efe..49b54d5 100644
+--- a/src/modules/orders/order.repository.ts
++++ b/src/modules/orders/order.repository.ts
+@@ -1,6 +1,6 @@
+ import { randomUUID } from 'node:crypto';
+ import { MemoryStore } from '../../store/memory-store.js';
+-import type { Order, OrderItem } from './order.schema.js';
++import type { Order, OrderItem } from './order.types.js';
+ import { calculateTotals } from './pricing.js';
+ 
+ export interface NewOrder {
+diff --git a/src/modules/orders/order.schema.ts b/src/modules/orders/order.types.ts
+similarity index 100%
+rename from src/modules/orders/order.schema.ts
+rename to src/modules/orders/order.types.ts
+diff --git a/src/modules/orders/pricing.ts b/src/modules/orders/pricing.ts
+index f35f25c..6ee3935 100644
+--- a/src/modules/orders/pricing.ts
++++ b/src/modules/orders/pricing.ts
+@@ -1,6 +1,7 @@
+-import type { OrderItem } from './order.schema.js';
++import { ValidationError } from '../../errors.js';
++import type { OrderItem } from './order.types.js';
+ 
+-export const TAX_RATE = 0.18;
++export const TAX_RATE_PERCENT = 18;
+ 
+ export interface OrderTotals {
+   subtotalCents: number;
+@@ -9,9 +10,14 @@ export interface OrderTotals {
+ }
+ 
+ export function calculateTotals(items: OrderItem[], discountPercent = 0): OrderTotals {
++  if (!Number.isInteger(discountPercent) || discountPercent < 0 || discountPercent > 100) {
++    throw new ValidationError({
++      fieldErrors: { discountPercent: ['Must be an integer between 0 and 100'] }
++    });
++  }
+   const subtotalCents = items.reduce((sum, item) => sum + item.quantity * item.unitPriceCents, 0);
+-  const taxCents = Math.round(subtotalCents * TAX_RATE);
+-  const discountCents = Math.round(subtotalCents * (discountPercent / 100));
++  const discountCents = Math.round((subtotalCents * discountPercent) / 100);
++  const taxCents = Math.round(((subtotalCents - discountCents) * TAX_RATE_PERCENT) / 100);
+   const totalCents = subtotalCents - discountCents + taxCents;
+   return { subtotalCents, taxCents, totalCents };
+ }
+diff --git a/test/orders.test.ts b/test/orders.test.ts
+index f99c974..7741233 100644
+--- a/test/orders.test.ts
++++ b/test/orders.test.ts
+@@ -1,4 +1,5 @@
+ import { describe, expect, it } from 'vitest';
++import { ValidationError } from '../src/errors.js';
+ import { calculateTotals } from '../src/modules/orders/pricing.js';
+ import { setup } from './helpers.js';
+ 
+@@ -21,4 +22,63 @@ describe('orders', () => {
+       totalCents: 11800
+     });
+   });
++
++  it('calculates tax on the discounted subtotal', () => {
++    expect(
++      calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 10000 }], 10)
++    ).toEqual({
++      subtotalCents: 10000,
++      taxCents: 1620,
++      totalCents: 10620
++    });
++  });
++
++  it('treats a 0% discount the same as no discount', () => {
++    const items = [{ sku: 'A', quantity: 2, unitPriceCents: 5000 }];
++    expect(calculateTotals(items, 0)).toEqual(calculateTotals(items));
++  });
++
++  it('calculates totals for a 100% discount', () => {
++    expect(
++      calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 10000 }], 100)
++    ).toEqual({
++      subtotalCents: 10000,
++      taxCents: 0,
++      totalCents: 0
++    });
++  });
++
++  it('rounds discount and tax to integer cents', () => {
++    // discount = round(999 * 33 / 100) = round(329.67) = 330
++    // tax = round((999 - 330) * 18 / 100) = round(120.42) = 120
++    expect(calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 999 }], 33)).toEqual({
++      subtotalCents: 999,
++      taxCents: 120,
++      totalCents: 789
++    });
++  });
++
++  describe('discountPercent validation', () => {
++    const items = [{ sku: 'A', quantity: 1, unitPriceCents: 10000 }];
++
++    it.each([-1, 101, 10.5, NaN])('rejects discountPercent %s', (value) => {
++      let error: unknown;
++      try {
++        calculateTotals(items, value);
++      } catch (e) {
++        error = e;
++      }
++      expect(error).toBeInstanceOf(ValidationError);
++      const err = error as ValidationError;
++      expect(err.code).toBe('VALIDATION_ERROR');
++      expect(err.statusCode).toBe(400);
++      expect(err.details).toEqual({
++        fieldErrors: { discountPercent: ['Must be an integer between 0 and 100'] }
++      });
++    });
++
++    it.each([0, 100])('accepts discountPercent %s', (value) => {
++      expect(() => calculateTotals(items, value)).not.toThrow();
++    });
++  });
+ });

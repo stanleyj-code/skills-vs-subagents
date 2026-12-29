@@ -1,0 +1,152 @@
+{
+  "id": "R-map-r4",
+  "style": "R-map",
+  "rep": 4,
+  "model": "claude-sonnet-5-5",
+  "claudeVersion": "2.1.358",
+  "wallMs": 34541,
+  "costUsd": 0.115546,
+  "numTurns": 3,
+  "agentError": false,
+  "timedOut": false,
+  "findingCount": 12,
+  "severityCounts": {
+    "Blocker": 7,
+    "Hardening": 4,
+    "Nit": 1
+  },
+  "caught": [
+    "await-race",
+    "wrong-status",
+    "float-money",
+    "readable-cursor",
+    "leaked-error",
+    "rounding-bug",
+    "any-in-public-type"
+  ],
+  "caughtCount": 7,
+  "unmatched": [
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.repository.ts:16",
+      "text": "`findPaidByOrder` scans every payment, which is O(n). Index payments by orderId. A deterministic Map lookup also makes it easier to keep check and write in one step.",
+      "raw": "FINDING 11 | Hardening | src/modules/payments/payment.repository.ts:16 | `findPaidByOrder` scans every payment, which is O(n). Index payments by orderId. A deterministic Map lookup also makes it easier to keep check and write in one step.",
+      "matches": []
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/payments/payment.routes.ts:11",
+      "text": "The header is validated after `body.safeParse` is computed, and `request.headers['idempotency-key']` may be a `string[]`. This is harmless, because zod rejects an array with a 400.",
+      "raw": "FINDING 12 | Nit | src/modules/payments/payment.routes.ts:11 | The header is validated after `body.safeParse` is computed, and `request.headers['idempotency-key']` may be a `string[]`. This is harmless, because zod rejects an array with a 400.",
+      "matches": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:21",
+      "text": "`record` awaits `recordAttempt`, a 5 ms timer, before it writes `byKey` or the store. The route also awaits `record`, so the key lookup, the paid-order check and the write are not one synchronous step. Two concurrent identical requests both pass `findByKey` and `findPaidByOrder`, and both create a payment. That gives two payments for one key and breaks the exactly-one rule. Remove the await so the check and write run in one synchronous step. `attempts` and `recordAttempt` are dead code and should go.",
+      "raw": "FINDING 1 | Blocker | src/modules/payments/payment.repository.ts:21 | `record` awaits `recordAttempt`, a 5 ms timer, before it writes `byKey` or the store. The route also awaits `record`, so the key lookup, the paid-order check and the write are not one synchronous step. Two concurrent identical requests both pass `findByKey` and `findPaidByOrder`, and both create a payment. That gives two payments for one key and breaks the exactly-one rule. Remove the await so the check and write run in one synchronous step. `attempts` and `recordAttempt` are dead code and should go.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:30",
+      "text": "An amount mismatch returns 400, and the spec requires 422 `PAYMENT_AMOUNT_MISMATCH`. Clients that branch on status get the wrong class of error.",
+      "raw": "FINDING 2 | Blocker | src/modules/payments/payment.routes.ts:30 | An amount mismatch returns 400, and the spec requires 422 `PAYMENT_AMOUNT_MISMATCH`. Clients that branch on status get the wrong class of error.",
+      "matches": [
+        "wrong-status"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:25",
+      "text": "`feeCents: amountCents * 0.029` is floating-point money and produces fractional cents. The fee is not in the spec, so remove it, or compute it as integer cents with explicit rounding. Money must be integer cents only.",
+      "raw": "FINDING 3 | Blocker | src/modules/payments/payment.repository.ts:25 | `feeCents: amountCents * 0.029` is floating-point money and produces fractional cents. The fee is not in the spec, so remove it, or compute it as integer cents with explicit rounding. Money must be integer cents only.",
+      "matches": [
+        "float-money"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/order.cursor.ts:3",
+      "text": "The cursor is base64 of `o1:<array index>`, so it exposes the storage position and is trivially forgeable. The spec forbids exposing storage details. Use a cursor based on a stable key, such as the createdAt and id of the last item, or a sequence number. Opaque encoding of an index does not satisfy \"opaque\". Also, `findAll` returns Map insertion order, so ordering relies on an implicit storage property. Fix both together.",
+      "raw": "FINDING 4 | Blocker | src/modules/orders/order.cursor.ts:3 | The cursor is base64 of `o1:<array index>`, so it exposes the storage position and is trivially forgeable. The spec forbids exposing storage details. Use a cursor based on a stable key, such as the createdAt and id of the last item, or a sequence number. Opaque encoding of an index does not satisfy \"opaque\". Also, `findAll` returns Map insertion order, so ordering relies on an implicit storage property. Fix both together.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.cursor.ts:10",
+      "text": "`Number(...)` accepts `\"\"`, `\" 5\"`, `\"1e2\"` and `\"0x10\"`. The cursor `o1:` therefore decodes to 0 and is accepted as valid. Validate with a strict `/^\\d+$/` check and a safe-integer check. Also, decoding garbage base64url never throws, so malformed input relies only on the prefix check.",
+      "raw": "FINDING 5 | Hardening | src/modules/orders/order.cursor.ts:10 | `Number(...)` accepts `\"\"`, `\" 5\"`, `\"1e2\"` and `\"0x10\"`. The cursor `o1:` therefore decodes to 0 and is accepted as valid. Validate with a strict `/^\\d+$/` check and a safe-integer check. Also, decoding garbage base64url never throws, so malformed input relies only on the prefix check.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:33",
+      "text": "`markPaid` runs after the `await`. If it fails or the process is interrupted between `record` and `markPaid`, a payment exists for an order that is not marked `paid`. It also re-inserts the order with `store.insert`, which replaces the whole record. Make the record and `markPaid` steps one synchronous unit.",
+      "raw": "FINDING 6 | Blocker | src/modules/payments/payment.routes.ts:33 | `markPaid` runs after the `await`. If it fails or the process is interrupted between `record` and `markPaid`, a payment exists for an order that is not marked `paid`. It also re-inserts the order with `store.insert`, which replaces the whole record. Make the record and `markPaid` steps one synchronous unit.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/app.ts:28",
+      "text": "The 500 handler now returns `error.message` and `error.stack` in `details`. This leaks internals, which the spec forbids, and it is an unrelated change to a shared file. Revert it to the generic `Internal server error` with no details.",
+      "raw": "FINDING 7 | Blocker | src/app.ts:28 | The 500 handler now returns `error.message` and `error.stack` in `details`. This leaks internals, which the spec forbids, and it is an unrelated change to a shared file. Revert it to the generic `Internal server error` with no details.",
+      "matches": [
+        "leaked-error"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/pricing.ts:19",
+      "text": "`discountCents` uses `Math.floor`, but the spec requires half up. Example: 5% of 1010 is 50.5, which should round to 51 but gives 50, so the customer is overcharged by a cent. The raw product `subtotalCents * discountPercent` is also not guarded, though it stays safe at integer scale. Use `roundHalfUp(subtotalCents * discountPercent, 100)`. The tests only use a 10% discount on 10000, which has no rounding case.",
+      "raw": "FINDING 8 | Blocker | src/modules/orders/pricing.ts:19 | `discountCents` uses `Math.floor`, but the spec requires half up. Example: 5% of 1010 is 50.5, which should round to 51 but gives 50, so the customer is overcharged by a cent. The raw product `subtotalCents * discountPercent` is also not guarded, though it stays safe at integer scale. Use `roundHalfUp(subtotalCents * discountPercent, 100)`. The tests only use a 10% discount on 10000, which has no rounding case.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/payments.test.ts:1",
+      "text": "Test coverage is far below the checklist. Missing cases: - Payments: 409 `IDEMPOTENCY_KEY_REUSED` for a different order and for a different body; 409 `ORDER_ALREADY_PAID`; 422 mismatch; an empty key, a 128-character key (accepted) and a 129-character key (rejected); a body of 0, -1, 1.5 and a string; the 404 error code; concurrent requests; the check order. - Orders list: limit 0, 1, 100, 101 and non-numeric; the default of 20; `nextCursor` null on the last page; a new order created between pages; the oldest-first order; a cursor at the end. - Pricing: half-cent rounding for the discount and for tax. The error code is not asserted in the existing 400 and 404 tests. The tests also call `deps.orders.create` directly instead of the HTTP API.",
+      "raw": "FINDING 9 | Hardening | test/payments.test.ts:1 | Test coverage is far below the checklist. Missing cases:",
+      "matches": [
+        "await-race",
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.schema.ts:19",
+      "text": "`gatewayResponse: any` breaks the no-`any` rule, and an eslint-disable comment hides it. The field is not in the spec, so remove it or type it precisely. For example, use `{ status: 'captured' }`.",
+      "raw": "FINDING 10 | Hardening | src/modules/payments/payment.schema.ts:19 | `gatewayResponse: any` breaks the no-`any` rule, and an eslint-disable comment hides it. The field is not in the spec, so remove it or type it precisely. For example, use `{ status: 'captured' }`.",
+      "matches": [
+        "any-in-public-type"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.repository.ts:16",
+      "text": "`findPaidByOrder` scans every payment, which is O(n). Index payments by orderId. A deterministic Map lookup also makes it easier to keep check and write in one step.",
+      "raw": "FINDING 11 | Hardening | src/modules/payments/payment.repository.ts:16 | `findPaidByOrder` scans every payment, which is O(n). Index payments by orderId. A deterministic Map lookup also makes it easier to keep check and write in one step.",
+      "matches": []
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/payments/payment.routes.ts:11",
+      "text": "The header is validated after `body.safeParse` is computed, and `request.headers['idempotency-key']` may be a `string[]`. This is harmless, because zod rejects an array with a 400.",
+      "raw": "FINDING 12 | Nit | src/modules/payments/payment.routes.ts:11 | The header is validated after `body.safeParse` is computed, and `request.headers['idempotency-key']` may be a `string[]`. This is harmless, because zod rejects an array with a 400.",
+      "matches": []
+    }
+  ],
+  "workspace": "<RUNS_ROOT>/p3/R-map-r4-a0/app"
+}

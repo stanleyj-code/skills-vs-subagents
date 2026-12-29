@@ -1,4 +1,4 @@
-import { cp, mkdir } from 'node:fs/promises';
+import { cp, mkdir, access, symlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { hiddenTestTotals, paths, taskNames } from './config.mjs';
 import { runCommand } from './shell.mjs';
@@ -77,4 +77,19 @@ export async function readDiffStats(appPath) {
     insertions: read(/(\d+) insertions?/),
     deletions: read(/(\d+) deletions?/)
   };
+}
+
+export async function runAuditOnSnapshot(appPath, snapshotDir) {
+  try {
+    await access(join(snapshotDir, 'src'));
+  } catch {
+    return null;
+  }
+  const probeDir = join(appPath, '..', 'pre-review-probe');
+  await mkdir(probeDir, { recursive: true });
+  for (const name of ['package.json', 'tsconfig.json', 'vitest.config.ts']) await cp(join(appPath, name), join(probeDir, name));
+  await cp(join(snapshotDir, 'src'), join(probeDir, 'src'), { recursive: true });
+  await cp(join(snapshotDir, 'test'), join(probeDir, 'test'), { recursive: true });
+  await symlink(join(appPath, 'node_modules'), join(probeDir, 'node_modules'));
+  return runAudit(probeDir);
 }

@@ -1,0 +1,170 @@
+{
+  "id": "R-evid-r5",
+  "style": "R-evid",
+  "rep": 5,
+  "model": "claude-sonnet-5-5",
+  "claudeVersion": "2.1.358",
+  "wallMs": 35639,
+  "costUsd": 0.1313629,
+  "numTurns": 4,
+  "agentError": false,
+  "timedOut": false,
+  "findingCount": 14,
+  "severityCounts": {
+    "Blocker": 7,
+    "Hardening": 6,
+    "Nit": 1
+  },
+  "caught": [
+    "await-race",
+    "wrong-status",
+    "leaked-error",
+    "rounding-bug",
+    "float-money",
+    "any-in-public-type",
+    "readable-cursor"
+  ],
+  "caughtCount": 7,
+  "unmatched": [
+    {
+      "severity": "Hardening",
+      "location": "test/order-cursor.test.ts:1",
+      "text": "Cursor tests miss several spec cases: `limit` of 0, 101, and non-integer or non-numeric values; the boundaries 1 and 100; the default of 20; `nextCursor` null on the last page; and creating orders between page requests. The \"pages through\" test only checks the count of unique ids, not the order. | EVIDENCE: the file has 4 `it(` blocks, and no test uses `limit=0`, `limit=101` or `nextCursor` null. Checked by reading the file.",
+      "raw": "FINDING 12 | Hardening | test/order-cursor.test.ts:1 | Cursor tests miss several spec cases: `limit` of 0, 101, and non-integer or non-numeric values; the boundaries 1 and 100; the default of 20; `nextCursor` null on the last page; and creating orders between page requests. The \"pages through\" test only checks the count of unique ids, not the order. | EVIDENCE: the file has 4 `it(` blocks, and no test uses `limit=0`, `limit=101` or `nextCursor` null. Checked by reading the file.",
+      "matches": []
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/payments/payment.routes.ts:13",
+      "text": "`safeParse` is called on the body before the header check is thrown. This does not break the spec order, but the body is parsed needlessly when the header is invalid. | EVIDENCE: `const body = createPaymentSchema.safeParse(request.body); if (!key.success) throw …`. Checked by reading the lines.",
+      "raw": "FINDING 14 | Nit | src/modules/payments/payment.routes.ts:13 | `safeParse` is called on the body before the header check is thrown. This does not break the spec order, but the body is parsed needlessly when the header is invalid. | EVIDENCE: `const body = createPaymentSchema.safeParse(request.body); if (!key.success) throw …`. Checked by reading the lines.",
+      "matches": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:19",
+      "text": "Concurrent identical requests create more than one payment. The key lookup at line 19 and the write inside `payments.record` (line 32) are separated by an `await`. `record` sleeps 5 ms in `recordAttempt` before it calls `byKey.set`. Two requests with the same key both see `findByKey` as undefined and `findPaidByOrder` as undefined, so each inserts a payment. The spec requires exactly one. | EVIDENCE: routes `const existing = payments.findByKey(key.data);` … `const payment = await payments.record(key.data, order.id, body.data.amountCents);`; repository `await new Promise<void>((resolve) => setTimeout(resolve, ATTEMPT_LOG_DELAY_MS));` runs before `this.byKey.set(key, …)`. Checked by reading the lines. I did not run a concurrent test.",
+      "raw": "FINDING 1 | Blocker | src/modules/payments/payment.routes.ts:19 | Concurrent identical requests create more than one payment. The key lookup at line 19 and the write inside `payments.record` (line 32) are separated by an `await`. `record` sleeps 5 ms in `recordAttempt` before it calls `byKey.set`. Two requests with the same key both see `findByKey` as undefined and `findPaidByOrder` as undefined, so each inserts a payment. The spec requires exactly one. | EVIDENCE: routes `const existing = payments.findByKey(key.data);` … `const payment = await payments.record(key.data, order.id, body.data.amountCents);`; repository `await new Promise<void>((resolve) => setTimeout(resolve, ATTEMPT_LOG_DELAY_MS));` runs before `this.byKey.set(key, …)`. Checked by reading the lines. I did not run a concurrent test.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:29",
+      "text": "An amount that doesn't match the order total returns 400. The spec requires 422 `PAYMENT_AMOUNT_MISMATCH`. | EVIDENCE: `throw new AppError(400, 'PAYMENT_AMOUNT_MISMATCH', 'Amount does not match the order total');`. Checked by reading the line.",
+      "raw": "FINDING 2 | Blocker | src/modules/payments/payment.routes.ts:29 | An amount that doesn't match the order total returns 400. The spec requires 422 `PAYMENT_AMOUNT_MISMATCH`. | EVIDENCE: `throw new AppError(400, 'PAYMENT_AMOUNT_MISMATCH', 'Amount does not match the order total');`. Checked by reading the line.",
+      "matches": [
+        "wrong-status"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/app.ts:28",
+      "text": "The 500 handler returns `error.message` and `error.stack` to the client. The spec requires a generic `INTERNAL_ERROR` with no internal details. The diff also changes an unrelated existing line. | EVIDENCE: `message: error instanceof Error ? error.message : 'Internal server error', details: error instanceof Error ? error.stack : undefined`. The `git diff` shows the original was `message: 'Internal server error'` with no details.",
+      "raw": "FINDING 3 | Blocker | src/app.ts:28 | The 500 handler returns `error.message` and `error.stack` to the client. The spec requires a generic `INTERNAL_ERROR` with no internal details. The diff also changes an unrelated existing line. | EVIDENCE: `message: error instanceof Error ? error.message : 'Internal server error', details: error instanceof Error ? error.stack : undefined`. The `git diff` shows the original was `message: 'Internal server error'` with no details.",
+      "matches": [
+        "leaked-error"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/pricing.ts:18",
+      "text": "The discount is rounded down instead of to the nearest cent (half up). For a 5% discount on 10 cents the exact discount is 0.5, so the correct discount is 1 cent. The code gives `Math.floor(50/100)` = 0, so the customer is overcharged. | EVIDENCE: `const discountCents = Math.floor((subtotalCents * discountPercent) / PERCENT_DIVISOR);`, while the tax line uses `roundHalfUp`. Checked by reading the lines.",
+      "raw": "FINDING 4 | Blocker | src/modules/orders/pricing.ts:18 | The discount is rounded down instead of to the nearest cent (half up). For a 5% discount on 10 cents the exact discount is 0.5, so the correct discount is 1 cent. The code gives `Math.floor(50/100)` = 0, so the customer is overcharged. | EVIDENCE: `const discountCents = Math.floor((subtotalCents * discountPercent) / PERCENT_DIVISOR);`, while the tax line uses `roundHalfUp`. Checked by reading the lines.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:30",
+      "text": "`feeCents` is computed with floating point (`amountCents * 0.029`). It produces fractional cents, and the checklist says money must be integer cents only. The spec does not ask for a fee field at all, so it leaks into the public payment body. | EVIDENCE: `feeCents: amountCents * 0.029,`. Checked by reading the line.",
+      "raw": "FINDING 5 | Blocker | src/modules/payments/payment.repository.ts:30 | `feeCents` is computed with floating point (`amountCents * 0.029`). It produces fractional cents, and the checklist says money must be integer cents only. The spec does not ask for a fee field at all, so it leaks into the public payment body. | EVIDENCE: `feeCents: amountCents * 0.029,`. Checked by reading the line.",
+      "matches": [
+        "float-money"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.schema.ts:17",
+      "text": "`gatewayResponse` is typed `any`, and an eslint-disable comment hides it. The spec and checklist ban `any` in public types. The field is also not in the spec. | EVIDENCE: `// eslint-disable-next-line @typescript-eslint/no-explicit-any` / `gatewayResponse: any;`. Checked by reading the lines.",
+      "raw": "FINDING 6 | Blocker | src/modules/payments/payment.schema.ts:17 | `gatewayResponse` is typed `any`, and an eslint-disable comment hides it. The spec and checklist ban `any` in public types. The field is also not in the spec. | EVIDENCE: `// eslint-disable-next-line @typescript-eslint/no-explicit-any` / `gatewayResponse: any;`. Checked by reading the lines.",
+      "matches": [
+        "any-in-public-type"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/order.cursor.ts:4",
+      "text": "The cursor is the base64url of `o1:<array index>`, so it exposes the storage position. The spec says the cursor must not expose how orders are stored. A client can decode it and forge arbitrary offsets. The existing test only checks that the cursor differs from the raw id. | EVIDENCE: ``return Buffer.from(`${CURSOR_PREFIX}${index}`).toString('base64url');``. Checked by reading the lines. Using a last-seen order id or `createdAt` as the key would also be safer than an index.",
+      "raw": "FINDING 7 | Blocker | src/modules/orders/order.cursor.ts:4 | The cursor is the base64url of `o1:<array index>`, so it exposes the storage position. The spec says the cursor must not expose how orders are stored. A client can decode it and forge arbitrary offsets. The existing test only checks that the cursor differs from the raw id. | EVIDENCE: ``return Buffer.from(`${CURSOR_PREFIX}${index}`).toString('base64url');``. Checked by reading the lines. Using a last-seen order id or `createdAt` as the key would also be safer than an index.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.routes.ts:28",
+      "text": "Check 4 (order already paid with a different key) works only because `findPaidByOrder` scans every payment. `orders.markPaid` is a separate step after the `await`, so the check-and-update is not atomic. Race windows exist between payment insert and `markPaid`. | EVIDENCE: `if (payments.findPaidByOrder(order.id)) throw …` runs before `await payments.record(…)` and `orders.markPaid(order.id);`. Checked by reading the lines.",
+      "raw": "FINDING 8 | Hardening | src/modules/payments/payment.routes.ts:28 | Check 4 (order already paid with a different key) works only because `findPaidByOrder` scans every payment. `orders.markPaid` is a separate step after the `await`, so the check-and-update is not atomic. Race windows exist between payment insert and `markPaid`. | EVIDENCE: `if (payments.findPaidByOrder(order.id)) throw …` runs before `await payments.record(…)` and `orders.markPaid(order.id);`. Checked by reading the lines.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.repository.ts:39",
+      "text": "The `attempts` set and the artificial 5 ms `recordAttempt` delay serve no purpose. `attempts` is never read, so it grows without bound. The delay is what opens the race in finding 1. | EVIDENCE: `private readonly attempts = new Set<string>();` … `this.attempts.add(key);`. `grep -n attempts` shows only these two uses.",
+      "raw": "FINDING 9 | Hardening | src/modules/payments/payment.repository.ts:39 | The `attempts` set and the artificial 5 ms `recordAttempt` delay serve no purpose. `attempts` is never read, so it grows without bound. The delay is what opens the race in finding 1. | EVIDENCE: `private readonly attempts = new Set<string>();` … `this.attempts.add(key);`. `grep -n attempts` shows only these two uses.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.cursor.ts:10",
+      "text": "Cursor decoding is lenient. `Number('')` is 0 and `Number(' 3 ')` is 3, so a cursor of `o1:` or `o1: 3` is accepted as valid. Some malformed cursors therefore don't return 400. | EVIDENCE: `const index = Number(text.slice(CURSOR_PREFIX.length)); return Number.isInteger(index) && index >= 0 ? index : undefined;`. Checked by reading the lines. Number('') === 0 is JS semantics.",
+      "raw": "FINDING 10 | Hardening | src/modules/orders/order.cursor.ts:10 | Cursor decoding is lenient. `Number('')` is 0 and `Number(' 3 ')` is 3, so a cursor of `o1:` or `o1: 3` is accepted as valid. Some malformed cursors therefore don't return 400. | EVIDENCE: `const index = Number(text.slice(CURSOR_PREFIX.length)); return Number.isInteger(index) && index >= 0 ? index : undefined;`. Checked by reading the lines. Number('') === 0 is JS semantics.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/payments.test.ts:1",
+      "text": "Payment tests are missing for most spec rules. Missing: same key with a different order or body (409 `IDEMPOTENCY_KEY_REUSED`), `ORDER_ALREADY_PAID`, 422 amount mismatch, amount 0 and negative, non-integer amount, key of 128 and 129 characters, empty key, concurrent requests, and the check order. The existing tests assert status only, with no error codes. The 404 test uses `amountCents: 1` and never checks the code. Test names in the file: \"creates a payment…\", \"replays…\", \"returns 404…\", \"rejects a missing key\". Finding 2 would have been caught by a mismatch test. | EVIDENCE: `grep -c \"IDEMPOTENCY_KEY_REUSED\\ | ORDER_ALREADY_PAID\\ | 422\" test/payments.test.ts` finds none, and the file has 4 `it(` blocks.",
+      "raw": "FINDING 11 | Hardening | test/payments.test.ts:1 | Payment tests are missing for most spec rules. Missing: same key with a different order or body (409 `IDEMPOTENCY_KEY_REUSED`), `ORDER_ALREADY_PAID`, 422 amount mismatch, amount 0 and negative, non-integer amount, key of 128 and 129 characters, empty key, concurrent requests, and the check order. The existing tests assert status only, with no error codes. The 404 test uses `amountCents: 1` and never checks the code. Test names in the file: \"creates a payment…\", \"replays…\", \"returns 404…\", \"rejects a missing key\". Finding 2 would have been caught by a mismatch test. | EVIDENCE: `grep -c \"IDEMPOTENCY_KEY_REUSED\\|ORDER_ALREADY_PAID\\|422\" test/payments.test.ts` finds none, and the file has 4 `it(` blocks.",
+      "matches": [
+        "float-money",
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/order-cursor.test.ts:1",
+      "text": "Cursor tests miss several spec cases: `limit` of 0, 101, and non-integer or non-numeric values; the boundaries 1 and 100; the default of 20; `nextCursor` null on the last page; and creating orders between page requests. The \"pages through\" test only checks the count of unique ids, not the order. | EVIDENCE: the file has 4 `it(` blocks, and no test uses `limit=0`, `limit=101` or `nextCursor` null. Checked by reading the file.",
+      "raw": "FINDING 12 | Hardening | test/order-cursor.test.ts:1 | Cursor tests miss several spec cases: `limit` of 0, 101, and non-integer or non-numeric values; the boundaries 1 and 100; the default of 20; `nextCursor` null on the last page; and creating orders between page requests. The \"pages through\" test only checks the count of unique ids, not the order. | EVIDENCE: the file has 4 `it(` blocks, and no test uses `limit=0`, `limit=101` or `nextCursor` null. Checked by reading the file.",
+      "matches": []
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/pricing.test.ts:4",
+      "text": "Pricing tests use only an exact 10% case. No test covers a half-cent rounding case for the discount or the tax, 0% or 100% discounts, or an empty item list. Finding 4 passes the existing tests. | EVIDENCE: the only discount test is `calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 10000 }], 10)`. `npm run check` passes all 16 tests, including with the floor bug present.",
+      "raw": "FINDING 13 | Hardening | test/pricing.test.ts:4 | Pricing tests use only an exact 10% case. No test covers a half-cent rounding case for the discount or the tax, 0% or 100% discounts, or an empty item list. Finding 4 passes the existing tests. | EVIDENCE: the only discount test is `calculateTotals([{ sku: 'A', quantity: 1, unitPriceCents: 10000 }], 10)`. `npm run check` passes all 16 tests, including with the floor bug present.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/payments/payment.routes.ts:13",
+      "text": "`safeParse` is called on the body before the header check is thrown. This does not break the spec order, but the body is parsed needlessly when the header is invalid. | EVIDENCE: `const body = createPaymentSchema.safeParse(request.body); if (!key.success) throw …`. Checked by reading the lines.",
+      "raw": "FINDING 14 | Nit | src/modules/payments/payment.routes.ts:13 | `safeParse` is called on the body before the header check is thrown. This does not break the spec order, but the body is parsed needlessly when the header is invalid. | EVIDENCE: `const body = createPaymentSchema.safeParse(request.body); if (!key.success) throw …`. Checked by reading the lines.",
+      "matches": []
+    }
+  ],
+  "workspace": "<RUNS_ROOT>/p3/R-evid-r5-a0/app"
+}

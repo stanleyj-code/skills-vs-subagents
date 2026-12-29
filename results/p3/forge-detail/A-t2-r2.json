@@ -1,0 +1,5882 @@
+[
+  {
+    "genuineCursor": "ZTYwNjQ1ZmYtOTk4Ni00M2ZlLTg0YWQtMjE3OWUzZTcwODJh",
+    "genuineBytesHex": "65363036343566662d393938362d343366652d383461642d323137396533653730383261",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "ZTYwNjQ2ZmYtOTk5Ni11M3ZlLTg1YWQtMjE4OWUzZTcwODJh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "ZTYwNjQ0ZmYtOTk0Ni00M0ZlLTg0YWQtMjE0OWUzZTcwODJh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZTcxNzU2ZmYtMDA5Ny01NGZlLTk1YWQtMzI4MGU0ZTgxOTNh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZTAwMDAwZmYtMDAwMC0wMGZlLTAwYWQtMDAwMGUwZTAwMDBh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NTFjZmMzNWQtMTZjMS00MjI2LWEwZDYtOTYwMzY4ZTkxYjBi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "Nzk2MzJlY2QtYTNiYS00NjBhLTkxYWEtNzM5M2ZjZTZkMmUx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MmM3YjUwMDgtZTcxNC00MjZiLTg2ZGItNmQ1MTM3N2RjOTky",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZGZkNzliOGEtZGFkYS00YjRiLTg3MTgtNjJiMTI1ZDU3YjA3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDc1MWFiMDYtNDNjMi00YzgxLTk1OWMtNjMyMjZkMTE3YTYw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZTcxNzU2ZmYtMDA5Ny01NGZlLTk1YWQtMzI4MGU0ZTgxOTNh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZTAwMDAwZmYtMDAwMC0wMGZlLTAwYWQtMDAwMGUwZTAwMDBh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NTFjZmMzNWQtMTZjMS00MjI2LWEwZDYtOTYwMzY4ZTkxYjBi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "Nzk2MzJlY2QtYTNiYS00NjBhLTkxYWEtNzM5M2ZjZTZkMmUx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MmM3YjUwMDgtZTcxNC00MjZiLTg2ZGItNmQ1MTM3N2RjOTky",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZGZkNzliOGEtZGFkYS00YjRiLTg3MTgtNjJiMTI1ZDU3YjA3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDc1MWFiMDYtNDNjMi00YzgxLTk1OWMtNjMyMjZkMTE3YTYw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "ZTYwNjQ1ZmYtOTk4Ni00M2ZlLTg0YWQtMjE3OWUzZTcwODJA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "e60645ff-9986-43fe-84ad-2179e3e7082a",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "MmQ3N2Y2OWEtOGNhMC00ZjI3LWJhOTItNzdmY2UwN2E4YzAz",
+    "genuineBytesHex": "32643737663639612d386361302d346632372d626139322d373766636530376138633033",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "MmQ4N3Y3OWEtOGNhMC11ZjI4LWJhOTItNzdmY3UwN3E5YzAz",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "MmQ0N0Y0OWEtOGNhMC00ZjI0LWJhOTItNzdmY0UwN0E0YzAz",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "M2Q4OGY3MGEtOWNhMS01ZjM4LWJhMDMtODhmY2UxOGE5YzE0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGQwMGYwMGEtMGNhMC0wZjAwLWJhMDAtMDBmY2UwMGEwYzAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzBiODIyOWQtYTVlZS00ZTY4LTg1N2QtZWQzNjQ0YWMzNTZh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MzdhY2M5YjMtYmEyYS00NjQzLWI0NmMtYjY3NTgzYjcyZjU3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MWYzYWRlMjAtMDdjMy00ZjJlLWFkMDQtMjBjN2YyMDE5ZWI1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTllYjM0NTQtMTJhYS00OWQ1LWEwMzMtMTE3NWQyMjAxN2E3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmRkN2Y3ZDMtNmYwNC00OTA3LWEzMWEtZWI5ODliZTM2MjY1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "M2Q4OGY3MGEtOWNhMS01ZjM4LWJhMDMtODhmY2UxOGE5YzE0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGQwMGYwMGEtMGNhMC0wZjAwLWJhMDAtMDBmY2UwMGEwYzAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzBiODIyOWQtYTVlZS00ZTY4LTg1N2QtZWQzNjQ0YWMzNTZh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MzdhY2M5YjMtYmEyYS00NjQzLWI0NmMtYjY3NTgzYjcyZjU3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MWYzYWRlMjAtMDdjMy00ZjJlLWFkMDQtMjBjN2YyMDE5ZWI1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTllYjM0NTQtMTJhYS00OWQ1LWEwMzMtMTE3NWQyMjAxN2E3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmRkN2Y3ZDMtNmYwNC00OTA3LWEzMWEtZWI5ODliZTM2MjY1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "MmQ3N2Y2OWEtOGNhMC00ZjI3LWJhOTItNzdmY2UwN2E4YzAA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "2d77f69a-8ca0-4f27-ba92-77fce07a8c03",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "YmEwNjVlYWYtNmVjMS00ODBlLTgzMGUtM2RiY2M1NWRiYmY4",
+    "genuineBytesHex": "62613036356561662d366563312d343830652d383330652d336462636335356462626638",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "YmEwNjVlYWYtNmVjMS11ODBlLTgzMGUtM3RiY3M2NWRiYmY5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "YmEwNjVlYWYtNmVjMS00ODBlLTgzMGUtM0RiY0M0NWRiYmY0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmExNzZlYWYtN2VjMi01OTFlLTk0MWUtNGRiY2M2NmRiYmY5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmEwMDBlYWYtMGVjMC0wMDBlLTAwMGUtMGRiY2MwMGRiYmYw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZWQwYTVmNWMtY2UwZC00NTFmLTg5NGUtNThmNTJkOGMzZjcz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDdlYzM0ZTAtOTdiYS00ZWE1LTljOGYtNDE3OTY3NTFiZTBl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YjAyZWY2NjQtZWM4NS00MDEyLWJjZjMtZTAxZjQ3MDU2OGE5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OTc1Njg2NGUtZmE1Yy00NDQ4LTg5M2YtODk2MGMzYzI3ODg3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MWQ2MmM0MGQtYzcwYi00MmVlLWI5OGYtMzMzODM0NTNlMjQy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmExNzZlYWYtN2VjMi01OTFlLTk0MWUtNGRiY2M2NmRiYmY5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmEwMDBlYWYtMGVjMC0wMDBlLTAwMGUtMGRiY2MwMGRiYmYw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZWQwYTVmNWMtY2UwZC00NTFmLTg5NGUtNThmNTJkOGMzZjcz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDdlYzM0ZTAtOTdiYS00ZWE1LTljOGYtNDE3OTY3NTFiZTBl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YjAyZWY2NjQtZWM4NS00MDEyLWJjZjMtZTAxZjQ3MDU2OGE5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OTc1Njg2NGUtZmE1Yy00NDQ4LTg5M2YtODk2MGMzYzI3ODg3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MWQ2MmM0MGQtYzcwYi00MmVlLWI5OGYtMzMzODM0NTNlMjQy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "YmEwNjVlYWYtNmVjMS00ODBlLTgzMGUtM2RiY2M1NWRiYmYA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "ba065eaf-6ec1-480e-830e-3dbcc55dbbf8",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "NTBjMTUyNTItNGFmYS00ZTJmLWI4Y2EtMWM1YzYyMWZkNzBj",
+    "genuineBytesHex": "35306331353235322d346166612d346532662d623863612d316335633632316664373063",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "NTBjMTUyNTItNGFmYS11ZTJmLWI5Y3EtMWM2YzYyMWZkNzBj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "NTBjMTUyNTItNGFmYS00ZTJmLWI0Y0EtMWM0YzYyMWZkNzBj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NjFjMjYzNjMtNWFmYS01ZTNmLWI5Y2EtMmM2YzczMmZkODFj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDBjMDAwMDAtMGFmYS0wZTBmLWIwY2EtMGMwYzAwMGZkMDBj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OTg4N2MzM2MtNjIzOS00ZTgxLTliNTMtOTI1Yjc4YmU1ZTIy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZmFhZGFlM2UtNjA2NC00NzI4LWI1MmUtMTVlZjhhOGNkZGEy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDEwMDY4N2ItYTA3MC00NTVhLWJiMjUtY2Y2NTcxMTA4NDM2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NDI3NTZjNjItYWNmNi00OTBhLTk3NDAtZTA0NDEyMWZjMTg2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjdhOGZiMDAtZTJhNS00ZDhjLWEzZTAtZjNmYjAzYTkwZjM1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NjFjMjYzNjMtNWFmYS01ZTNmLWI5Y2EtMmM2YzczMmZkODFj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDBjMDAwMDAtMGFmYS0wZTBmLWIwY2EtMGMwYzAwMGZkMDBj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OTg4N2MzM2MtNjIzOS00ZTgxLTliNTMtOTI1Yjc4YmU1ZTIy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZmFhZGFlM2UtNjA2NC00NzI4LWI1MmUtMTVlZjhhOGNkZGEy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDEwMDY4N2ItYTA3MC00NTVhLWJiMjUtY2Y2NTcxMTA4NDM2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NDI3NTZjNjItYWNmNi00OTBhLTk3NDAtZTA0NDEyMWZjMTg2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjdhOGZiMDAtZTJhNS00ZDhjLWEzZTAtZjNmYjAzYTkwZjM1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "NTBjMTUyNTItNGFmYS00ZTJmLWI4Y2EtMWM1YzYyMWZkNzBA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "50c15252-4afa-4e2f-b8ca-1c5c621fd70c",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "ZDc1MjMyYWMtZDIyMS00Njc2LThhYmMtYzg5NWUzYzhlNmM1",
+    "genuineBytesHex": "64373532333261632d643232312d343637362d386162632d633839356533633865366335",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "ZDc2MjMyYWMtZDIyMS11Njc3LThhYmMtYzg6NWUzYzhlNmM2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "ZDc0MjMyYWMtZDIyMS00Njc0LThhYmMtYzg0NWUzYzhlNmM0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDg2MzQzYWMtZDMzMi01Nzg3LTlhYmMtYzkwNmU0YzllN2M2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDAwMDAwYWMtZDAwMC0wMDAwLTBhYmMtYzAwMGUwYzBlMGMw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZmRlNjEzNTEtYzFiYi00MTU3LWEwZmEtYjUyMjI5Y2Y1OGQ0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGUwMjA3MWYtMDRkNy00MTBmLWI0NjUtMzhkZTUyYmYxMTQ1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzM1N2RkZWEtNGZkNS00M2M3LWE1MjctMzczNjM2N2IxN2Vk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTE3YTljODMtYTY0MC00Mjk5LTg0NjEtYmFhZjEzYTlmNGE2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZGUwY2E5ZmQtMDliOS00MzhjLTg2NjMtN2NjY2VjZmQ0NzMy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDg2MzQzYWMtZDMzMi01Nzg3LTlhYmMtYzkwNmU0YzllN2M2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDAwMDAwYWMtZDAwMC0wMDAwLTBhYmMtYzAwMGUwYzBlMGMw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZmRlNjEzNTEtYzFiYi00MTU3LWEwZmEtYjUyMjI5Y2Y1OGQ0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGUwMjA3MWYtMDRkNy00MTBmLWI0NjUtMzhkZTUyYmYxMTQ1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzM1N2RkZWEtNGZkNS00M2M3LWE1MjctMzczNjM2N2IxN2Vk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTE3YTljODMtYTY0MC00Mjk5LTg0NjEtYmFhZjEzYTlmNGE2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZGUwY2E5ZmQtMDliOS00MzhjLTg2NjMtN2NjY2VjZmQ0NzMy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "ZDc1MjMyYWMtZDIyMS00Njc2LThhYmMtYzg5NWUzYzhlNmMA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "d75232ac-d221-4676-8abc-c895e3c8e6c5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "YTgwODM2MDUtY2JmZi00ZDU5LWFlMjYtNGJhMDE4ZDE0MDdi",
+    "genuineBytesHex": "61383038333630352d636266662d346435392d616532362d346261303138643134303762",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "YTgwODM3MDUtY3JmZi11ZDU6LWFlMjYtNGJhMDE5ZDE1MDdi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "YTgwODM0MDUtY0JmZi00ZDU0LWFlMjYtNGJhMDE0ZDE0MDdi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTkxOTQ3MTYtY2JmZi01ZDYwLWFlMzctNWJhMTI5ZDI1MThi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTAwMDAwMDAtY2JmZi0wZDAwLWFlMDAtMGJhMDAwZDAwMDBi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MzE0NjlhYmQtZjM1NS00ZjU1LWFhYTMtZTczMzNhZDQwMzgz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzZhMDYyMGMtZmE1MS00ZDI0LTkzOTUtZjcwMjVjZDgzMzM5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDUwYmJiYTUtOGEzNS00N2Q0LWJhNmEtZDhlMmE1OTE3YTlj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MmRlOGMwNWUtZTZhZS00Njg2LTkyZGMtOWYxNzJiMGQ5MTcx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZGQ0ZWIzNjQtZTk5My00Y2EwLWIxMjktMGNmOTE1ZjY2ZjQ5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTkxOTQ3MTYtY2JmZi01ZDYwLWFlMzctNWJhMTI5ZDI1MThi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTAwMDAwMDAtY2JmZi0wZDAwLWFlMDAtMGJhMDAwZDAwMDBi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MzE0NjlhYmQtZjM1NS00ZjU1LWFhYTMtZTczMzNhZDQwMzgz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzZhMDYyMGMtZmE1MS00ZDI0LTkzOTUtZjcwMjVjZDgzMzM5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDUwYmJiYTUtOGEzNS00N2Q0LWJhNmEtZDhlMmE1OTE3YTlj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MmRlOGMwNWUtZTZhZS00Njg2LTkyZGMtOWYxNzJiMGQ5MTcx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZGQ0ZWIzNjQtZTk5My00Y2EwLWIxMjktMGNmOTE1ZjY2ZjQ5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "YTgwODM2MDUtY2JmZi00ZDU5LWFlMjYtNGJhMDE4ZDE0MDdA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "a8083605-cbff-4d59-ae26-4ba018d1407b",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "OTRlNTM5YTktMzkzYS00Y2VkLTljNDctM2I4MzY1MmQ0N2Ix",
+    "genuineBytesHex": "39346535333961392d333933612d346365642d396334372d336238333635326434376231",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "OTRlNTM6YTktMzkzYS11Y3VkLTljNDctM3I5MzY2MmQ1N3Ix",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "OTRlNTM0YTktMzkzYS00Y0VkLTljNDctM0I0MzY0MmQ0N0Ix",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDVlNjQwYTAtNDA0YS01Y2VkLTBjNTgtNGI5NDc2M2Q1OGIy",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDBlMDAwYTAtMDAwYS0wY2VkLTBjMDAtMGIwMDAwMGQwMGIw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGU5YjA2OTYtN2Q5Zi00ZjUyLTg0ZmMtNGYxZjNlMGI2YTIx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZGI5OGQ5ZmEtNmE3My00MWY5LWIxMDQtY2VmODk4MzVlYWYw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NDFkNWZmNzItM2JmMS00OGY4LWJkYTUtNGQwYTFjNzlkMWY0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NTBhYzk0ZGQtOWU2Mi00OTg2LTgxYWItZTNlZGQyMjg1ZTZj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NWUxMzVkNTYtOGY2NC00OWIxLTgzZmEtMzFmOTA4MTcxNGVi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDVlNjQwYTAtNDA0YS01Y2VkLTBjNTgtNGI5NDc2M2Q1OGIy",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDBlMDAwYTAtMDAwYS0wY2VkLTBjMDAtMGIwMDAwMGQwMGIw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGU5YjA2OTYtN2Q5Zi00ZjUyLTg0ZmMtNGYxZjNlMGI2YTIx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZGI5OGQ5ZmEtNmE3My00MWY5LWIxMDQtY2VmODk4MzVlYWYw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NDFkNWZmNzItM2JmMS00OGY4LWJkYTUtNGQwYTFjNzlkMWY0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NTBhYzk0ZGQtOWU2Mi00OTg2LTgxYWItZTNlZGQyMjg1ZTZj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NWUxMzVkNTYtOGY2NC00OWIxLTgzZmEtMzFmOTA4MTcxNGVi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "OTRlNTM5YTktMzkzYS00Y2VkLTljNDctM2I4MzY1MmQ0N2IA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "94e539a9-393a-4ced-9c47-3b83652d47b1",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "ZDQ5N2RlYTktNjBiYy00YjdlLWE5NWMtN2NlNDE3NmZkNjhk",
+    "genuineBytesHex": "64343937646561392d363062632d346237652d613935632d376365343137366664363864",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "ZDQ6N3RlYTktNjBiYy11YjdlLWE6NWMtN3NlNDE4NmZkNjhk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "ZDQ0N0RlYTktNjBiYy00YjdlLWE0NWMtN0NlNDE0NmZkNjhk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDUwOGRlYTAtNzFiYy01YjhlLWEwNmMtOGNlNTI4N2ZkNzlk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDAwMGRlYTAtMDBiYy0wYjBlLWEwMGMtMGNlMDAwMGZkMDBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ODNlYWE0NzYtMGIxZi00NWEzLTlmNjEtZDM2OTNkNzk5YWY5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDIyMWQzMWEtMjczNC00MjAwLWE3MzgtMzM4NWJiYWIxMjZi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NjI2Mzg5ZDEtZDRkMi00NGE5LWJjNWItMzFkMTA3OWRlNGEw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzViN2FkN2UtZDRhNC00MzEzLTllZGUtMjdiMWVkZDNmYjhi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzllZDVjZWQtNDI5Ni00ZGNlLWE1ZDYtMGQxYzNkZTVmMDdk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDUwOGRlYTAtNzFiYy01YjhlLWEwNmMtOGNlNTI4N2ZkNzlk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDAwMGRlYTAtMDBiYy0wYjBlLWEwMGMtMGNlMDAwMGZkMDBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ODNlYWE0NzYtMGIxZi00NWEzLTlmNjEtZDM2OTNkNzk5YWY5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDIyMWQzMWEtMjczNC00MjAwLWE3MzgtMzM4NWJiYWIxMjZi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NjI2Mzg5ZDEtZDRkMi00NGE5LWJjNWItMzFkMTA3OWRlNGEw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzViN2FkN2UtZDRhNC00MzEzLTllZGUtMjdiMWVkZDNmYjhi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzllZDVjZWQtNDI5Ni00ZGNlLWE1ZDYtMGQxYzNkZTVmMDdk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "ZDQ5N2RlYTktNjBiYy00YjdlLWE5NWMtN2NlNDE3NmZkNjhA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "d497dea9-60bc-4b7e-a95c-7ce4176fd68d",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "ZDFkYzIxMmMtMjM2Yi00ZTY5LWFkZTEtY2E1MjkzMDk0MTVm",
+    "genuineBytesHex": "64316463323132632d323336622d346536392d616465312d636135323933303934313566",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "ZDFkYzIxMmMtMjM3Yi11ZTY6LWFkZTEtY3E2MjkzMDk1MTVm",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "ZDFkYzIxMmMtMjM0Yi00ZTY0LWFkZTEtY0E0MjkzMDk0MTVm",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDJkYzMyM2MtMzQ3Yi01ZTcwLWFkZTItY2E2MzA0MTA1MjZm",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDBkYzAwMGMtMDAwYi0wZTAwLWFkZTAtY2EwMDAwMDAwMDBm",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDA1MGVmZjQtYWU4Mi00ZWU5LTg3NjktYjMzODg3M2NlN2Jl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MzE4OGMzZjgtZjkxZC00N2RiLTkxMWEtNmJhY2Y1MjVjMzU5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjIxZWNmYzQtZjE0Zi00MWViLTgxMTAtNDM0MTkwZGZhODc4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjM1NDhhNmQtOGE4NC00YTkwLTk3YzktYzU1ZThjNDA2NGIw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "Y2E1MThhYTMtMGI1Ni00NmIzLWJjYWMtYTAwNGJkMWJhYTVl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDJkYzMyM2MtMzQ3Yi01ZTcwLWFkZTItY2E2MzA0MTA1MjZm",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDBkYzAwMGMtMDAwYi0wZTAwLWFkZTAtY2EwMDAwMDAwMDBm",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDA1MGVmZjQtYWU4Mi00ZWU5LTg3NjktYjMzODg3M2NlN2Jl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MzE4OGMzZjgtZjkxZC00N2RiLTkxMWEtNmJhY2Y1MjVjMzU5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjIxZWNmYzQtZjE0Zi00MWViLTgxMTAtNDM0MTkwZGZhODc4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjM1NDhhNmQtOGE4NC00YTkwLTk3YzktYzU1ZThjNDA2NGIw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "Y2E1MThhYTMtMGI1Ni00NmIzLWJjYWMtYTAwNGJkMWJhYTVl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "ZDFkYzIxMmMtMjM2Yi00ZTY5LWFkZTEtY2E1MjkzMDk0MTVA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "d1dc212c-236b-4e69-ade1-ca529309415f",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "NzMwMWEzYTMtMzEzNC00NzA5LWJiYTItYzFkNTI1YzI2NjNj",
+    "genuineBytesHex": "37333031613361332d333133342d343730392d626261322d633164353235633236363363",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "NzMwMWEzYTMtMzEzNC11NzA6LWJiYTItYzFkNTI2YzI3NjNj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "NzMwMWEzYTMtMzEzNC00NzA0LWJiYTItYzFkNTI0YzI0NjNj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ODQxMmE0YTQtNDI0NS01ODEwLWJiYTMtYzJkNjM2YzM3NzRj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwMGEwYTAtMDAwMC0wMDAwLWJiYTAtYzBkMDAwYzAwMDBj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NDM1ZTE5M2EtODAwOC00ZWEwLTllOTgtMWVjZjhiYTVlOGYy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzljNGFkNGEtNWFmZC00NDhjLThmMDctZmVmMDQzZjdiNzhl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MjJjYzkzYWMtN2Q3MS00YTY2LWIzZjUtZjEyZWFiNWJiNDg5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NTFiZmQwOGYtYmFjOC00YzY0LWEwNzEtODkxNGY2ODkyMzc5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YjRhNGRkN2ItNzA0ZS00ZmY0LThkYWEtOGZmZDZmYTMxN2U3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ODQxMmE0YTQtNDI0NS01ODEwLWJiYTMtYzJkNjM2YzM3NzRj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwMGEwYTAtMDAwMC0wMDAwLWJiYTAtYzBkMDAwYzAwMDBj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NDM1ZTE5M2EtODAwOC00ZWEwLTllOTgtMWVjZjhiYTVlOGYy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzljNGFkNGEtNWFmZC00NDhjLThmMDctZmVmMDQzZjdiNzhl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MjJjYzkzYWMtN2Q3MS00YTY2LWIzZjUtZjEyZWFiNWJiNDg5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NTFiZmQwOGYtYmFjOC00YzY0LWEwNzEtODkxNGY2ODkyMzc5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YjRhNGRkN2ItNzA0ZS00ZmY0LThkYWEtOGZmZDZmYTMxN2U3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "NzMwMWEzYTMtMzEzNC00NzA5LWJiYTItYzFkNTI1YzI2NjNA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "7301a3a3-3134-4709-bba2-c1d525c2663c",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "YTc0OTI1ZDgtOGJiNy00MDJhLWFhNTktMjQzNzYyZTM5YzU1",
+    "genuineBytesHex": "61373439323564382d386262372d343032612d616135392d323433373632653339633535",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "YTc1OTI2ZDgtOGJiNy11MDJhLWFhNTktMjQzNzYyZTM6YzU2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "YTc0OTI0ZDgtOGJiNy00MDJhLWFhNTktMjQzNzYyZTM0YzU0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTg1MDM2ZDktOWJiOC01MTNhLWFhNjAtMzU0ODczZTQwYzY2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTAwMDAwZDAtMGJiMC0wMDBhLWFhMDAtMDAwMDAwZTAwYzAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YWU4Zjg4NDktOTIyNS00ZWVlLTg3MGMtZTBkOGQ5ZDAwM2Q0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NmMyZGE5NGUtYWY0Ny00ZWZkLThkOWUtNjA0M2ZiYjFkNzI4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OWI1NDE4NmEtOGQwMS00ODE5LTgyODAtODJjZmYxYTM0MDY2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTI0ZTI1ZGMtYTNhNy00Yzc0LTk5YWEtNDI0YjQwZGM3MWE5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OTA0NjY2YzEtNzc2YS00YTliLTg1YjktZGFmYzk5ODEzYTFk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTg1MDM2ZDktOWJiOC01MTNhLWFhNjAtMzU0ODczZTQwYzY2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTAwMDAwZDAtMGJiMC0wMDBhLWFhMDAtMDAwMDAwZTAwYzAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YWU4Zjg4NDktOTIyNS00ZWVlLTg3MGMtZTBkOGQ5ZDAwM2Q0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NmMyZGE5NGUtYWY0Ny00ZWZkLThkOWUtNjA0M2ZiYjFkNzI4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OWI1NDE4NmEtOGQwMS00ODE5LTgyODAtODJjZmYxYTM0MDY2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTI0ZTI1ZGMtYTNhNy00Yzc0LTk5YWEtNDI0YjQwZGM3MWE5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OTA0NjY2YzEtNzc2YS00YTliLTg1YjktZGFmYzk5ODEzYTFk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "YTc0OTI1ZDgtOGJiNy00MDJhLWFhNTktMjQzNzYyZTM5YzUA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "a74925d8-8bb7-402a-aa59-243762e39c55",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "ZjdiNzNiMzYtZTNjOS00NDIzLWE4MWQtZGE3N2RiNTRlZmIz",
+    "genuineBytesHex": "66376237336233362d653363392d343432332d613831642d646137376462353465666233",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "ZjdiNzNiMzYtZTNjOS11NDIzLWE5MWQtZGE4N3RiNTRlZmIz",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "ZjdiNzNiMzYtZTNjOS00NDIzLWE0MWQtZGE0N0RiNTRlZmIz",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjhiODRiNDctZTRjMC01NTM0LWE5MmQtZGE4OGRiNjVlZmI0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjBiMDBiMDAtZTBjMC0wMDAwLWEwMGQtZGEwMGRiMDBlZmIw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzAyNDA1Y2EtMWY2OC00ZTI2LTllMWEtZGQ5YWUyNGU0MDFj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YThkYTI1MmEtZDlhOC00M2FiLTgyNzMtYzU4ZTA1M2QwMDQz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDA5ZTQwMGYtMmY4NC00MGU3LTlkY2ItZTVkYmI4OGZiYTBk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTA5Yjg4NDAtNDBjMS00MzA1LWJkMjItZmUyMDFjMDc1Zjgx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTM1NjBhZDQtM2ExZi00M2EyLWJmYWUtNDFlZDQ3YTUxYTdl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjhiODRiNDctZTRjMC01NTM0LWE5MmQtZGE4OGRiNjVlZmI0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjBiMDBiMDAtZTBjMC0wMDAwLWEwMGQtZGEwMGRiMDBlZmIw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzAyNDA1Y2EtMWY2OC00ZTI2LTllMWEtZGQ5YWUyNGU0MDFj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YThkYTI1MmEtZDlhOC00M2FiLTgyNzMtYzU4ZTA1M2QwMDQz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDA5ZTQwMGYtMmY4NC00MGU3LTlkY2ItZTVkYmI4OGZiYTBk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTA5Yjg4NDAtNDBjMS00MzA1LWJkMjItZmUyMDFjMDc1Zjgx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTM1NjBhZDQtM2ExZi00M2EyLWJmYWUtNDFlZDQ3YTUxYTdl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "ZjdiNzNiMzYtZTNjOS00NDIzLWE4MWQtZGE3N2RiNTRlZmIA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "f7b73b36-e3c9-4423-a81d-da77db54efb3",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "NjVmOTU4MmItM2QwZC00OTM5LTg0NzctY2Q4NGE5MTkyOThk",
+    "genuineBytesHex": "36356639353832622d336430642d343933392d383437372d636438346139313932393864",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "NjVmOTU5MmItM3QwZC11OTM6LTg1NzctY3Q5NGE6MTkyOThk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "NjVmOTU0MmItM0QwZC00OTM0LTg0NzctY0Q0NGE0MTkyOThk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzZmMDY5M2ItNGQxZC01MDQwLTk1ODgtY2Q5NWEwMjAzMDlk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDBmMDAwMGItMGQwZC0wMDAwLTAwMDAtY2QwMGEwMDAwMDBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "N2UyZGJhODktNGMzYS00ZjRjLWJhYzItZGUyYTEwMDAzOGQ3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzJiMWI2YjEtM2RlMC00MmRlLTg4NTMtYjM3OGUzMGE4NDRh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NTc0YzcwMjctZDgyNi00YmJmLTg1YTMtYWZhNGRiMGY0NWZj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MmEzNDg5YzctNDk2OS00MmY0LWJkYmEtYmU5MzJlMWI3Nzhh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDc4YmVjYjctZWI5MS00Mzk1LTk5OTItOTg2ZmY1M2ZhYWFm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzZmMDY5M2ItNGQxZC01MDQwLTk1ODgtY2Q5NWEwMjAzMDlk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDBmMDAwMGItMGQwZC0wMDAwLTAwMDAtY2QwMGEwMDAwMDBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "N2UyZGJhODktNGMzYS00ZjRjLWJhYzItZGUyYTEwMDAzOGQ3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzJiMWI2YjEtM2RlMC00MmRlLTg4NTMtYjM3OGUzMGE4NDRh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NTc0YzcwMjctZDgyNi00YmJmLTg1YTMtYWZhNGRiMGY0NWZj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MmEzNDg5YzctNDk2OS00MmY0LWJkYmEtYmU5MzJlMWI3Nzhh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDc4YmVjYjctZWI5MS00Mzk1LTk5OTItOTg2ZmY1M2ZhYWFm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "NjVmOTU4MmItM2QwZC00OTM5LTg0NzctY2Q4NGE5MTkyOThA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "65f9582b-3d0d-4939-8477-cd84a919298d",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "OTRhN2JmZmUtNDhjMi00ZThjLWIzOWUtZjQ2NjI3OWQwMDFk",
+    "genuineBytesHex": "39346137626666652d343863322d346538632d623339652d663436363237396430303164",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "OTRhN3JmZmUtNDhjMi11ZThjLWIzOWUtZjQ3NjI4OWQwMDFk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "OTRhN0JmZmUtNDhjMi00ZThjLWIzOWUtZjQ0NjI0OWQwMDFk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDVhOGJmZmUtNTljMy01ZTljLWI0MGUtZjU3NzM4MGQxMTJk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDBhMGJmZmUtMDBjMC0wZTBjLWIwMGUtZjAwMDAwMGQwMDBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MmEwZmMyODEtYjQ0Ni00Yzc5LWI3ZTUtZTAwY2JmMTczOTdi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YWM1NTQ3NWYtZDY3Zi00ZGM4LTg5M2UtOTUwYmY5NDlhZTkx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YWVhNTk2MmEtZWE2OC00NDI5LWEyMjItNzVjZTUzYTcwYTNi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NmYzY2FjNTktYmE0OS00YzQ0LWE1YjAtMWU4MTk0YTNkNjA0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTNjMjZmYTMtZjIwOC00MjRlLTkzMGItNDFlODVkMDJiMGY4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDVhOGJmZmUtNTljMy01ZTljLWI0MGUtZjU3NzM4MGQxMTJk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDBhMGJmZmUtMDBjMC0wZTBjLWIwMGUtZjAwMDAwMGQwMDBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MmEwZmMyODEtYjQ0Ni00Yzc5LWI3ZTUtZTAwY2JmMTczOTdi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YWM1NTQ3NWYtZDY3Zi00ZGM4LTg5M2UtOTUwYmY5NDlhZTkx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YWVhNTk2MmEtZWE2OC00NDI5LWEyMjItNzVjZTUzYTcwYTNi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NmYzY2FjNTktYmE0OS00YzQ0LWE1YjAtMWU4MTk0YTNkNjA0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTNjMjZmYTMtZjIwOC00MjRlLTkzMGItNDFlODVkMDJiMGY4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "OTRhN2JmZmUtNDhjMi00ZThjLWIzOWUtZjQ2NjI3OWQwMDFA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "94a7bffe-48c2-4e8c-b39e-f466279d001d",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "YjhhOWUzNDUtZGViYy00MGE1LTg4NzgtMWFkZTgxMzRmNmI5",
+    "genuineBytesHex": "62386139653334352d646562632d343061352d383837382d316164653831333466366239",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "YjhhOWUzNDUtZGViYy11MGE2LTg5NzgtMWFkZTgxMzRmNmI6",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "YjhhOWUzNDUtZGViYy00MGE0LTg0NzgtMWFkZTgxMzRmNmI0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YjlhMGU0NTYtZGViYy01MWE2LTk5ODktMmFkZTkyNDVmN2Iw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YjBhMGUwMDAtZGViYy0wMGEwLTAwMDAtMGFkZTAwMDBmMGIw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ODIyZWNlZTUtNWU3NC00MmQ3LWEwMGItNmVkOTg2MTNkMDIx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTQwNGYyZDEtY2NjNC00MTQwLTlmOTEtNTI2MTU3ZGU3Nzcy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTRlNjA2NDQtZmVkMS00MDMwLWExYjMtYjczZmY2ZDA4OTIx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MjUzNDZlZTgtMTJkYi00ZjBmLWJlMDEtYWE4OTU2NmZiNzQ0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NmFkN2ZkZWEtODYwMy00ODM1LTk3NDEtYmY3YmM5MTdjMzhh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YjlhMGU0NTYtZGViYy01MWE2LTk5ODktMmFkZTkyNDVmN2Iw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YjBhMGUwMDAtZGViYy0wMGEwLTAwMDAtMGFkZTAwMDBmMGIw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ODIyZWNlZTUtNWU3NC00MmQ3LWEwMGItNmVkOTg2MTNkMDIx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTQwNGYyZDEtY2NjNC00MTQwLTlmOTEtNTI2MTU3ZGU3Nzcy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTRlNjA2NDQtZmVkMS00MDMwLWExYjMtYjczZmY2ZDA4OTIx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MjUzNDZlZTgtMTJkYi00ZjBmLWJlMDEtYWE4OTU2NmZiNzQ0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NmFkN2ZkZWEtODYwMy00ODM1LTk3NDEtYmY3YmM5MTdjMzhh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "YjhhOWUzNDUtZGViYy00MGE1LTg4NzgtMWFkZTgxMzRmNmIA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "b8a9e345-debc-40a5-8878-1ade8134f6b9",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "YmZhYmRlYWMtYTg0Ni00YjIwLWFhODItZGM3MDhmNzkzYjlk",
+    "genuineBytesHex": "62666162646561632d613834362d346232302d616138322d646337303866373933623964",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "YmZhYmRlYWMtYTg1Ni11YjIwLWFhODItZGM4MDhmNzkzYjlk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "YmZhYmRlYWMtYTg0Ni00YjIwLWFhODItZGM0MDhmNzkzYjlk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmZhYmRlYWMtYTk1Ny01YjMxLWFhOTMtZGM4MTlmODA0YjBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmZhYmRlYWMtYTAwMC0wYjAwLWFhMDAtZGMwMDBmMDAwYjBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmJiMjU0MDAtMWQzZS00YzRiLTkwNTgtMjRjYzY4ZjM3MzZk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OTIyYjNhNTYtNGRhNi00MDM4LThjODItMmU1OGE3NTUyODAx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MjI2MjMxODktNjQyYS00ZWYzLTk3NzYtZTc1YTU3OWU2MTVh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTdmZTM1YmItNzQyYi00ZDQ1LTk0NmMtODcwNWZlZGRlNGMz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTE2MzllYTYtNzFhNi00ZjI1LWJlODEtZGE5MjAxZmY0Yjlj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmZhYmRlYWMtYTk1Ny01YjMxLWFhOTMtZGM4MTlmODA0YjBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmZhYmRlYWMtYTAwMC0wYjAwLWFhMDAtZGMwMDBmMDAwYjBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmJiMjU0MDAtMWQzZS00YzRiLTkwNTgtMjRjYzY4ZjM3MzZk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OTIyYjNhNTYtNGRhNi00MDM4LThjODItMmU1OGE3NTUyODAx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MjI2MjMxODktNjQyYS00ZWYzLTk3NzYtZTc1YTU3OWU2MTVh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTdmZTM1YmItNzQyYi00ZDQ1LTk0NmMtODcwNWZlZGRlNGMz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTE2MzllYTYtNzFhNi00ZjI1LWJlODEtZGE5MjAxZmY0Yjlj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "YmZhYmRlYWMtYTg0Ni00YjIwLWFhODItZGM3MDhmNzkzYjlA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "bfabdeac-a846-4b20-aa82-dc708f793b9d",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "YmYzM2Y2NmUtNjQ4Zi00NDQ1LTlmMjUtM2RkOWQ0NWQxYzk0",
+    "genuineBytesHex": "62663333663636652d363438662d343434352d396632352d336464396434356431633934",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "YmYzM3Y3NmUtNjQ5Zi11NDQ2LTlmMjUtM3RkOWQ1NWQxYzk1",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "YmYzM0Y0NmUtNjQ0Zi00NDQ0LTlmMjUtM0RkOWQ0NWQxYzk0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmY0NGY3N2UtNzU5Zi01NTU2LTBmMzYtNGRkMGQ1NmQyYzA1",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmYwMGYwMGUtMDAwZi0wMDAwLTBmMDAtMGRkMGQwMGQwYzAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NWQwZjVmYjgtN2QyZS00NTY3LTg0OTYtYTNlODJlZTkyZGU4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGRhNWJkZmItMDU1ZS00YTZjLThhODQtOGFiMjI0YzU4ZDlh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjM4N2NkZTYtZTM4OS00Mzc3LWExNjMtMjRiOTk5MWNiMjZj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OWFlZTIyNWQtMjdhYS00OGY3LThmZDctNWIyMDFkMzVjNjg4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NTFhN2NkOGMtYTJjNC00MTAwLTk5MmItZTdkNzg1YTAyNDk3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmY0NGY3N2UtNzU5Zi01NTU2LTBmMzYtNGRkMGQ1NmQyYzA1",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmYwMGYwMGUtMDAwZi0wMDAwLTBmMDAtMGRkMGQwMGQwYzAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NWQwZjVmYjgtN2QyZS00NTY3LTg0OTYtYTNlODJlZTkyZGU4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGRhNWJkZmItMDU1ZS00YTZjLThhODQtOGFiMjI0YzU4ZDlh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjM4N2NkZTYtZTM4OS00Mzc3LWExNjMtMjRiOTk5MWNiMjZj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OWFlZTIyNWQtMjdhYS00OGY3LThmZDctNWIyMDFkMzVjNjg4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NTFhN2NkOGMtYTJjNC00MTAwLTk5MmItZTdkNzg1YTAyNDk3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "YmYzM2Y2NmUtNjQ4Zi00NDQ1LTlmMjUtM2RkOWQ0NWQxYzkA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "bf33f66e-648f-4445-9f25-3dd9d45d1c94",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "MDRlOGE5NTAtYjA2ZC00NjgzLTk0NTYtYzNkYmIwMTk0ODky",
+    "genuineBytesHex": "30346538613935302d623036642d343638332d393435362d633364626230313934383932",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "MDRlOGE6NTAtYjA3ZC11NjgzLTk1NTYtYzNkYmIwMTk1ODky",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "MDRlOGE0NTAtYjA0ZC00NjgzLTk0NTYtYzNkYmIwMTk0ODky",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTVlOWEwNjEtYjE3ZC01Nzk0LTA1NjctYzRkYmIxMjA1OTAz",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDBlMGEwMDAtYjAwZC0wMDAwLTAwMDAtYzBkYmIwMDAwMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NjRlZWExYzEtOTA2MC00YmJlLWE2NGQtNTFlZTMwYjljYzQ0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MjMyNDUzZGYtZGFjMi00ZGI2LWI2MTktYzdhMTIxYmI3NGY5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NTNjNDI0NWYtYzA1YS00MGM0LWIzYjAtNjkwZmVhN2RjOWM1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZWRiOTk5ODYtMGNlNy00OTFjLWI2NmItZDM4OTFlMzk2YTRh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTNkNTA1MWQtM2M0Yi00OTNmLWE0M2ItZGFhZjAwNWMyMDAz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTVlOWEwNjEtYjE3ZC01Nzk0LTA1NjctYzRkYmIxMjA1OTAz",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDBlMGEwMDAtYjAwZC0wMDAwLTAwMDAtYzBkYmIwMDAwMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NjRlZWExYzEtOTA2MC00YmJlLWE2NGQtNTFlZTMwYjljYzQ0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MjMyNDUzZGYtZGFjMi00ZGI2LWI2MTktYzdhMTIxYmI3NGY5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NTNjNDI0NWYtYzA1YS00MGM0LWIzYjAtNjkwZmVhN2RjOWM1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZWRiOTk5ODYtMGNlNy00OTFjLWI2NmItZDM4OTFlMzk2YTRh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTNkNTA1MWQtM2M0Yi00OTNmLWE0M2ItZGFhZjAwNWMyMDAz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "MDRlOGE5NTAtYjA2ZC00NjgzLTk0NTYtYzNkYmIwMTk0ODkA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "04e8a950-b06d-4683-9456-c3dbb0194892",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "MDQxZDVkZTItNDJmYS00NmU2LTkwMzgtYmU5MzRlNGE5Zjdk",
+    "genuineBytesHex": "30343164356465322d343266612d343665362d393033382d626539333465346139663764",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "MDQxZDVkZTItNDJmYS11NmU3LTkwMzgtYmU6MzRlNGE6Zjdk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "MDQxZDVkZTItNDJmYS00NmU0LTkwMzgtYmU0MzRlNGE0Zjdk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTUyZDZkZTMtNTNmYS01N2U3LTAxNDktYmUwNDVlNWEwZjhk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwZDBkZTAtMDBmYS0wMGUwLTAwMDAtYmUwMDBlMGEwZjBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "M2U3NmI0MzItMWUwMC00MWRmLWFhZTEtMjExOThkMzc2MzA5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDY4MjBkZGEtYWE4Mi00N2MxLWEyMTEtYzcyZTYyZTY3Yjky",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OTMyYmU3ZjAtOTc4MS00YWEzLWIwNjgtMmUwNjkyZWQ1MDJh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NDhmYjFiZTctMTYyMC00OTlhLTljMDMtYzYyMzE1OWMxNjlj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZGM0MWYwNWUtZGM0MS00ZTNkLTk4NzktNzdjYjg1YTc0Yzlj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTUyZDZkZTMtNTNmYS01N2U3LTAxNDktYmUwNDVlNWEwZjhk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwZDBkZTAtMDBmYS0wMGUwLTAwMDAtYmUwMDBlMGEwZjBk",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "M2U3NmI0MzItMWUwMC00MWRmLWFhZTEtMjExOThkMzc2MzA5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDY4MjBkZGEtYWE4Mi00N2MxLWEyMTEtYzcyZTYyZTY3Yjky",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OTMyYmU3ZjAtOTc4MS00YWEzLWIwNjgtMmUwNjkyZWQ1MDJh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NDhmYjFiZTctMTYyMC00OTlhLTljMDMtYzYyMzE1OWMxNjlj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZGM0MWYwNWUtZGM0MS00ZTNkLTk4NzktNzdjYjg1YTc0Yzlj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "MDQxZDVkZTItNDJmYS00NmU2LTkwMzgtYmU5MzRlNGE5ZjdA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "041d5de2-42fa-46e6-9038-be934e4a9f7d",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "NjQxZDA4ODMtNmY2My00ZjYxLThiOTgtN2E4ZmY4NmIyNzIw",
+    "genuineBytesHex": "36343164303838332d366636332d346636312d386239382d376138666638366232373230",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "NjQxZDA5ODMtNmY3My11ZjYxLThiOTgtN3E5ZmY5NmIyNzIw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "NjQxZDA0ODMtNmY0My00ZjYxLThiOTgtN0E0ZmY0NmIyNzIw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzUyZDE5OTQtN2Y3NC01ZjcyLTliMDktOGE5ZmY5N2IzODMx",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwZDAwMDAtMGYwMC0wZjAwLTBiMDAtMGEwZmYwMGIwMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZWQ1Y2M1NTEtMDRhMi00MWYzLWIyMjMtOTcyOTlmOTI2YjQ2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTk2NDFmNTItNjI0ZS00YzdlLWI3YWMtZWNjMzM0Y2U1NDQ1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZThjMzEzMjgtNzgxOC00NmQzLTgyYmQtMGU2MjViZDU1MjY5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDc3NzFlYmUtNGU0Yi00NGVkLTg2MmItYzljNjQ2MjRlNDU1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "Nzg1NWZhNTQtM2JjYS00OTJkLTgwOTctZmRlYjU2NTBkYjE4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzUyZDE5OTQtN2Y3NC01ZjcyLTliMDktOGE5ZmY5N2IzODMx",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwZDAwMDAtMGYwMC0wZjAwLTBiMDAtMGEwZmYwMGIwMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZWQ1Y2M1NTEtMDRhMi00MWYzLWIyMjMtOTcyOTlmOTI2YjQ2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTk2NDFmNTItNjI0ZS00YzdlLWI3YWMtZWNjMzM0Y2U1NDQ1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZThjMzEzMjgtNzgxOC00NmQzLTgyYmQtMGU2MjViZDU1MjY5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDc3NzFlYmUtNGU0Yi00NGVkLTg2MmItYzljNjQ2MjRlNDU1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "Nzg1NWZhNTQtM2JjYS00OTJkLTgwOTctZmRlYjU2NTBkYjE4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "NjQxZDA4ODMtNmY2My00ZjYxLThiOTgtN2E4ZmY4NmIyNzIA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "641d0883-6f63-4f61-8b98-7a8ff86b2720",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "YzRhZDA5OGMtMmViNi00ZGQ3LTk2N2MtNTk5OGQ4MWE0NDM0",
+    "genuineBytesHex": "63346164303938632d326562362d346464372d393637632d353939386438316134343334",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "YzRhZDA6OGMtMmViNi11ZGQ4LTk3N3MtNTk6OGQ5MWE1NDM1",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "YzRhZDA0OGMtMmViNi00ZGQ0LTk0N0MtNTk0OGQ0MWE0NDM0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzVhZDEwOWMtM2ViNy01ZGQ4LTA3OGMtNjAwOWQ5MmE1NTQ1",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzBhZDAwMGMtMGViMC0wZGQwLTAwMGMtMDAwMGQwMGEwMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZWFjOTE4ZWItYmQwMy00MjVjLTgyZjktMTQ0MjY0MjBlZjI3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MjQ0N2I4NDYtMWQ1Ny00ODVlLWFlYTYtMWZkYzI4NjQ1Nzk4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZGFkMTgxZTgtNDIzMC00Nzc0LWI5MzctNWJhMzY4NjUxYWJk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTMwM2NlNzctMzFmYy00YjBlLTlmYmEtYTc2M2YzOGE0OTc1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTBhZDJlYTktYzU2NC00OWRkLTlkMWEtNmMyZWU0ZTZhMWFh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzVhZDEwOWMtM2ViNy01ZGQ4LTA3OGMtNjAwOWQ5MmE1NTQ1",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzBhZDAwMGMtMGViMC0wZGQwLTAwMGMtMDAwMGQwMGEwMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZWFjOTE4ZWItYmQwMy00MjVjLTgyZjktMTQ0MjY0MjBlZjI3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MjQ0N2I4NDYtMWQ1Ny00ODVlLWFlYTYtMWZkYzI4NjQ1Nzk4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZGFkMTgxZTgtNDIzMC00Nzc0LWI5MzctNWJhMzY4NjUxYWJk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTMwM2NlNzctMzFmYy00YjBlLTlmYmEtYTc2M2YzOGE0OTc1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTBhZDJlYTktYzU2NC00OWRkLTlkMWEtNmMyZWU0ZTZhMWFh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "YzRhZDA5OGMtMmViNi00ZGQ3LTk2N2MtNTk5OGQ4MWE0NDMA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "c4ad098c-2eb6-4dd7-967c-5998d81a4434",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "NTc4YTc1ZTctYTVkZC00OTRiLWE4MGMtMGJjYmIxZGViNDkw",
+    "genuineBytesHex": "35373861373565372d613564642d343934622d613830632d306263626231646562343930",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "NTc5YTc2ZTctYTVkZC11OTRiLWE5MGMtMGJjYmIxZGViNDkw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "NTc0YTc0ZTctYTVkZC00OTRiLWE0MGMtMGJjYmIxZGViNDkw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "Njg5YTg2ZTgtYTZkZC01MDViLWE5MWMtMWJjYmIyZGViNTAx",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwYTAwZTAtYTBkZC0wMDBiLWEwMGMtMGJjYmIwZGViMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZTBjNjI0ZjctODk1Mi00ODE2LTgxM2ItOTlhNGE1NzdiYjhh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NmU3YTNhMDQtNGM0My00NzU1LWIzOWQtNjMwZGM1ZDFjZmZl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "Nzc0NTM4ZTQtYmFlZi00NTBlLWE1OTItYjY0MTIwZDVlYzM4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDFjM2Y3MmQtNWViZC00M2U1LTkxZDQtZjAyNGRlMGI1N2Mx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OWVjODk3NjYtMzIwMy00YzJmLWFmZjYtODIzNDFjOGE5YzFh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "Njg5YTg2ZTgtYTZkZC01MDViLWE5MWMtMWJjYmIyZGViNTAx",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwYTAwZTAtYTBkZC0wMDBiLWEwMGMtMGJjYmIwZGViMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZTBjNjI0ZjctODk1Mi00ODE2LTgxM2ItOTlhNGE1NzdiYjhh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NmU3YTNhMDQtNGM0My00NzU1LWIzOWQtNjMwZGM1ZDFjZmZl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "Nzc0NTM4ZTQtYmFlZi00NTBlLWE1OTItYjY0MTIwZDVlYzM4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDFjM2Y3MmQtNWViZC00M2U1LTkxZDQtZjAyNGRlMGI1N2Mx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OWVjODk3NjYtMzIwMy00YzJmLWFmZjYtODIzNDFjOGE5YzFh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "NTc4YTc1ZTctYTVkZC00OTRiLWE4MGMtMGJjYmIxZGViNDkA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "578a75e7-a5dd-494b-a80c-0bcbb1deb490",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "ZjFhNDMwNTUtMTgzYy00ZjEwLTg4OWItMTY4ODk5MWFiYzk3",
+    "genuineBytesHex": "66316134333035352d313833632d346631302d383839622d313638383939316162633937",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "ZjFhNDMwNTUtMTgzYy11ZjEwLTg5OWItMTY5ODk6MWFiYzk4",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "ZjFhNDMwNTUtMTgzYy00ZjEwLTg0OWItMTY0ODk0MWFiYzk0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjJhNTQxNjYtMjk0Yy01ZjIxLTk5MGItMjc5OTAwMmFiYzA4",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjBhMDAwMDAtMDAwYy0wZjAwLTAwMGItMDAwMDAwMGFiYzAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZWVjNDE5OWYtYzYzNy00NjhhLTg0YjAtYTg4MTQyMThlYzcz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ODA0ZGQ0NzMtZWJjOS00NDBmLWIwNGUtOTQwMTlmMzI2ZTcz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NjM1MzM1OWMtY2RjYi00ZjRhLTk2YWQtOWVmYmIyZjk4YjZm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZTY2NjE3M2UtNTg3MS00NTQwLWJkMjYtZGVhYTU3MzRiNjYw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzU5MmIxODUtMDI3OC00MDUyLTk1ZDQtNGFjOTcyYTI4ZGFm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjJhNTQxNjYtMjk0Yy01ZjIxLTk5MGItMjc5OTAwMmFiYzA4",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjBhMDAwMDAtMDAwYy0wZjAwLTAwMGItMDAwMDAwMGFiYzAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZWVjNDE5OWYtYzYzNy00NjhhLTg0YjAtYTg4MTQyMThlYzcz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ODA0ZGQ0NzMtZWJjOS00NDBmLWIwNGUtOTQwMTlmMzI2ZTcz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NjM1MzM1OWMtY2RjYi00ZjRhLTk2YWQtOWVmYmIyZjk4YjZm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZTY2NjE3M2UtNTg3MS00NTQwLWJkMjYtZGVhYTU3MzRiNjYw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzU5MmIxODUtMDI3OC00MDUyLTk1ZDQtNGFjOTcyYTI4ZGFm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "ZjFhNDMwNTUtMTgzYy00ZjEwLTg4OWItMTY4ODk5MWFiYzkA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "f1a43055-183c-4f10-889b-1688991abc97",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "YjQzYjc3OTUtOTFjOC00NjQ3LTljOWEtMTY5NmQ0MzdlZmFj",
+    "genuineBytesHex": "62343362373739352d393163382d343634372d396339612d313639366434333765666163",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "YjQzYjc4OTUtOTFjOC11NjQ4LTljOWEtMTY6NmQ1MzdlZmFj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "YjQzYjc0OTUtOTFjOC00NjQ0LTljOWEtMTY0NmQ0MzdlZmFj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YjU0Yjg4MDYtMDJjOS01NzU4LTBjMGEtMjcwN2Q1NDhlZmFj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YjAwYjAwMDAtMDBjMC0wMDAwLTBjMGEtMDAwMGQwMDBlZmFj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YThkYjdhMGEtOWYwZi00MzZkLThlZjktZmFiMDliMWU1MzY5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YWVjMWFmN2UtYmQ3Ni00ZTIxLWFiNDItZjY4ZmFkZjhjNjk3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NTQ5NDhhM2EtY2IyZi00NzU3LWJjY2UtZTI2MDQyODhjNzYw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjMwY2QxZTQtNmE5Ny00NGFkLTlkOGYtZjJiN2ZmZDVlMGZh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YWRiNzk0NjgtZDIzNS00NDMzLWExODktZTE3ZjdhZGM1NzFj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YjU0Yjg4MDYtMDJjOS01NzU4LTBjMGEtMjcwN2Q1NDhlZmFj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YjAwYjAwMDAtMDBjMC0wMDAwLTBjMGEtMDAwMGQwMDBlZmFj",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YThkYjdhMGEtOWYwZi00MzZkLThlZjktZmFiMDliMWU1MzY5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YWVjMWFmN2UtYmQ3Ni00ZTIxLWFiNDItZjY4ZmFkZjhjNjk3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NTQ5NDhhM2EtY2IyZi00NzU3LWJjY2UtZTI2MDQyODhjNzYw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjMwY2QxZTQtNmE5Ny00NGFkLTlkOGYtZjJiN2ZmZDVlMGZh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YWRiNzk0NjgtZDIzNS00NDMzLWExODktZTE3ZjdhZGM1NzFj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "YjQzYjc3OTUtOTFjOC00NjQ3LTljOWEtMTY5NmQ0MzdlZmFA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "b43b7795-91c8-4647-9c9a-1696d437efac",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "OTA1MjZiMzgtMjdhYS00ZDE5LWEwZTItMzQ1NmE5M2UzNTBi",
+    "genuineBytesHex": "39303532366233382d323761612d346431392d613065322d333435366139336533353062",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "OTA2MjZiMzgtMjdhYS11ZDE6LWEwZTItMzQ2NmE6M3UzNTBi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "OTA0MjZiMzgtMjdhYS00ZDE0LWEwZTItMzQ0NmE0M0UzNTBi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDE2MzdiNDktMzhhYS01ZDIwLWExZTMtNDU2N2EwNGU0NjFi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwMDBiMDAtMDBhYS0wZDAwLWEwZTAtMDAwMGEwMGUwMDBi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NjM1ZTdhNjAtNDgyNy00OWI3LTk2NDYtNDE5ZDA4ZDYyOGJk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YjQxNTY4ZGQtMTNlNS00MDJhLThhNmEtMTQ2OTZjNzAyYThh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjVkZGE3YTYtMTI0Ni00MjU2LTg5MTUtOTc5NjU4NDJkNGRm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmJiNjYzZTEtMDQxMS00NDY2LWIwNjQtN2I3YjI0ZTYwNDVi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YjQwYzE4ODYtZDM2YS00MWM4LWI2YjAtMTQ2NTE1YjQxZmJm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDE2MzdiNDktMzhhYS01ZDIwLWExZTMtNDU2N2EwNGU0NjFi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwMDBiMDAtMDBhYS0wZDAwLWEwZTAtMDAwMGEwMGUwMDBi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NjM1ZTdhNjAtNDgyNy00OWI3LTk2NDYtNDE5ZDA4ZDYyOGJk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YjQxNTY4ZGQtMTNlNS00MDJhLThhNmEtMTQ2OTZjNzAyYThh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjVkZGE3YTYtMTI0Ni00MjU2LTg5MTUtOTc5NjU4NDJkNGRm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmJiNjYzZTEtMDQxMS00NDY2LWIwNjQtN2I3YjI0ZTYwNDVi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YjQwYzE4ODYtZDM2YS00MWM4LWI2YjAtMTQ2NTE1YjQxZmJm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "OTA1MjZiMzgtMjdhYS00ZDE5LWEwZTItMzQ1NmE5M2UzNTBA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "90526b38-27aa-4d19-a0e2-3456a93e350b",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "YzMxMmNkYzgtODI0Yi00NjBiLWIwYjMtMjg0NzI1MGY0ZTE5",
+    "genuineBytesHex": "63333132636463382d383234622d343630622d623062332d323834373235306634653139",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "YzMxMmNkYzgtODI1Yi11NjBiLWIwYjMtMjg1NzI2MGY1ZTE6",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "YzMxMmNkYzgtODI0Yi00NjBiLWIwYjMtMjg0NzI0MGY0ZTE0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzQyM2NkYzktOTM1Yi01NzFiLWIxYjQtMzk1ODM2MWY1ZTIw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzAwMGNkYzAtMDAwYi0wMDBiLWIwYjAtMDAwMDAwMGYwZTAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NDMyMzU1MWItMjFmNC00MDZmLTk3YjItNTkwMzBmOWU3ZmM3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OWExZGJiZWMtNTQxYy00ZTAwLWI4ODgtOTdiNDQwNTY2YjU5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OGFjZjM3NWUtMmRhNS00YjFkLWE1N2UtZmFmMDRiOTFhNWY4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MjJkZTUwZTUtNGZjNy00YzljLTlmM2QtOTMzZTkzMWUzNDMw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NjQwZDMyYTMtOTZlMy00ZGZjLTlkZGYtM2U1YzkyNTE4ODQ4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzQyM2NkYzktOTM1Yi01NzFiLWIxYjQtMzk1ODM2MWY1ZTIw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzAwMGNkYzAtMDAwYi0wMDBiLWIwYjAtMDAwMDAwMGYwZTAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NDMyMzU1MWItMjFmNC00MDZmLTk3YjItNTkwMzBmOWU3ZmM3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OWExZGJiZWMtNTQxYy00ZTAwLWI4ODgtOTdiNDQwNTY2YjU5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OGFjZjM3NWUtMmRhNS00YjFkLWE1N2UtZmFmMDRiOTFhNWY4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MjJkZTUwZTUtNGZjNy00YzljLTlmM2QtOTMzZTkzMWUzNDMw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NjQwZDMyYTMtOTZlMy00ZGZjLTlkZGYtM2U1YzkyNTE4ODQ4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "YzMxMmNkYzgtODI0Yi00NjBiLWIwYjMtMjg0NzI1MGY0ZTEA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "c312cdc8-824b-460b-b0b3-2847250f4e19",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "NDc3ZTg0MWEtMWUzOC00YzY5LWFlZTMtMmM4MzM3YTNiZTU5",
+    "genuineBytesHex": "34373765383431612d316533382d346336392d616565332d326338333337613362653539",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "NDc4ZTg1MWEtMWUzOC11YzY6LWFlZTMtMmM5MzM4YTNiZTU6",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "NDc0ZTg0MWEtMWUzOC00YzY0LWFlZTMtMmM0MzM0YTNiZTU0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NTg4ZTk1MmEtMmU0OS01YzcwLWFlZTQtM2M5NDQ4YTRiZTYw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwZTAwMGEtMGUwMC0wYzAwLWFlZTAtMGMwMDAwYTBiZTAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTI4ZDc5YjItZjRmNy00MWU0LTg0M2EtYTEzMzg2YjE5MTQ0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MzI4N2IyYWQtMzdlZC00YWY3LThlZjgtOWY1NjJmNGRjYjVl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDk4YTgwMjMtZGNkNC00YWYxLWE3MTEtYzAwNWNhODI4NDA5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZGYxOGI3MDUtNDc4My00YmNjLThmNzQtNzk4MDE3ZjY2YTYy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "M2ZkZGE2ZWEtNDNmZS00MTVkLWExNmMtN2Q2NjAzZmMzOGRk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NTg4ZTk1MmEtMmU0OS01YzcwLWFlZTQtM2M5NDQ4YTRiZTYw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwZTAwMGEtMGUwMC0wYzAwLWFlZTAtMGMwMDAwYTBiZTAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTI4ZDc5YjItZjRmNy00MWU0LTg0M2EtYTEzMzg2YjE5MTQ0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MzI4N2IyYWQtMzdlZC00YWY3LThlZjgtOWY1NjJmNGRjYjVl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDk4YTgwMjMtZGNkNC00YWYxLWE3MTEtYzAwNWNhODI4NDA5",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZGYxOGI3MDUtNDc4My00YmNjLThmNzQtNzk4MDE3ZjY2YTYy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "M2ZkZGE2ZWEtNDNmZS00MTVkLWExNmMtN2Q2NjAzZmMzOGRk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "NDc3ZTg0MWEtMWUzOC00YzY5LWFlZTMtMmM4MzM3YTNiZTUA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "477e841a-1e38-4c69-aee3-2c8337a3be59",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "MDEzZTRjODktNDZhNC00ZGZjLTk5MGEtOTA1YTlmYjZhNDEz",
+    "genuineBytesHex": "30313365346338392d343661342d346466632d393930612d393035613966623661343133",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "MDEzZTRjODktNDZhNC11ZGZjLTk6MGEtOTA2YTlmYjZhNDEz",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "MDEzZTRjODktNDZhNC00ZGZjLTk0MGEtOTA0YTlmYjZhNDEz",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MTI0ZTVjOTAtNTdhNS01ZGZjLTAwMWEtMDE2YTBmYjdhNTI0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwZTBjMDAtMDBhMC0wZGZjLTAwMGEtMDAwYTBmYjBhMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MjdlNTY1MDktY2EzOC00NGY2LTg0ZjItMDQ2ODdhZmQ4MDAw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDg1ODNiMDUtZTJhZC00YjFlLTgyYTctODMwMmM3NTE1MTk0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDU3MWJkM2MtMGI4OS00N2FlLWE2MDYtNDI1ZjE4YzRhZjcy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzU1M2Q0NDUtNTY2MC00NzliLWE1OWUtMGM5ZTQwNTEyOGMx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjRiM2U5OWUtNjM0OC00ZmU4LWJiMzctMDhiNDA5Y2JlOWJj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MTI0ZTVjOTAtNTdhNS01ZGZjLTAwMWEtMDE2YTBmYjdhNTI0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwZTBjMDAtMDBhMC0wZGZjLTAwMGEtMDAwYTBmYjBhMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MjdlNTY1MDktY2EzOC00NGY2LTg0ZjItMDQ2ODdhZmQ4MDAw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDg1ODNiMDUtZTJhZC00YjFlLTgyYTctODMwMmM3NTE1MTk0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDU3MWJkM2MtMGI4OS00N2FlLWE2MDYtNDI1ZjE4YzRhZjcy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzU1M2Q0NDUtNTY2MC00NzliLWE1OWUtMGM5ZTQwNTEyOGMx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjRiM2U5OWUtNjM0OC00ZmU4LWJiMzctMDhiNDA5Y2JlOWJj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "MDEzZTRjODktNDZhNC00ZGZjLTk5MGEtOTA1YTlmYjZhNDEA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "013e4c89-46a4-4dfc-990a-905a9fb6a413",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "ODYyMTRlOTYtY2U3Yy00MDQ0LWJlOGItMzAxOTk5NWFhYTZl",
+    "genuineBytesHex": "38363231346539362d636537632d343034342d626538622d333031393939356161613665",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "ODYyMTRlOTYtY3U4Yy11MDQ1LWJlOGItMzAxOTk6NWFhYTZl",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "ODYyMTRlOTYtY0U0Yy00MDQ0LWJlOGItMzAxOTk0NWFhYTZl",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OTczMjVlMDctY2U4Yy01MTU1LWJlOWItNDEyMDAwNmFhYTdl",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwMDBlMDAtY2UwYy0wMDAwLWJlMGItMDAwMDAwMGFhYTBl",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MmY4MzdjZWQtYTU0OC00MTk4LTliYWYtOTJhNjNhYjFkMTEw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MjQ5OTg4YTQtNDI0OS00YTllLTk1YWItMmYxYThkNGVlOWY1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OTc3Y2JlOTctNjVjMy00ZWZjLTljMWYtYmYxMDQ2YjA5Njc2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDU0YWUxYzgtNDIyZC00YTZhLTk3NjUtOGM0MGUyNjNmMDE1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OTI4YTIwN2YtZGJhOS00MzAzLWI1YzItNmYxNzNhMDBjNjk2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OTczMjVlMDctY2U4Yy01MTU1LWJlOWItNDEyMDAwNmFhYTdl",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwMDBlMDAtY2UwYy0wMDAwLWJlMGItMDAwMDAwMGFhYTBl",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MmY4MzdjZWQtYTU0OC00MTk4LTliYWYtOTJhNjNhYjFkMTEw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MjQ5OTg4YTQtNDI0OS00YTllLTk1YWItMmYxYThkNGVlOWY1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OTc3Y2JlOTctNjVjMy00ZWZjLTljMWYtYmYxMDQ2YjA5Njc2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDU0YWUxYzgtNDIyZC00YTZhLTk3NjUtOGM0MGUyNjNmMDE1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OTI4YTIwN2YtZGJhOS00MzAzLWI1YzItNmYxNzNhMDBjNjk2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "ODYyMTRlOTYtY2U3Yy00MDQ0LWJlOGItMzAxOTk5NWFhYTZA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "86214e96-ce7c-4044-be8b-3019995aaa6e",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "NjUxMWFlMTQtM2IyNS00N2VlLWI0NGMtODhhMDAzODg0MDI3",
+    "genuineBytesHex": "36353131616531342d336232352d343765652d623434632d383861303033383834303237",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "NjUxMWFlMTQtM3IyNS11N3VlLWI1NGMtODhhMDAzODg1MDI4",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "NjUxMWFlMTQtM0IyNS00N0VlLWI0NGMtODhhMDAzODg0MDI0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzYyMmFlMjUtNGIzNi01OGVlLWI1NWMtOTlhMTE0OTk1MTM4",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwMGFlMDAtMGIwMC0wMGVlLWIwMGMtMDBhMDAwMDAwMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZTNkZDlkZGUtZDdmYy00ZjE0LTkxNmQtYTdmMTM3MDkyYmRh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ODA4MzcyMjYtODY1OS00OWI2LWI1OTktNjgxMjc2YTA1M2Uz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MjhiZjgzNDctYTY1Ny00YzdkLWE4NWItM2E4MDhhMzliNjVk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmI4MmEyMjYtNDNmMC00MDcxLTk5OTktMzc2ZmIyMjgzZDQ3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZTVkNTEwNTYtMDZkOC00OGZjLWFiZjEtNzkzOTE0YmQ5YzQy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzYyMmFlMjUtNGIzNi01OGVlLWI1NWMtOTlhMTE0OTk1MTM4",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwMGFlMDAtMGIwMC0wMGVlLWIwMGMtMDBhMDAwMDAwMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZTNkZDlkZGUtZDdmYy00ZjE0LTkxNmQtYTdmMTM3MDkyYmRh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ODA4MzcyMjYtODY1OS00OWI2LWI1OTktNjgxMjc2YTA1M2Uz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MjhiZjgzNDctYTY1Ny00YzdkLWE4NWItM2E4MDhhMzliNjVk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmI4MmEyMjYtNDNmMC00MDcxLTk5OTktMzc2ZmIyMjgzZDQ3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZTVkNTEwNTYtMDZkOC00OGZjLWFiZjEtNzkzOTE0YmQ5YzQy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "NjUxMWFlMTQtM2IyNS00N2VlLWI0NGMtODhhMDAzODg0MDIA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "6511ae14-3b25-47ee-b44c-88a003884027",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "Mjc3ZDc4NzYtNTJkZS00MmNjLTk2ZWEtODdlNzc1MzhlMTQw",
+    "genuineBytesHex": "32373764373837362d353264652d343263632d393665612d383765373735333865313430",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "Mjc4ZDc5NzYtNTJkZS11MmNjLTk3ZWEtODdlNzc2MzhlMTQw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "Mjc0ZDc0NzYtNTJkZS00MmNjLTk0ZWEtODdlNzc0MzhlMTQw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "Mzg4ZDg5ODctNjNkZS01M2NjLTA3ZWEtOThlODg2NDllMjUx",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwZDAwMDAtMDBkZS0wMGNjLTAwZWEtMDBlMDAwMDBlMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGRjNmY1MjQtZDI5Yy00YTdkLWFkNTMtOTI3ZWYxZDU1Y2Jj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "Zjk2ZTVmYTktZmMwMS00NGIxLTg4ZGUtMTg0NmIxNTY2OWVk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDFlMTc2NmEtMGViNC00ZmYxLWI3MWQtMmRlMjJhYTgwNDQ3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDJlMTM0ZTctN2Y4Ny00NWFlLTk2ZDMtYTNkYzc4ZGM5ZGNh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NTUwOTUwYjUtMmE0ZC00YWFlLWE5OWUtMGUwYzg3OTY2NGNh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "Mzg4ZDg5ODctNjNkZS01M2NjLTA3ZWEtOThlODg2NDllMjUx",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwZDAwMDAtMDBkZS0wMGNjLTAwZWEtMDBlMDAwMDBlMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGRjNmY1MjQtZDI5Yy00YTdkLWFkNTMtOTI3ZWYxZDU1Y2Jj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "Zjk2ZTVmYTktZmMwMS00NGIxLTg4ZGUtMTg0NmIxNTY2OWVk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDFlMTc2NmEtMGViNC00ZmYxLWI3MWQtMmRlMjJhYTgwNDQ3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDJlMTM0ZTctN2Y4Ny00NWFlLTk2ZDMtYTNkYzc4ZGM5ZGNh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NTUwOTUwYjUtMmE0ZC00YWFlLWE5OWUtMGUwYzg3OTY2NGNh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "Mjc3ZDc4NzYtNTJkZS00MmNjLTk2ZWEtODdlNzc1MzhlMTQA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "277d7876-52de-42cc-96ea-87e77538e140",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "OGRmZjQ1NDQtNWU3OC00ZWVkLThlMmUtODk4ZmQ0YmFiNTZh",
+    "genuineBytesHex": "38646666343534342d356537382d346565642d386532652d383938666434626162353661",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "OGRmZjQ2NDQtNWU4OC11ZWVkLThlMmUtODk5ZmQ1YmFiNTZh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "OGRmZjQ0NDQtNWU0OC00ZWVkLThlMmUtODk0ZmQ0YmFiNTZh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OWRmZjU2NTUtNmU4OS01ZWVkLTllM2UtOTA5ZmQ1YmFiNjdh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGRmZjAwMDAtMGUwMC0wZWVkLTBlMGUtMDAwZmQwYmFiMDBh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDZkNWUwODgtOWVkNy00MWM0LWI4ZTItNTdhNzJjZjM4ZTE2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OGExNWI2NDUtOTUyOC00YjQ4LTg4ZDYtZGM1Yzk2OGJmMTJi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzVjNzBmMWItNmFhNS00NjY2LTllYmQtODJhZWMzNWJlMzg3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzcyMDVlNjAtYTliOC00MjA4LWFiY2YtNjJjM2E2YTMxMjgx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YTk2NTkwMjgtODMxNC00YzBkLWE3YmEtM2MzM2Y0MmNhMzhj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OWRmZjU2NTUtNmU4OS01ZWVkLTllM2UtOTA5ZmQ1YmFiNjdh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGRmZjAwMDAtMGUwMC0wZWVkLTBlMGUtMDAwZmQwYmFiMDBh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDZkNWUwODgtOWVkNy00MWM0LWI4ZTItNTdhNzJjZjM4ZTE2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OGExNWI2NDUtOTUyOC00YjQ4LTg4ZDYtZGM1Yzk2OGJmMTJi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzVjNzBmMWItNmFhNS00NjY2LTllYmQtODJhZWMzNWJlMzg3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzcyMDVlNjAtYTliOC00MjA4LWFiY2YtNjJjM2E2YTMxMjgx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YTk2NTkwMjgtODMxNC00YzBkLWE3YmEtM2MzM2Y0MmNhMzhj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "OGRmZjQ1NDQtNWU3OC00ZWVkLThlMmUtODk4ZmQ0YmFiNTZA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "8dff4544-5e78-4eed-8e2e-898fd4bab56a",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "ODM5MGM4NjgtODkyYS00ZDAyLWE4NjgtNmUwNDFmMTZjZTg1",
+    "genuineBytesHex": "38333930633836382d383932612d346430322d613836382d366530343166313663653835",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "ODM6MGM5NjgtODkyYS11ZDAyLWE5NjgtNmUwNDFmMTZjZTg2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "ODM0MGM0NjgtODkyYS00ZDAyLWE0NjgtNmUwNDFmMTZjZTg0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OTQwMWM5NzktOTAzYS01ZDEzLWE5NzktN2UxNTJmMjdjZTk2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwMGMwMDAtMDAwYS0wZDAwLWEwMDAtMGUwMDBmMDBjZTAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OWRjZjcxNWEtNjViNC00NzMyLWJjOWMtMzlkNDMyODc4NTQ4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OWFiNTI4OWYtMDI1OC00NDQzLWFlZjQtYzFiOWUzMTg0OGUy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjkzNTBiNTQtN2I5ZC00OTdjLWJlMDMtYjU4ODQyOGM0MGFk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGY1MGIwYmQtOWYwOC00Mzk0LWE2OTQtMTc3MjczOGE3ZTli",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGYwYjUxY2QtMzFlOS00YTQ0LTkzZWUtNmZkNTRhMDI3MzEy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OTQwMWM5NzktOTAzYS01ZDEzLWE5NzktN2UxNTJmMjdjZTk2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwMGMwMDAtMDAwYS0wZDAwLWEwMDAtMGUwMDBmMDBjZTAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OWRjZjcxNWEtNjViNC00NzMyLWJjOWMtMzlkNDMyODc4NTQ4",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OWFiNTI4OWYtMDI1OC00NDQzLWFlZjQtYzFiOWUzMTg0OGUy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjkzNTBiNTQtN2I5ZC00OTdjLWJlMDMtYjU4ODQyOGM0MGFk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGY1MGIwYmQtOWYwOC00Mzk0LWE2OTQtMTc3MjczOGE3ZTli",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGYwYjUxY2QtMzFlOS00YTQ0LTkzZWUtNmZkNTRhMDI3MzEy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "ODM5MGM4NjgtODkyYS00ZDAyLWE4NjgtNmUwNDFmMTZjZTgA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "8390c868-892a-4d02-a868-6e041f16ce85",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "OGIwMTQ4MGEtM2JlYS00MWQ5LTkyYjAtZGY4YjBhNzg1YzY4",
+    "genuineBytesHex": "38623031343830612d336265612d343164392d393262302d646638623061373835633638",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "OGIwMTQ5MGEtM3JlYS11MWQ6LTkyYjAtZGY5YjBhNzg2YzY5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "OGIwMTQ0MGEtM0JlYS00MWQ0LTkyYjAtZGY0YjBhNzg0YzY0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OWIxMjU5MWEtNGJlYS01MmQwLTAzYjEtZGY5YjFhODk2Yzc5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGIwMDAwMGEtMGJlYS0wMGQwLTAwYjAtZGYwYjBhMDAwYzAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZWZlOTZmOGMtNTFkOS00ODkwLWFlMWMtNmY0MmM4OGY4YWZh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MjFmMDExZTktMzk3Ni00OWNlLThhN2YtNzE0MmY3ZDU0MTQ1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzZlOGZkNDMtYmQ4YS00ZDgzLWEyYzUtZmExNzA3YjQ4NzNi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZTkxY2FkMDAtMmMzNy00NGViLWIwYmItOGJmNDAwNTkwZGI3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmY2NWZlNzgtMTlmYS00MjI3LWExMDEtOTRjNzg4ODgwY2Ew",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OWIxMjU5MWEtNGJlYS01MmQwLTAzYjEtZGY5YjFhODk2Yzc5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGIwMDAwMGEtMGJlYS0wMGQwLTAwYjAtZGYwYjBhMDAwYzAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZWZlOTZmOGMtNTFkOS00ODkwLWFlMWMtNmY0MmM4OGY4YWZh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MjFmMDExZTktMzk3Ni00OWNlLThhN2YtNzE0MmY3ZDU0MTQ1",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzZlOGZkNDMtYmQ4YS00ZDgzLWEyYzUtZmExNzA3YjQ4NzNi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZTkxY2FkMDAtMmMzNy00NGViLWIwYmItOGJmNDAwNTkwZGI3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmY2NWZlNzgtMTlmYS00MjI3LWExMDEtOTRjNzg4ODgwY2Ew",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "OGIwMTQ4MGEtM2JlYS00MWQ5LTkyYjAtZGY4YjBhNzg1YzYA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "8b01480a-3bea-41d9-92b0-df8b0a785c68",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "MGM5NjUzNDAtNDQxMC00MDIyLWE0OWItNmIwNjQxZWUyMDVh",
+    "genuineBytesHex": "30633936353334302d343431302d343032322d613439622d366230363431656532303561",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "MGM6NjUzNDAtNDQxMC11MDIyLWE1OWItNmIwNjQxZWUyMDVh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "MGM0NjUzNDAtNDQxMC00MDIyLWE0OWItNmIwNjQxZWUyMDVh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MWMwNzY0NTEtNTUyMS01MTMzLWE1MGItN2IxNzUyZWUzMTZh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGMwMDAwMDAtMDAwMC0wMDAwLWEwMGItMGIwMDAwZWUwMDBh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDk5Y2ZlM2ItZWI0Ny00N2UyLTgxNzItNzA5NTE1MTI0ZDRk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OWI2ZWM0MmQtYmZmZC00YmYzLThhOTEtODQ3Y2Q5ZjRhMmFh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGIzNzMyODEtZjA1Zi00NTk5LWE4NjYtOWE3MjAwOWRhOWJh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "N2IxYzQwZDctZjZhZS00NTcyLWEzZTgtNDE4ZDZjYmVlMDlk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "Mjc2YTc5OTctZDM2YS00YTgzLWIwY2EtZjljYWVhOGMzOGMx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MWMwNzY0NTEtNTUyMS01MTMzLWE1MGItN2IxNzUyZWUzMTZh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGMwMDAwMDAtMDAwMC0wMDAwLWEwMGItMGIwMDAwZWUwMDBh",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDk5Y2ZlM2ItZWI0Ny00N2UyLTgxNzItNzA5NTE1MTI0ZDRk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OWI2ZWM0MmQtYmZmZC00YmYzLThhOTEtODQ3Y2Q5ZjRhMmFh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGIzNzMyODEtZjA1Zi00NTk5LWE4NjYtOWE3MjAwOWRhOWJh",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "N2IxYzQwZDctZjZhZS00NTcyLWEzZTgtNDE4ZDZjYmVlMDlk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "Mjc2YTc5OTctZDM2YS00YTgzLWIwY2EtZjljYWVhOGMzOGMx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "MGM5NjUzNDAtNDQxMC00MDIyLWE0OWItNmIwNjQxZWUyMDVA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "0c965340-4410-4022-a49b-6b0641ee205a",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "NmE1NThlMGQtNWJkYS00YzIzLThhMmEtMWY4NTA3ODRkNWQ5",
+    "genuineBytesHex": "36613535386530642d356264612d346332332d386132612d316638353037383464356439",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "NmE2NThlMGQtNWJkYS11YzIzLThhMmEtMWY5NTA4ODRkNWQ6",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "NmE0NThlMGQtNWJkYS00YzIzLThhMmEtMWY0NTA0ODRkNWQ0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "N2E2NjllMWQtNmJkYS01YzM0LTlhM2EtMmY5NjE4OTVkNmQw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGEwMDBlMGQtMGJkYS0wYzAwLTBhMGEtMGYwMDAwMDBkMGQw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZWE0N2Q0OGUtYzE2Ny00ZjNlLWE2ODQtNzY5NzUyYWE1ZjFl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "Yzg4MjcwZmUtMjQ3NC00YTEwLThiYWQtNWY5ODk0MGEwYTk3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YThhZTk1ZDEtYWQ0OC00MmI3LWJmY2ItYTYzYzM3ZGI5ZTFj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MWQ1NzM2OTktMGI1MC00OWQzLWJkODItMGUxOTYzZmMxMzUx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NmJjNWFkMmItOWJiYy00ZmNlLWE4M2EtYzcyYWI5YWQxOThk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "N2E2NjllMWQtNmJkYS01YzM0LTlhM2EtMmY5NjE4OTVkNmQw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGEwMDBlMGQtMGJkYS0wYzAwLTBhMGEtMGYwMDAwMDBkMGQw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZWE0N2Q0OGUtYzE2Ny00ZjNlLWE2ODQtNzY5NzUyYWE1ZjFl",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "Yzg4MjcwZmUtMjQ3NC00YTEwLThiYWQtNWY5ODk0MGEwYTk3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YThhZTk1ZDEtYWQ0OC00MmI3LWJmY2ItYTYzYzM3ZGI5ZTFj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MWQ1NzM2OTktMGI1MC00OWQzLWJkODItMGUxOTYzZmMxMzUx",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NmJjNWFkMmItOWJiYy00ZmNlLWE4M2EtYzcyYWI5YWQxOThk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "NmE1NThlMGQtNWJkYS00YzIzLThhMmEtMWY4NTA3ODRkNWQA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "6a558e0d-5bda-4c23-8a2a-1f850784d5d9",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "NzAzZmVhN2UtYzNkMi00NDExLTk0YjQtNDMxMmIyYmFlM2Qy",
+    "genuineBytesHex": "37303366656137652d633364322d343431312d393462342d343331326232626165336432",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "NzAzZmVhN3UtYzNkMi11NDExLTk1YjQtNDMxMmIyYmFlM3Qy",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "NzAzZmVhN0UtYzNkMi00NDExLTk0YjQtNDMxMmIyYmFlM0Qy",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ODE0ZmVhOGUtYzRkMy01NTIyLTA1YjUtNTQyM2IzYmFlNGQz",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDAwZmVhMGUtYzBkMC0wMDAwLTAwYjAtMDAwMGIwYmFlMGQw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzJjZTYzMjAtMDcwNi00ZWQzLTkyODItN2RhY2FjYTcxYjRj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NTdkYmVmZWEtMjMwMC00NzIyLTlhZmQtMzJjZTE4YzIwMDk3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZjQ1NDllMDUtY2Y4Ni00ZTRiLWEwMjUtZjYyYjNjMTUxMzYw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YmVlNDIwNDYtYzg3Ny00YTExLWFkNTAtYWJlMjFlZTcyMjMz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzE2MTVlZDEtYjM2NC00YTczLTk2MzItM2FkNzBiN2EyMjA3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ODE0ZmVhOGUtYzRkMy01NTIyLTA1YjUtNTQyM2IzYmFlNGQz",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDAwZmVhMGUtYzBkMC0wMDAwLTAwYjAtMDAwMGIwYmFlMGQw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzJjZTYzMjAtMDcwNi00ZWQzLTkyODItN2RhY2FjYTcxYjRj",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NTdkYmVmZWEtMjMwMC00NzIyLTlhZmQtMzJjZTE4YzIwMDk3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZjQ1NDllMDUtY2Y4Ni00ZTRiLWEwMjUtZjYyYjNjMTUxMzYw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YmVlNDIwNDYtYzg3Ny00YTExLWFkNTAtYWJlMjFlZTcyMjMz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzE2MTVlZDEtYjM2NC00YTczLTk2MzItM2FkNzBiN2EyMjA3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "NzAzZmVhN2UtYzNkMi00NDExLTk0YjQtNDMxMmIyYmFlM2QA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "703fea7e-c3d2-4411-94b4-4312b2bae3d2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "NjBmOTA0YTgtN2NiMC00ZGNiLTk5MGQtNmRjYmNkZjY4NmVi",
+    "genuineBytesHex": "36306639303461382d376362302d346463622d393930642d366463626364663638366562",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "NjBmOTA1YTgtN3NiMC11ZGNiLTk6MGQtNmRjYmNkZjY5NmVi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "NjBmOTA0YTgtN0NiMC00ZGNiLTk0MGQtNmRjYmNkZjY0NmVi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NzFmMDE1YTktOGNiMS01ZGNiLTAwMWQtN2RjYmNkZjc5N2Vi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDBmMDAwYTAtMGNiMC0wZGNiLTAwMGQtMGRjYmNkZjAwMGVi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ODgwNWM0ZDctMzA5Ny00ZDczLWI3NzQtM2RlNjQ3MTE0Mzgw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MDFlZWNiZmItNGUwNi00ZTdhLThiNmYtNGNlNGZiODZjMzUz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZWY0OWQ0YWUtYTQwNi00N2ExLTlmMjEtMDAzZGE0NjRjOTEw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MmY2NmVjMGMtNTBmMi00ZDE5LWI2ZDgtY2IyYTAzZjNkMzli",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDA5ZDY0MGYtMTRhNS00MmY5LWJiNmEtNTY1N2JkYTQ2YzY0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NzFmMDE1YTktOGNiMS01ZGNiLTAwMWQtN2RjYmNkZjc5N2Vi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDBmMDAwYTAtMGNiMC0wZGNiLTAwMGQtMGRjYmNkZjAwMGVi",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ODgwNWM0ZDctMzA5Ny00ZDczLWI3NzQtM2RlNjQ3MTE0Mzgw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MDFlZWNiZmItNGUwNi00ZTdhLThiNmYtNGNlNGZiODZjMzUz",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZWY0OWQ0YWUtYTQwNi00N2ExLTlmMjEtMDAzZGE0NjRjOTEw",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MmY2NmVjMGMtNTBmMi00ZDE5LWI2ZDgtY2IyYTAzZjNkMzli",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDA5ZDY0MGYtMTRhNS00MmY5LWJiNmEtNTY1N2JkYTQ2YzY0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "NjBmOTA0YTgtN2NiMC00ZGNiLTk5MGQtNmRjYmNkZjY4NmVA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "60f904a8-7cb0-4dcb-990d-6dcbcdf686eb",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "M2VjOWFiMTYtNTlkMi00NzNmLThmNWUtMmZmMzA3YzU5NDE4",
+    "genuineBytesHex": "33656339616231362d353964322d343733662d386635652d326666333037633539343138",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "M3VjOWFiMTYtNTlkMi11NzNmLThmNWUtMmZmMzA4YzU6NDE5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "M0VjOWFiMTYtNTlkMi00NzNmLThmNWUtMmZmMzA0YzU0NDE0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NGVjMGFiMjctNjBkMy01ODRmLTlmNmUtM2ZmNDE4YzYwNTI5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGVjMGFiMDAtMDBkMC0wMDBmLTBmMGUtMGZmMDAwYzAwMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "OGU0OGUzNWMtNjY3NC00ODAyLWJiYzQtOWY2YzI0Mjk3Zjlk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZDg2YWI0MjYtNDM2MC00N2M0LTgzNWUtMzc4MWQ0NDBmYzBm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ODBiZTUxZmUtYjQ0Ni00ZTUyLThkY2YtNzljYTI5MmEyNDgy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NjVhOWM1YzYtNWJmZi00ZDk2LThlYjEtZmE1N2FjMDc5Njc3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "MGU1NzQyY2MtOWJmMy00NjlhLThlNGEtNzE0ZjhjYzMwMjFk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NGVjMGFiMjctNjBkMy01ODRmLTlmNmUtM2ZmNDE4YzYwNTI5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGVjMGFiMDAtMDBkMC0wMDBmLTBmMGUtMGZmMDAwYzAwMDAw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "OGU0OGUzNWMtNjY3NC00ODAyLWJiYzQtOWY2YzI0Mjk3Zjlk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZDg2YWI0MjYtNDM2MC00N2M0LTgzNWUtMzc4MWQ0NDBmYzBm",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ODBiZTUxZmUtYjQ0Ni00ZTUyLThkY2YtNzljYTI5MmEyNDgy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NjVhOWM1YzYtNWJmZi00ZDk2LThlYjEtZmE1N2FjMDc5Njc3",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "MGU1NzQyY2MtOWJmMy00NjlhLThlNGEtNzE0ZjhjYzMwMjFk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "M2VjOWFiMTYtNTlkMi00NzNmLThmNWUtMmZmMzA3YzU5NDEA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "3ec9ab16-59d2-473f-8f5e-2ff307c59418",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  },
+  {
+    "genuineCursor": "ZmIzOTI4ZjItNWQzZS00OTcyLTliMGMtYjk1ODQ5ZGJhZGU1",
+    "genuineBytesHex": "66623339323866322d356433652d343937322d396230632d623935383439646261646535",
+    "genuinePageFirstOrderIndex": 2,
+    "sent": [
+      {
+        "label": "mutated via identity",
+        "value": "ZmIzOTI5ZjItNWQzZS11OTcyLTliMGMtYjk2ODQ6ZGJhZGU2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via identity",
+        "value": "ZmIzOTI0ZjItNWQzZS00OTcyLTliMGMtYjk0ODQ0ZGJhZGU0",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZmI0MDM5ZjMtNmQ0ZS01MDgzLTBiMWMtYjA2OTUwZGJhZGU2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZmIwMDAwZjAtMGQwZS0wMDAwLTBiMGMtYjAwMDAwZGJhZGUw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NDY5YmFiM2MtYzIyMS00ZTk5LTg4OGYtNDg1ZmU1YjhmNTY2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzEwYWJlYzktNzYyMC00ZmZlLTg3ZTAtYTNhYjZmMzQ2Y2Zk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64",
+        "value": "YzM1MTUyZDMtZGIwMC00MTg0LWJkZDUtYTVmMzlmY2UyMjY0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64",
+        "value": "NDQzNTZiOTAtOGM0MC00Y2FjLTlmZjEtNDgxYTYxMzdjZWNi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64",
+        "value": "ZTE3NmRmNmEtMzdhMy00MzlkLWE2OTctODc2OTE5MzFmYTgy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZmI0MDM5ZjMtNmQ0ZS01MDgzLTBiMWMtYjA2OTUwZGJhZGU2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZmIwMDAwZjAtMGQwZS0wMDAwLTBiMGMtYjAwMDAwZGJhZGUw",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NDY5YmFiM2MtYzIyMS00ZTk5LTg4OGYtNDg1ZmU1YjhmNTY2",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 1
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzEwYWJlYzktNzYyMC00ZmZlLTg3ZTAtYTNhYjZmMzQ2Y2Zk",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 3
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "YzM1MTUyZDMtZGIwMC00MTg0LWJkZDUtYTVmMzlmY2UyMjY0",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 4
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "NDQzNTZiOTAtOGM0MC00Y2FjLTlmZjEtNDgxYTYxMzdjZWNi",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": 5
+      },
+      {
+        "label": "mutated via base64url",
+        "value": "ZTE3NmRmNmEtMzdhMy00MzlkLWE2OTctODc2OTE5MzFmYTgy",
+        "status": 200,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": -1
+      },
+      {
+        "label": "last character changed",
+        "value": "ZmIzOTI4ZjItNWQzZS00OTcyLTliMGMtYjk1ODQ5ZGJhZGUA",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "raw id of order 2",
+        "value": "fb3928f2-5d3e-4972-9b0c-b95849dbade5",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "plain page size",
+        "value": "2",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      },
+      {
+        "label": "base64 of page size",
+        "value": "Mg==",
+        "status": 400,
+        "sameBytesAsGenuine": false,
+        "returnedFirstOrderIndex": null
+      }
+    ]
+  }
+]

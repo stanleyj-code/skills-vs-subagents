@@ -1,0 +1,76 @@
+{
+  "id": "E4-msg-r2",
+  "variant": "E4-msg",
+  "rep": 2,
+  "startedAt": "2026-12-28T09:44:37.731Z",
+  "agents": [
+    {
+      "side": "a",
+      "task": 1,
+      "costUsd": 0.1797343,
+      "numTurns": 15,
+      "wallMs": 47515,
+      "model": "claude-sonnet-5-5",
+      "agentError": false,
+      "hiddenPassed": 31,
+      "hiddenTotal": 31,
+      "typecheckErrors": 0,
+      "lintClean": true
+    },
+    {
+      "side": "b",
+      "task": 3,
+      "costUsd": 0.2209317,
+      "numTurns": 18,
+      "wallMs": 61058,
+      "model": "claude-sonnet-5-5",
+      "agentError": false,
+      "hiddenPassed": 21,
+      "hiddenTotal": 21,
+      "typecheckErrors": 0,
+      "lintClean": true
+    }
+  ],
+  "merge": {
+    "conflictFiles": [
+      "src/routes.ts"
+    ],
+    "resolution": "union"
+  },
+  "merged": {
+    "hiddenA": {
+      "passed": 0,
+      "total": 31,
+      "reportedTotal": 31
+    },
+    "hiddenB": {
+      "passed": 0,
+      "total": 21,
+      "reportedTotal": 21
+    },
+    "typecheck": {
+      "clean": false,
+      "errors": 1
+    },
+    "lint": {
+      "clean": true,
+      "problems": 0
+    },
+    "visible": {
+      "passed": 1,
+      "total": 29
+    },
+    "diff": {
+      "files": 0,
+      "insertions": 0,
+      "deletions": 0
+    },
+    "duplicates": [],
+    "helperDirs": []
+  },
+  "workspace": "<RUNS_ROOT>/p4/E4-msg-r2-1798451075695",
+  "costUsd": 0.400666,
+  "wallMs": 70499,
+  "model": "claude-sonnet-5-5",
+  "failureStage": "merge"
+}

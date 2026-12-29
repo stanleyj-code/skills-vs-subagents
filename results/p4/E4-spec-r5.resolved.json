@@ -1,0 +1,29 @@
+{
+  "id": "E4-spec-r5",
+  "variant": "E4-spec",
+  "rep": 5,
+  "model": "claude-sonnet-5-5",
+  "costUsd": 0.055292900000000006,
+  "wallMs": 17022,
+  "hiddenA": {
+    "passed": 31,
+    "total": 31,
+    "reportedTotal": 31
+  },
+  "hiddenB": {
+    "passed": 21,
+    "total": 21,
+    "reportedTotal": 21
+  },
+  "typecheck": {
+    "clean": true,
+    "errors": 0
+  },
+  "lint": {
+    "clean": true,
+    "problems": 0
+  },
+  "conflictFiles": [
+    "src/routes.ts"
+  ]
+}

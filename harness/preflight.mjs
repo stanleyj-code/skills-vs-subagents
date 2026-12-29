@@ -1,3 +1,6 @@
+import { readdir } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { hiddenTestTotals, paths, settings, taskNames } from './lib/config.mjs';
 import { runCommand } from './lib/shell.mjs';
 import { assertRunsRootIsOutsideRepo, createRunWorkspace } from './lib/workspace.mjs';
@@ -32,18 +35,34 @@ async function runCanary(setup) {
   const run = await runClaude(appPath, canaryPrompt, 3 * 60_000);
   const parsed = parseTranscript(run.stdout);
   console.log(`      ${setup} canary answer: ${parsed.resultText.trim() || '(empty)'}`);
-  return parsed.resultText.toLowerCase();
+  return { text: parsed.resultText.toLowerCase(), parsed };
+}
+
+async function listPersonalSkillNames() {
+  const entries = await readdir(join(homedir(), '.claude', 'skills')).catch(() => []);
+  return entries.filter((name) => name !== 'synced');
+}
+
+async function checkNoPersonalConfig(label, canary) {
+  const personal = await listPersonalSkillNames();
+  const leakedSkills = canary.parsed.initSkills.filter((name) => personal.includes(name));
+  const leakedInstructions = canary.text.includes(join(homedir(), '.claude').toLowerCase());
+  check(`${label} sees no personal skills`, leakedSkills.length === 0, leakedSkills.join(', '));
+  check(`${label} sees no global CLAUDE.md`, !leakedInstructions);
+  check(`${label} runs on the pinned model`, canary.parsed.initModel === settings.model, `${canary.parsed.initModel} vs ${settings.model}`);
 }
 
 async function checkIsolation() {
   const names = ['production-endpoint', 'implementer', 'reviewer', 'test-writer'];
   const plain = await runCanary('A');
-  check('setup A sees none of the experiment setups', names.every((name) => !plain.includes(name)));
+  check('setup A sees none of the experiment setups', names.every((name) => !plain.text.includes(name)));
+  await checkNoPersonalConfig('setup A', plain);
   const skill = await runCanary('C');
-  check('setup C sees the production-endpoint skill', skill.includes('production-endpoint'));
+  check('setup C sees the production-endpoint skill', skill.text.includes('production-endpoint'));
+  await checkNoPersonalConfig('setup C', skill);
   const agents = await runCanary('D');
-  check('setup D sees all three subagents', ['implementer', 'reviewer', 'test-writer'].every((name) => agents.includes(name)));
-  console.log('      Read the three answers above: anything beyond the expected names is leaking in from your own ~/.claude setup. Fix isolation before running.');
+  check('setup D sees all three subagents', ['implementer', 'reviewer', 'test-writer'].every((name) => agents.text.includes(name)));
+  await checkNoPersonalConfig('setup D', agents);
 }
 
 async function main() {
@@ -51,7 +70,8 @@ async function main() {
   console.log(`runs root: ${paths.runsRoot}\nmodel: ${settings.model}\n`);
   await checkHiddenTests();
   await checkClaudeBinary();
-  await checkIsolation();
+  if (process.argv.includes('--skip-canary')) console.log('skipped: canary runs (isolation and pinned-model checks)');
+  else await checkIsolation();
   console.log(failures.length ? `\n${failures.length} check(s) failed` : '\nAll preflight checks passed');
   process.exitCode = failures.length ? 1 : 0;
 }

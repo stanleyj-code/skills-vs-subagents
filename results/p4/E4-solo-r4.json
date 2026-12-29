@@ -1,0 +1,56 @@
+{
+  "id": "E4-solo-r4",
+  "variant": "E4-solo",
+  "rep": 4,
+  "startedAt": "2026-12-28T09:56:23.469Z",
+  "agents": [
+    {
+      "side": "solo",
+      "costUsd": 0.31862619999999997,
+      "numTurns": 26,
+      "wallMs": 94920,
+      "model": "claude-sonnet-5-5",
+      "agentError": false
+    }
+  ],
+  "merge": {
+    "resolution": "none",
+    "conflictFiles": []
+  },
+  "merged": {
+    "hiddenA": {
+      "passed": 31,
+      "total": 31,
+      "reportedTotal": 31
+    },
+    "hiddenB": {
+      "passed": 21,
+      "total": 21,
+      "reportedTotal": 21
+    },
+    "typecheck": {
+      "clean": true,
+      "errors": 0
+    },
+    "lint": {
+      "clean": true,
+      "problems": 0
+    },
+    "visible": {
+      "passed": 29,
+      "total": 29
+    },
+    "diff": {
+      "files": 0,
+      "insertions": 0,
+      "deletions": 0
+    },
+    "duplicates": [],
+    "helperDirs": []
+  },
+  "workspace": "<RUNS_ROOT>/p4/E4-solo-r4-1798451781567",
+  "costUsd": 0.31862619999999997,
+  "wallMs": 99402,
+  "model": "claude-sonnet-5-5",
+  "failureStage": "none"
+}

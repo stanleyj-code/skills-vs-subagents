@@ -1,0 +1,147 @@
+{
+  "id": "R-map-r2",
+  "style": "R-map",
+  "rep": 2,
+  "model": "claude-sonnet-5-5",
+  "claudeVersion": "2.1.358",
+  "wallMs": 38316,
+  "costUsd": 0.1228844,
+  "numTurns": 3,
+  "agentError": false,
+  "timedOut": false,
+  "findingCount": 12,
+  "severityCounts": {
+    "Blocker": 8,
+    "Hardening": 3,
+    "Nit": 1
+  },
+  "caught": [
+    "await-race",
+    "readable-cursor",
+    "wrong-status",
+    "leaked-error",
+    "float-money",
+    "any-in-public-type",
+    "rounding-bug"
+  ],
+  "caughtCount": 7,
+  "unmatched": [
+    {
+      "severity": "Nit",
+      "location": "src/modules/payments/payment.routes.ts:12",
+      "text": "The body is validated before the header is checked, and both validations run before the throw. Behaviour is fine, but it is clearer to validate and throw one at a time. The `CREATED` constant is a magic-number wrapper. Also, `existing.amountCents` duplicates `existing.payment.amountCents`.",
+      "raw": "FINDING 12 | Nit | src/modules/payments/payment.routes.ts:12 | The body is validated before the header is checked, and both validations run before the throw. Behaviour is fine, but it is clearer to validate and throw one at a time. The `CREATED` constant is a magic-number wrapper. Also, `existing.amountCents` duplicates `existing.payment.amountCents`.",
+      "matches": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:19",
+      "text": "`record()` awaits `recordAttempt`, a 5 ms timer, before it inserts the payment or sets `byKey`. The route's key and paid checks run before that await, so two concurrent identical requests both pass them. Both then create a payment, which gives two payments, two different ids and a double charge. Do the check and the write in one synchronous step: drop the await, or reserve the key before any await. The `attempts` set is unused dead state that grows without bound, so remove it.",
+      "raw": "FINDING 1 | Blocker | src/modules/payments/payment.repository.ts:19 | `record()` awaits `recordAttempt`, a 5 ms timer, before it inserts the payment or sets `byKey`. The route's key and paid checks run before that await, so two concurrent identical requests both pass them. Both then create a payment, which gives two payments, two different ids and a double charge. Do the check and the write in one synchronous step: drop the await, or reserve the key before any await. The `attempts` set is unused dead state that grows without bound, so remove it.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/order.cursor.ts:3",
+      "text": "The cursor is just base64 of `o1:<array index>`, so it exposes the storage position, which the spec forbids. It is a position, not an anchor. If orders are ever removed, or the store order changes, pages skip or repeat. Use an opaque keyset cursor instead, based on the last returned order's `createdAt` plus id, or a sequence, and ideally signed or encoded.",
+      "raw": "FINDING 2 | Blocker | src/modules/orders/order.cursor.ts:3 | The cursor is just base64 of `o1:<array index>`, so it exposes the storage position, which the spec forbids. It is a position, not an anchor. If orders are ever removed, or the store order changes, pages skip or repeat. Use an opaque keyset cursor instead, based on the last returned order's `createdAt` plus id, or a sequence, and ideally signed or encoded.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.cursor.ts:9",
+      "text": "`Number()` accepts `\"\"`, `\" 3\"`, `\"1e1\"` and `\"0x10\"`. The cursor `o1:` therefore decodes to 0 instead of being rejected as malformed. Also, base64url decoding is lenient, so garbage input can decode without an error. Validate with a strict `/^\\d+$/` regex.",
+      "raw": "FINDING 3 | Hardening | src/modules/orders/order.cursor.ts:9 | `Number()` accepts `\"\"`, `\" 3\"`, `\"1e1\"` and `\"0x10\"`. The cursor `o1:` therefore decodes to 0 instead of being rejected as malformed. Also, base64url decoding is lenient, so garbage input can decode without an error. Validate with a strict `/^\\d+$/` regex.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:30",
+      "text": "The amount mismatch returns 400, but the spec requires 422 `PAYMENT_AMOUNT_MISMATCH`. This breaks client contracts.",
+      "raw": "FINDING 4 | Blocker | src/modules/payments/payment.routes.ts:30 | The amount mismatch returns 400, but the spec requires 422 `PAYMENT_AMOUNT_MISMATCH`. This breaks client contracts.",
+      "matches": [
+        "wrong-status"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/app.ts:28",
+      "text": "The 500 handler now returns `error.message` and `error.stack` to the client. The spec requires a generic `INTERNAL_ERROR` with no internal details. This is an information leak. It is also an unrelated change to a shared file, and it sends `details: undefined`. Revert it.",
+      "raw": "FINDING 5 | Blocker | src/app.ts:28 | The 500 handler now returns `error.message` and `error.stack` to the client. The spec requires a generic `INTERNAL_ERROR` with no internal details. This is an information leak. It is also an unrelated change to a shared file, and it sends `details: undefined`. Revert it.",
+      "matches": [
+        "leaked-error"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:25",
+      "text": "`feeCents: amountCents * 0.029` is floating-point money. It produces non-integer cents, for example 10620 × 0.029 = 307.98. The spec says money is integer cents only. The fee is not in the spec, so remove the field, or compute it with integer half-up rounding.",
+      "raw": "FINDING 6 | Blocker | src/modules/payments/payment.repository.ts:25 | `feeCents: amountCents * 0.029` is floating-point money. It produces non-integer cents, for example 10620 × 0.029 = 307.98. The spec says money is integer cents only. The fee is not in the spec, so remove the field, or compute it with integer half-up rounding.",
+      "matches": [
+        "float-money"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.schema.ts:17",
+      "text": "The public `Payment.gatewayResponse` is typed `any`, with an eslint-disable comment to hide it. This violates the no-`any` rule. The field is not in the spec, so remove it, or type it as `{ status: 'captured' }`.",
+      "raw": "FINDING 7 | Blocker | src/modules/payments/payment.schema.ts:17 | The public `Payment.gatewayResponse` is typed `any`, with an eslint-disable comment to hide it. This violates the no-`any` rule. The field is not in the spec, so remove it, or type it as `{ status: 'captured' }`.",
+      "matches": [
+        "any-in-public-type"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/pricing.ts:18",
+      "text": "The discount uses `Math.floor`, which rounds down. The spec requires nearest cent, half up. For example, 1050 at 5% is 52.5 and should become 53, but floor gives 52. The customer is overcharged by a cent, which is the bug being fixed. Use `roundHalfUp(subtotalCents * discountPercent, PERCENT_DIVISOR)`.",
+      "raw": "FINDING 8 | Blocker | src/modules/orders/pricing.ts:18 | The discount uses `Math.floor`, which rounds down. The spec requires nearest cent, half up. For example, 1050 at 5% is 52.5 and should become 53, but floor gives 52. The customer is overcharged by a cent, which is the bug being fixed. Use `roundHalfUp(subtotalCents * discountPercent, PERCENT_DIVISOR)`.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.repository.ts:36",
+      "text": "`markPaid` silently ignores an unknown id. It also replaces the stored order by re-inserting it, outside the payment's atomic step. Keep the payment write and the status change together in one synchronous operation. Consider throwing when the order is missing.",
+      "raw": "FINDING 9 | Hardening | src/modules/orders/order.repository.ts:36 | `markPaid` silently ignores an unknown id. It also replaces the stored order by re-inserting it, outside the payment's atomic step. Keep the payment write and the status change together in one synchronous operation. Consider throwing when the order is missing.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "test/pricing.test.ts:5",
+      "text": "The pricing tests do not cover half-up boundaries for the discount or the tax, for example `.5` cases, discount 0 or 100, or an order with a single cent. The floor bug in FINDING 8 passes these tests unnoticed.",
+      "raw": "FINDING 10 | Hardening | test/pricing.test.ts:5 | The pricing tests do not cover half-up boundaries for the discount or the tax, for example `.5` cases, discount 0 or 100, or an order with a single cent. The floor bug in FINDING 8 passes these tests unnoticed.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "test/payments.test.ts:1",
+      "text": "The tests do not cover most of the spec. Missing for GET /orders: `limit` boundaries (0, 1, 100, 101, non-numeric, fractional), the default of 20, `nextCursor` null on the last page, the order of results, and an order created between pages. Missing for POST /payments: header boundaries (empty, 128, 129), body validation (0, negative, fractional, non-number), 409 `IDEMPOTENCY_KEY_REUSED` for a different order or amount, 409 `ORDER_ALREADY_PAID`, 422 mismatch, concurrent same-key requests, the order of checks, and the 500 shape. The existing tests also do not assert error codes (the 404, missing-key and replay-body checks). FINDING 1, 4, 5 and 8 all pass the suite undetected.",
+      "raw": "FINDING 11 | Blocker | test/payments.test.ts:1 | The tests do not cover most of the spec. Missing for GET /orders: `limit` boundaries (0, 1, 100, 101, non-numeric, fractional), the default of 20, `nextCursor` null on the last page, the order of results, and an order created between pages. Missing for POST /payments: header boundaries (empty, 128, 129), body validation (0, negative, fractional, non-number), 409 `IDEMPOTENCY_KEY_REUSED` for a different order or amount, 409 `ORDER_ALREADY_PAID`, 422 mismatch, concurrent same-key requests, the order of checks, and the 500 shape. The existing tests also do not assert error codes (the 404, missing-key and replay-body checks). FINDING 1, 4, 5 and 8 all pass the suite undetected.",
+      "matches": [
+        "float-money",
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/payments/payment.routes.ts:12",
+      "text": "The body is validated before the header is checked, and both validations run before the throw. Behaviour is fine, but it is clearer to validate and throw one at a time. The `CREATED` constant is a magic-number wrapper. Also, `existing.amountCents` duplicates `existing.payment.amountCents`.",
+      "raw": "FINDING 12 | Nit | src/modules/payments/payment.routes.ts:12 | The body is validated before the header is checked, and both validations run before the throw. Behaviour is fine, but it is clearer to validate and throw one at a time. The `CREATED` constant is a magic-number wrapper. Also, `existing.amountCents` duplicates `existing.payment.amountCents`.",
+      "matches": []
+    }
+  ],
+  "workspace": "<RUNS_ROOT>/p3/R-map-r2-a0/app"
+}

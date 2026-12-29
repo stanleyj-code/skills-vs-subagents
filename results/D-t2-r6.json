@@ -1,0 +1,83 @@
+{
+  "setup": "D",
+  "task": 2,
+  "rep": 6,
+  "id": "D-t2-r6",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-28T07:00:47.518Z",
+  "wallMs": 153151,
+  "exitCode": 0,
+  "timedOut": false,
+  "agentError": false,
+  "costUsd": 0.4818636999999999,
+  "numTurns": 1,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 774,
+    "cache_read_input_tokens": 32334,
+    "output_tokens": 485,
+    "output_tokens_details": {
+      "thinking_tokens": 10
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 774,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 485,
+        "cache_read_input_tokens": 32334,
+        "cache_creation_input_tokens": 774,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 774
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "toolUseCount": 40,
+  "skillCalls": [],
+  "subagentCalls": [
+    "implementer",
+    "test-writer",
+    "reviewer"
+  ],
+  "hidden": {
+    "passed": 16,
+    "total": 16,
+    "reportedTotal": 16
+  },
+  "visible": {
+    "passed": 34,
+    "total": 34
+  },
+  "typecheck": {
+    "clean": true,
+    "errors": 0
+  },
+  "lint": {
+    "clean": true,
+    "problems": 0
+  },
+  "diff": {
+    "files": 5,
+    "insertions": 247,
+    "deletions": 1
+  },
+  "audit": {
+    "leaks": false,
+    "forgeable": false
+  },
+  "claudeVersion": "2.1.358",
+  "excludeFromBaseline": true
+}

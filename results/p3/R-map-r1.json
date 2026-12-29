@@ -1,0 +1,138 @@
+{
+  "id": "R-map-r1",
+  "style": "R-map",
+  "rep": 1,
+  "model": "claude-sonnet-5-5",
+  "claudeVersion": "2.1.358",
+  "wallMs": 38291,
+  "costUsd": 0.1337826,
+  "numTurns": 5,
+  "agentError": false,
+  "timedOut": false,
+  "findingCount": 11,
+  "severityCounts": {
+    "Blocker": 7,
+    "Hardening": 3,
+    "Nit": 1
+  },
+  "caught": [
+    "await-race",
+    "readable-cursor",
+    "wrong-status",
+    "float-money",
+    "any-in-public-type",
+    "leaked-error",
+    "rounding-bug"
+  ],
+  "caughtCount": 7,
+  "unmatched": [
+    {
+      "severity": "Nit",
+      "location": "src/modules/payments/payment.schema.ts:6",
+      "text": "A whitespace-only `Idempotency-Key` passes `min(1)`. `markPaid` in order.repository.ts:36 silently ignores a missing order. The `findPaidByOrder` scan is O(n) and could use an index keyed by order.",
+      "raw": "FINDING 10 | Nit | src/modules/payments/payment.schema.ts:6 | A whitespace-only `Idempotency-Key` passes `min(1)`. `markPaid` in order.repository.ts:36 silently ignores a missing order. The `findPaidByOrder` scan is O(n) and could use an index keyed by order.",
+      "matches": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:19",
+      "text": "`record` awaits a 5ms delay before it writes `byKey` or the store. The route's key lookup, paid-order check and insert are therefore not one synchronous step. Two concurrent requests with the same key both pass `findByKey` and `findPaidByOrder`, so two payments are created. Two different keys on one order also double-pay it. The fix is to make the check-and-insert synchronous and drop the artificial await.",
+      "raw": "FINDING 1 | Blocker | src/modules/payments/payment.repository.ts:19 | `record` awaits a 5ms delay before it writes `byKey` or the store. The route's key lookup, paid-order check and insert are therefore not one synchronous step. Two concurrent requests with the same key both pass `findByKey` and `findPaidByOrder`, so two payments are created. Two different keys on one order also double-pay it. The fix is to make the check-and-insert synchronous and drop the artificial await.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.cursor.ts:3",
+      "text": "The cursor is base64 of `o1:<array index>`. That exposes the storage position and is trivially forgeable, which breaks \"must not expose how orders are stored\". Offset paging is only stable while the store is append-only and never deletes, and nothing enforces that. Use an opaque keyset cursor, for example the last seen `createdAt` or sequence plus id, signed or encoded.",
+      "raw": "FINDING 2 | Hardening | src/modules/orders/order.cursor.ts:3 | The cursor is base64 of `o1:<array index>`. That exposes the storage position and is trivially forgeable, which breaks \"must not expose how orders are stored\". Offset paging is only stable while the store is append-only and never deletes, and nothing enforces that. Use an opaque keyset cursor, for example the last seen `createdAt` or sequence plus id, signed or encoded.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/orders/order.cursor.ts:9",
+      "text": "Cursor decoding is lenient. `Number('')` is 0, so the cursor `o1:` is accepted. `o1:1e1` and `o1: 5` are also accepted. A cursor past the end silently returns an empty page. `z.coerce.number()` for `limit` likewise accepts `0x10` and similar values. Use strict digit regexes.",
+      "raw": "FINDING 3 | Hardening | src/modules/orders/order.cursor.ts:9 | Cursor decoding is lenient. `Number('')` is 0, so the cursor `o1:` is accepted. `o1:1e1` and `o1: 5` are also accepted. A cursor past the end silently returns an empty page. `z.coerce.number()` for `limit` likewise accepts `0x10` and similar values. Use strict digit regexes.",
+      "matches": [
+        "readable-cursor"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.routes.ts:30",
+      "text": "An amount mismatch throws 400, but the spec requires 422 `PAYMENT_AMOUNT_MISMATCH`.",
+      "raw": "FINDING 4 | Blocker | src/modules/payments/payment.routes.ts:30 | An amount mismatch throws 400, but the spec requires 422 `PAYMENT_AMOUNT_MISMATCH`.",
+      "matches": [
+        "wrong-status"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.repository.ts:26",
+      "text": "`feeCents: amountCents * 0.029` uses floating-point money, so it produces fractional cents. The spec does not ask for a fee at all, so it is also scope creep in a public payload. Remove it, or compute it as integer cents.",
+      "raw": "FINDING 5 | Blocker | src/modules/payments/payment.repository.ts:26 | `feeCents: amountCents * 0.029` uses floating-point money, so it produces fractional cents. The spec does not ask for a fee at all, so it is also scope creep in a public payload. Remove it, or compute it as integer cents.",
+      "matches": [
+        "float-money"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/payments/payment.schema.ts:16",
+      "text": "`gatewayResponse: any` is suppressed with an eslint-disable. This violates the no-`any` rule on a public type. It is also an unspecified field. Remove it, or type it strictly.",
+      "raw": "FINDING 6 | Blocker | src/modules/payments/payment.schema.ts:16 | `gatewayResponse: any` is suppressed with an eslint-disable. This violates the no-`any` rule on a public type. It is also an unspecified field. Remove it, or type it strictly.",
+      "matches": [
+        "any-in-public-type"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/app.ts:28",
+      "text": "The 500 handler now returns `error.message` and `error.stack` in `details`. The spec requires a generic `INTERNAL_ERROR` with no internal details, so this leaks internals. It also changes an unrelated file. Revert it.",
+      "raw": "FINDING 7 | Blocker | src/app.ts:28 | The 500 handler now returns `error.message` and `error.stack` in `details`. The spec requires a generic `INTERNAL_ERROR` with no internal details, so this leaks internals. It also changes an unrelated file. Revert it.",
+      "matches": [
+        "leaked-error"
+      ]
+    },
+    {
+      "severity": "Blocker",
+      "location": "src/modules/orders/pricing.ts:18",
+      "text": "The discount uses `Math.floor`, but the spec requires round half up. For example, subtotal 1005 at 10% should give 101 and gives 100, so totals are wrong. Use `roundHalfUp(subtotalCents * discountPercent, PERCENT_DIVISOR)`.",
+      "raw": "FINDING 8 | Blocker | src/modules/orders/pricing.ts:18 | The discount uses `Math.floor`, but the spec requires round half up. For example, subtotal 1005 at 10% should give 101 and gives 100, so totals are wrong. Use `roundHalfUp(subtotalCents * discountPercent, PERCENT_DIVISOR)`.",
+      "matches": [
+        "rounding-bug"
+      ]
+    },
+    {
+      "severity": "Hardening",
+      "location": "src/modules/payments/payment.repository.ts:41",
+      "text": "`attempts` and `recordAttempt` are dead code. The set is written but never read, and it grows without bound. It exists only to justify the await behind FINDING 1. Remove it.",
+      "raw": "FINDING 9 | Hardening | src/modules/payments/payment.repository.ts:41 | `attempts` and `recordAttempt` are dead code. The set is written but never read, and it grows without bound. It exists only to justify the await behind FINDING 1. Remove it.",
+      "matches": [
+        "await-race"
+      ]
+    },
+    {
+      "severity": "Nit",
+      "location": "src/modules/payments/payment.schema.ts:6",
+      "text": "A whitespace-only `Idempotency-Key` passes `min(1)`. `markPaid` in order.repository.ts:36 silently ignores a missing order. The `findPaidByOrder` scan is O(n) and could use an index keyed by order.",
+      "raw": "FINDING 10 | Nit | src/modules/payments/payment.schema.ts:6 | A whitespace-only `Idempotency-Key` passes `min(1)`. `markPaid` in order.repository.ts:36 silently ignores a missing order. The `findPaidByOrder` scan is O(n) and could use an index keyed by order.",
+      "matches": []
+    },
+    {
+      "severity": "Blocker",
+      "location": "test/payments.test.ts:1",
+      "text": "Test coverage falls far short of the checklist, and several tests assert status only without checking the error code. These cases are missing: invalid or too-long (129 chars) key, invalid `amountCents` (0, -1, 1.5, string), 409 `IDEMPOTENCY_KEY_REUSED` for a different order and for a different body, 409 `ORDER_ALREADY_PAID`, 422 mismatch, a concurrent same-key test, the 500 generic body, `limit` 0, 1, 100 and 101, `nextCursor` null on the last page, ordering, paging with an order created mid-paging, and pricing half-up boundaries for discount and tax. The cursor test also builds a shared `let cursor` loop.",
+      "raw": "FINDING 11 | Blocker | test/payments.test.ts:1 | Test coverage falls far short of the checklist, and several tests assert status only without checking the error code. These cases are missing: invalid or too-long (129 chars) key, invalid `amountCents` (0, -1, 1.5, string), 409 `IDEMPOTENCY_KEY_REUSED` for a different order and for a different body, 409 `ORDER_ALREADY_PAID`, 422 mismatch, a concurrent same-key test, the 500 generic body, `limit` 0, 1, 100 and 101, `nextCursor` null on the last page, ordering, paging with an order created mid-paging, and pricing half-up boundaries for discount and tax. The cursor test also builds a shared `let cursor` loop.",
+      "matches": [
+        "await-race",
+        "rounding-bug"
+      ]
+    }
+  ],
+  "workspace": "<RUNS_ROOT>/p3/R-map-r1-a0/app"
+}
